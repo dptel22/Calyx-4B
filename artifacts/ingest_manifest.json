@@ -1,0 +1,108 @@
+{
+  "sources": [
+    {
+      "source_id": "ICAR_IIMR_GAP_2025",
+      "url": "https://www.millets.res.in/pub/2026/GAP-English.pdf",
+      "local_filename": "GAP-English.pdf",
+      "sha256": "e664af39252720cb8726d1b7c368a841d6b6ad6f4ce725fd8f75cfe1b886e669",
+      "bytes": 21126174,
+      "pages": 147,
+      "quarantined": false,
+      "tables_total": 42,
+      "tables_passed": 20,
+      "tables_cibrc_quarantined": 0,
+      "tables_qa_rejected": 22,
+      "stcr_equations_found": 0,
+      "stcr_equations_sample": []
+    },
+    {
+      "source_id": "TNAU_CPG_RICE_2019",
+      "url": "https://tnagriculture.in/dashboard/CPG/01_Rice.pdf",
+      "local_filename": "01_Rice.pdf",
+      "sha256": "97c933318298b249cf74bbb737f66a614687c8f45e4e8353ac4c04e17b2987e2",
+      "bytes": 674700,
+      "pages": 75,
+      "quarantined": false,
+      "tables_total": 62,
+      "tables_passed": 27,
+      "tables_cibrc_quarantined": 1,
+      "tables_qa_rejected": 34,
+      "stcr_equations_found": 8,
+      "stcr_equations_sample": [
+        {
+          "page": 55,
+          "equation": "FN = 3.49 T - 0.36 SN"
+        },
+        {
+          "page": 56,
+          "equation": "FN = 5.19 T - 0.89 SN"
+        },
+        {
+          "page": 56,
+          "equation": "FN = 4.88 T - 0.68 SN"
+        },
+        {
+          "page": 57,
+          "equation": "FN = 2.80 T - 0.29 SN"
+        },
+        {
+          "page": 57,
+          "equation": "FN = 5.29 T - 0.75 SN"
+        }
+      ]
+    },
+    {
+      "source_id": "TNAU_CPG_COTTON_2019",
+      "url": "https://tnagriculture.in/dashboard/CPG/06_Cotton.pdf",
+      "local_filename": "06_Cotton.pdf",
+      "sha256": "1bb91cc8469f4d38a518202f4b740835ed7178bd974c9a460a1bdf8cec4f9671",
+      "bytes": 424702,
+      "pages": 38,
+      "quarantined": false,
+      "tables_total": 37,
+      "tables_passed": 19,
+      "tables_cibrc_quarantined": 0,
+      "tables_qa_rejected": 18,
+      "stcr_equations_found": 4,
+      "stcr_equations_sample": [
+        {
+          "page": 7,
+          "equation": "FN = 8.81 T-0.62 SN"
+        },
+        {
+          "page": 7,
+          "equation": "FN = 7.66T-0.43 SN"
+        },
+        {
+          "page": 8,
+          "equation": "FN = 8.51 T-0.40 SN"
+        },
+        {
+          "page": 20,
+          "equation": "FN = 5.35T-0.24 SN"
+        }
+      ]
+    },
+    {
+      "source_id": "TNAU_CPG_MAIZE_QUARANTINED",
+      "url": "https://tnagriculture.in/dashboard/CPG/02_%20Maize.pdf",
+      "local_filename": "02_Maize.pdf",
+      "sha256": "bcff8ca7e344d91b84388e812343749359625c261d15c8d74160b1c85e09eb6e",
+      "bytes": 276541,
+      "pages": 18,
+      "quarantined": true,
+      "tables_total": 18,
+      "tables_passed": 6,
+      "tables_cibrc_quarantined": 0,
+      "tables_qa_rejected": 12,
+      "stcr_equations_found": 1,
+      "stcr_equations_sample": [
+        {
+          "page": 12,
+          "equation": "FN = 3.23 T - 0.42 SN"
+        }
+      ]
+    }
+  ],
+  "total_rejected_tables": 86
+}
