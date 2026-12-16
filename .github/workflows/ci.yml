@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check for forbidden tracked files (PDF / SQLite / data_local / .env)
+        shell: bash
+        run: |
+          set -euo pipefail
+          LEAKS=$(git ls-files | grep -E '(^data_local/|\.(pdf|sqlite|sqlite3|db)$|^\.env($|\.))' || true)
+          if [ -n "$LEAKS" ]; then
+            echo "::error::Forbidden files tracked in git:"
+            echo "$LEAKS"
+            exit 1
+          fi
+          echo "Leak check passed: zero forbidden files tracked."
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync dependencies
+        run: uv sync --dev
+
+      - name: Validate workspace skills and rules
+        run: uv run python .agents/skills/verify-skill-health/scripts/check_skills.py
+
+      - name: Lint with ruff
+        run: uv run ruff check .
+
+      - name: Run pytest
+        run: uv run pytest -q
