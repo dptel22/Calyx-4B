@@ -340,6 +340,9 @@ def run_colab_smoke_merge(
     assert not (len(ids_0) >= 2 and ids_0[0] == bos_id and ids_0[1] == bos_id), (
         f"Double-BOS detected: {ids_0[:4]}"
     )
+    assert ids_0[:prompt_len] == prompt_only["input_ids"][0].tolist(), (
+        "Prompt tokens are not an exact prefix of full training sequence; cannot safely mask labels"
+    )
     assert len(ids_0) > prompt_len, (
         f"Full sequence ({len(ids_0)}) must exceed prompt prefix ({prompt_len})"
     )
