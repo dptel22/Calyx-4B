@@ -15,6 +15,15 @@ ingest = [
     "docling>=2.74.0",
     "docling-core>=2.74.0",
 ]
+eval-gpu = [
+    "accelerate>=1.10.0",
+    "datasets>=3.0.0",
+    "peft>=0.19.0",
+    "safetensors>=0.5.0",
+    "torch>=2.5.0",
+    "transformers>=5.27.0,<6.0.0",
+    "trl>=1.0.0",
+]
 
 [dependency-groups]
 dev = [

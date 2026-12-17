@@ -2,22 +2,100 @@
 
 from __future__ import annotations
 
+import json
 import re
 import sqlite3
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from src.config import SQLITE_DB_PATH
+from src.config import ALIASES_PATH, SQLITE_DB_PATH
 from src.tools.schemas import PopSearchInput
 
 FTS_SANITIZE_RE = re.compile(r"[^\w\u0900-\u097F\u0B80-\u0BFF]+", re.UNICODE)
+DEFAULT_MAX_EXCERPT_CHARS = 2000
 
 
-def _build_fts_query(raw_query: str) -> str:
-    tokens = [t for t in FTS_SANITIZE_RE.split(raw_query.strip()) if t]
+@lru_cache(maxsize=4)
+def _load_crop_alias_tokens(aliases_path: str = str(ALIASES_PATH)) -> frozenset[str]:
+    path = Path(aliases_path)
+    if not path.is_file():
+        return frozenset()
+    data = json.loads(path.read_text(encoding="utf-8"))
+    tokens: set[str] = set()
+    for variants in data.get("crops", {}).values():
+        for v in variants:
+            for tok in FTS_SANITIZE_RE.split(v.lower()):
+                if tok:
+                    tokens.add(tok)
+    return frozenset(tokens)
+
+
+def _tokenize_query(raw_query: str) -> list[str]:
+    return [t for t in FTS_SANITIZE_RE.split(raw_query.strip()) if t]
+
+
+def _build_fts_query(raw_query: str, *, strip_crop_aliases: bool = True) -> tuple[str, list[str]]:
+    """Build an FTS5 MATCH expression and return (fts_expr, highlight_tokens).
+
+    Because SQL `WHERE lower(d.crop) LIKE ...` already filters by crop, stripping redundant
+    crop-name tokens when non-crop terms exist prevents `OR` queries like "कपास सफेद मक्खी"
+    from matching every cotton chunk via the crop alias alone.
+    """
+    tokens = _tokenize_query(raw_query)
     if not tokens:
-        return ""
-    return " OR ".join(f'"{tok}"' for tok in tokens)
+        return "", []
+
+    if strip_crop_aliases:
+        crop_tokens = _load_crop_alias_tokens()
+        non_crop = [t for t in tokens if t.lower() not in crop_tokens]
+        active = non_crop if non_crop else tokens
+    else:
+        active = tokens
+
+    fts_expr = " OR ".join(f'"{tok}"' for tok in active)
+    return fts_expr, active
+
+
+def _extract_centered_excerpt(
+    content: str,
+    query_tokens: list[str],
+    max_chars: int = DEFAULT_MAX_EXCERPT_CHARS,
+    *,
+    is_table: bool = False,
+) -> str:
+    """Return a query-centered excerpt up to `max_chars` so lower-page dosages are preserved.
+
+    For `table` chunks, always prepends the table header row so sliced dosage rows never lose
+    their column/unit headers.
+    """
+    if len(content) <= max_chars:
+        return content
+
+    header_prefix = ""
+    body = content
+    if is_table:
+        first_nl = content.find("\n")
+        if first_nl != -1 and first_nl < max_chars // 4:
+            header_prefix = content[: first_nl + 1]
+            body = content[first_nl + 1 :]
+
+    budget = max(200, max_chars - len(header_prefix))
+    lower = body.lower()
+    hit_pos = -1
+    for tok in query_tokens:
+        pos = lower.find(tok.lower())
+        if pos != -1 and (hit_pos == -1 or pos < hit_pos):
+            hit_pos = pos
+
+    if hit_pos == -1 or hit_pos < budget // 2:
+        return f"{header_prefix}{body[:budget]}"
+
+    start = max(0, hit_pos - budget // 3)
+    end = min(len(body), start + budget)
+    prefix = "..." if start > 0 else ""
+    suffix = "..." if end < len(body) else ""
+    return f"{header_prefix}{prefix}{body[start:end]}{suffix}"
 
 
 def pop_search(
@@ -28,6 +106,7 @@ def pop_search(
     include_quarantined: bool = False,
     *,
     db_path: Path = SQLITE_DB_PATH,
+    max_excerpt_chars: int = DEFAULT_MAX_EXCERPT_CHARS,
 ) -> dict[str, Any]:
     """Query the local SQLite FTS5 PoP index across EN, HI/Hinglish, and Tamil aliases."""
     inp = PopSearchInput(
@@ -45,12 +124,16 @@ def pop_search(
             "error": f"SQLite PoP index not found at {db_path}. Run stage0 ingestion first.",
         }
 
-    fts_expr = _build_fts_query(inp.query)
+    crop_filter = "jowar" if inp.crop == "sorghum" else inp.crop
+    fts_expr, active_tokens = _build_fts_query(
+        inp.query,
+        strip_crop_aliases=(crop_filter != "other"),
+    )
     if not fts_expr:
         return {"crop": inp.crop, "state": inp.state, "results": []}
 
-    crop_filter = "jowar" if inp.crop == "sorghum" else inp.crop
-
+    # Rank strictly by state preference -> BM25 relevance -> table tiebreaker
+    # (never let an irrelevant table outrank a high-BM25 prose page).
     sql = """
         SELECT
             d.doc_id,
@@ -62,7 +145,7 @@ def pop_search(
             d.quarantined,
             d.quarantine_reason,
             d.title,
-            substr(d.content, 1, 600) AS excerpt,
+            d.content,
             bm25(documents_fts) AS rank
         FROM documents_fts
         JOIN documents d ON d.doc_id = documents_fts.doc_id
@@ -71,8 +154,8 @@ def pop_search(
           AND (? = 1 OR d.quarantined = 0)
         ORDER BY
             CASE WHEN lower(d.state) = lower(?) THEN 0 ELSE 1 END,
-            CASE WHEN d.chunk_type = 'table' THEN 0 ELSE 1 END,
-            rank ASC
+            rank ASC,
+            CASE WHEN d.chunk_type = 'table' THEN 0 ELSE 1 END
         LIMIT ?
     """
 
@@ -104,7 +187,12 @@ def pop_search(
             "quarantined": bool(r["quarantined"]),
             "quarantine_reason": r["quarantine_reason"],
             "title": r["title"],
-            "excerpt": r["excerpt"],
+            "excerpt": _extract_centered_excerpt(
+                r["content"],
+                active_tokens,
+                max_chars=max_excerpt_chars,
+                is_table=(r["chunk_type"] == "table"),
+            ),
         }
         for r in rows
     ]

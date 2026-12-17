@@ -120,6 +120,15 @@ def test_qa_gate1_catches_dosage_loss():
     assert any("GATE1_DOSAGE_LOSS" in f for f in res.gate_failures)
 
 
+def test_qa_gate1_catches_multiset_dosage_drop():
+    # Raw bbox has '2 ml/L' twice, Docling dropped the second occurrence
+    grid = [["Pest", "Dose"], ["Pest A", "2 ml/L"], ["Pest B", ""]]
+    raw = "Pest Dose Pest A 2 ml/L Pest B 2 ml/L"
+    res = run_7_qa_gates(grid, raw, crops=("rice",))
+    assert not res.passed
+    assert any("GATE1_DOSAGE_LOSS" in f for f in res.gate_failures)
+
+
 def test_qa_gate2_catches_non_rectangular_and_empty_header():
     grid = [["", ""], ["Row1", "10 kg/ha", "extra"]]
     res = run_7_qa_gates(grid, "10 kg/ha", crops=("rice",))
@@ -152,6 +161,32 @@ def test_qa_gate6_catches_dot_leader_repetition_and_headerless_top():
     assert not res.passed
     assert any("GATE6_REPETITION_LOOP" in f for f in res.gate_failures)
     assert any("GATE6_CONTINUATION_NO_HEADER" in f for f in res.gate_failures)
+
+
+def test_qa_gate6_allows_normal_repeated_agronomic_phrases():
+    # Normal agronomic table cells (~0.35 3-gram repetition) must NOT be false-rejected
+    cell = "Apply 2 ml/L at 30 days or 2 ml/L at 45 days after sowing"
+    grid = [["Pest", "Recommendation"], ["Leaf folder", cell]]
+    res = run_7_qa_gates(grid, cell, has_header=True, crops=("rice",))
+    assert res.passed is True
+
+
+def test_resolve_page_crops_and_full_text_cibrc_scan():
+    from src.config import OPTION_C_CORPUS
+    from src.ingest.fetch_parse import resolve_page_crops
+    from src.ingest.qa_gates import scan_cibrc_violations
+
+    icar = OPTION_C_CORPUS[0]
+    assert resolve_page_crops(icar, 31) == ("bajra",)
+    assert resolve_page_crops(icar, 65) == ("jowar",)
+    assert resolve_page_crops(icar, 80) == ("ragi",)
+    assert resolve_page_crops(icar, 100) == ("other",)
+
+    # Mancozeb past char 450 must be caught on Jowar, NOT falsely flagged on Ragi
+    long_text = ("Clean agronomy notes. " * 40) + "Spray Mancozeb 75% WP at 2 g/L."
+    assert len(long_text) > 600
+    assert scan_cibrc_violations(long_text, crops=("jowar",)) != []
+    assert scan_cibrc_violations(long_text, crops=("ragi",)) == []
 
 
 def test_qa_gate7_catches_cibrc_bans():

@@ -9,9 +9,9 @@
       "pages": 147,
       "quarantined": false,
       "tables_total": 42,
-      "tables_passed": 20,
+      "tables_passed": 29,
       "tables_cibrc_quarantined": 0,
-      "tables_qa_rejected": 22,
+      "tables_qa_rejected": 13,
       "stcr_equations_found": 0,
       "stcr_equations_sample": []
     },
@@ -24,9 +24,9 @@
       "pages": 75,
       "quarantined": false,
       "tables_total": 62,
-      "tables_passed": 27,
+      "tables_passed": 47,
       "tables_cibrc_quarantined": 1,
-      "tables_qa_rejected": 34,
+      "tables_qa_rejected": 14,
       "stcr_equations_found": 8,
       "stcr_equations_sample": [
         {
@@ -60,9 +60,9 @@
       "pages": 38,
       "quarantined": false,
       "tables_total": 37,
-      "tables_passed": 19,
+      "tables_passed": 23,
       "tables_cibrc_quarantined": 0,
-      "tables_qa_rejected": 18,
+      "tables_qa_rejected": 14,
       "stcr_equations_found": 4,
       "stcr_equations_sample": [
         {
@@ -92,9 +92,9 @@
       "pages": 18,
       "quarantined": true,
       "tables_total": 18,
-      "tables_passed": 6,
+      "tables_passed": 9,
       "tables_cibrc_quarantined": 0,
-      "tables_qa_rejected": 12,
+      "tables_qa_rejected": 9,
       "stcr_equations_found": 1,
       "stcr_equations_sample": [
         {
@@ -104,5 +104,5 @@
       ]
     }
   ],
-  "total_rejected_tables": 86
+  "total_rejected_tables": 50
 }

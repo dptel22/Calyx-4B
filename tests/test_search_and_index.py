@@ -69,3 +69,92 @@ def test_trilingual_fts5_search_and_quarantine(tmp_path: Path):
     )
     assert res_q_explicit["count"] == 1
     assert res_q_explicit["results"][0]["quarantined"] is True
+
+
+def test_bm25_beats_irrelevant_table_and_preserves_deep_dosage(tmp_path: Path):
+    parsed_dir = tmp_path / "parsed"
+    parsed_dir.mkdir()
+    db_path = tmp_path / "pop.sqlite"
+
+    deep_prose = (
+        ("General cotton field preparation and spacing notes. " * 30)
+        + "For whitefly control in cotton, spray Imidacloprid 17.8% SL at 0.5 ml/L."
+    )
+    assert len(deep_prose) > 1500
+
+    sample_chunks = [
+        {
+            "doc_id": "TNAU_CPG_COTTON_2019_p001_t001",
+            "source_id": "TNAU_CPG_COTTON_2019",
+            "crop": "cotton",
+            "state": "Tamil Nadu",
+            "page_no": 1,
+            "chunk_type": "table",
+            "quarantined": False,
+            "quarantine_reason": "",
+            "title": "Cotton Climate Table",
+            "content": "T_Max 40C T_Min 12C Rainfall 500-700 mm",
+        },
+        {
+            "doc_id": "TNAU_CPG_COTTON_2019_p027_prose",
+            "source_id": "TNAU_CPG_COTTON_2019",
+            "crop": "cotton",
+            "state": "Tamil Nadu",
+            "page_no": 27,
+            "chunk_type": "prose",
+            "quarantined": False,
+            "quarantine_reason": "",
+            "title": "Cotton Whitefly Management",
+            "content": deep_prose,
+        },
+    ]
+    (parsed_dir / "cotton.json").write_text(json.dumps(sample_chunks), encoding="utf-8")
+    build_sqlite_index(parsed_dir=parsed_dir, db_path=db_path)
+
+    # Hindi query with crop + pest MUST rank whitefly prose #1 (not climate table!)
+    res_hi = pop_search(crop="cotton", query="कपास सफेद मक्खी", state="Tamil Nadu", db_path=db_path)
+    assert res_hi["count"] >= 1
+    assert res_hi["results"][0]["doc_id"] == "TNAU_CPG_COTTON_2019_p027_prose"
+    # Deep dosage past char 1500 must be visible in centered excerpt (not cut at 600 chars)
+    assert "0.5 ml/L" in res_hi["results"][0]["excerpt"]
+
+
+def test_table_excerpt_preserves_header_row(tmp_path: Path):
+    parsed_dir = tmp_path / "parsed"
+    parsed_dir.mkdir()
+    db_path = tmp_path / "pop.sqlite"
+
+    header = "Pest\tRecommended Chemical\tDosage (ml/L)"
+    filler_rows = "\n".join(f"Minor pest {i}\tNeem oil\t3.0 ml/L" for i in range(80))
+    target_row = "Stem borer\tChlorantraniliprole 18.5% SC\t0.3 ml/L"
+    big_table = f"{header}\n{filler_rows}\n{target_row}"
+    assert len(big_table) > 2200
+
+    chunks = [
+        {
+            "doc_id": "TNAU_CPG_RICE_2019_p061_t053",
+            "source_id": "TNAU_CPG_RICE_2019",
+            "crop": "rice",
+            "state": "Tamil Nadu",
+            "page_no": 61,
+            "chunk_type": "table",
+            "quarantined": False,
+            "quarantine_reason": "",
+            "title": "Rice Pest Management Table",
+            "content": big_table,
+        }
+    ]
+    (parsed_dir / "rice.json").write_text(json.dumps(chunks), encoding="utf-8")
+    build_sqlite_index(parsed_dir=parsed_dir, db_path=db_path)
+
+    res = pop_search(
+        crop="rice",
+        query="Chlorantraniliprole",
+        state="Tamil Nadu",
+        db_path=db_path,
+        max_excerpt_chars=800,
+    )
+    assert res["count"] == 1
+    excerpt = res["results"][0]["excerpt"]
+    assert excerpt.startswith(header)
+    assert "0.3 ml/L" in excerpt
