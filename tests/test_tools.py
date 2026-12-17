@@ -50,11 +50,13 @@ def test_cibrc_nationwide_and_crop_specific_bans():
     res_mono = check_cibrc_rule(crop="maize", chemical_name="Monocrotophos 36% SL")
     assert res_mono["allowed"] is False
 
-    # Carbofuran restricted strictly to 3% CG
+    # Carbofuran restricted strictly to 3% CG (missing formulation also blocked)
     res_carb_ok = check_cibrc_rule(crop="rice", chemical_name="Carbofuran", formulation="3% CG")
     assert res_carb_ok["allowed"] is True
     res_carb_bad = check_cibrc_rule(crop="rice", chemical_name="Carbofuran", formulation="50% SP")
     assert res_carb_bad["allowed"] is False
+    res_carb_none = check_cibrc_rule(crop="rice", chemical_name="Carbofuran", formulation=None)
+    assert res_carb_none["allowed"] is False
 
     # Crop-specific ban: Mancozeb banned on Jowar, not on Rice
     res_jowar = check_cibrc_rule(crop="jowar", chemical_name="Mancozeb")
@@ -126,6 +128,13 @@ def test_fertilizer_south_indian_complex_grade_zero_overshoot():
     assert ferts["complex_kg"] > 0.0
     assert ferts["urea_46_0_0"] >= 0.0
     assert ferts["mop_0_0_60"] >= 0.0
+    # Verify exact N, P2O5, K2O mass balance within rounding tolerance
+    total_n = ferts["complex_kg"] * 0.17 + ferts["dap_18_46_0"] * 0.18 + ferts["urea_46_0_0"] * 0.46
+    total_p = ferts["complex_kg"] * 0.17 + ferts["dap_18_46_0"] * 0.46 + ferts["ssp_0_16_0"] * 0.16
+    total_k = ferts["complex_kg"] * 0.17 + ferts["mop_0_0_60"] * 0.60
+    assert total_n == pytest.approx(80.0, abs=0.2)
+    assert total_p == pytest.approx(40.0, abs=0.2)
+    assert total_k == pytest.approx(40.0, abs=0.2)
 
 
 def test_land_unit_conversions_and_bigha_clarification():
@@ -138,6 +147,8 @@ def test_land_unit_conversions_and_bigha_clarification():
 
     bare_bigha = convert_land_unit(2.0, "bigha")
     assert bare_bigha["needs_clarification"] is True
+    unknown_bigha = convert_land_unit(1.0, "bigha", state="UnknownState")
+    assert unknown_bigha["needs_clarification"] is True
 
     up_bigha = convert_land_unit(1.0, "bigha", state="Uttar Pradesh")
     hp_bigha = convert_land_unit(1.0, "bigha", state="Himachal Pradesh")
@@ -174,6 +185,16 @@ def test_spray_dilution_knapsack_and_low_volume_phytotoxicity():
     )
     assert lv["phytotoxicity_risk"] is True
     assert any("PHYTOTOXICITY TRAP" in w for w in lv["warnings"])
+
+    # > 5.0% foliar concentration must trigger high-concentration safety warning
+    hc = calculate_spray_dilution(
+        active_or_product_name="Neem oil EC",
+        formulation_type="EC",
+        recommended_rate=60.0,
+        rate_unit="ml/L",
+    )
+    assert hc["phytotoxicity_risk"] is True
+    assert any("HIGH CONCENTRATION WARNING" in w for w in hc["warnings"])
 
 
 def test_verification_card_rendering():

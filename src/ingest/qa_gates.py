@@ -30,7 +30,9 @@ BROKEN_LIGATURE_RE = re.compile(
     re.IGNORECASE,
 )
 INEQUALITY_OP_RE = re.compile(r"(<=|>=|!=|≤|≥|≠|\u0338)")
-# Context hints where kg/ha represents yield/biomass rather than pesticide/NPK dosage
+# Character 3-gram repetition ceiling (runaway VLM dot-leader loops score >0.75;
+# normal agronomic tables with repeated units/phrases score 0.30-0.48).
+MAX_3GRAM_REPETITION = 0.65
 YIELD_CONTEXT_RE = re.compile(r"\b(?:yield|grain|fodder|stover|straw|kapas|seed\s*cotton)\b", re.I)
 FERT_PCT_CONTEXT_RE = re.compile(
     r"\b(?:germination|moisture|purity|n\b|p2o5|k2o|urea|dap|ssp|mop|ec|wp|wdg|sl|sc|cg|sp|gr)\b",
@@ -250,7 +252,10 @@ def run_7_qa_gates(
         raw_dosage_nums = [
             _normalize_num(m.group(1)) for m in DOSAGE_TOKEN_RE.finditer(raw_bbox_text)
         ]
-        missing_dosage = [t for t in raw_dosage_nums if cell_nums[t] == 0]
+        raw_dosage_counts = Counter(raw_dosage_nums)
+        missing_dosage = [
+            tok for tok, need in raw_dosage_counts.items() if cell_nums[tok] < need
+        ]
         metrics["missing_dosage_tokens"] = missing_dosage
 
         if missing_dosage:
@@ -329,8 +334,10 @@ def run_7_qa_gates(
             failures.append(f"GATE6_CELL_OVERFLOW: cell length {len(cell)} >= 500 chars")
             break
         rep = _char_3gram_repetition(cell)
-        if rep >= 0.30:
-            failures.append(f"GATE6_REPETITION_LOOP: 3-gram repetition {rep:.2f} >= 0.30")
+        if rep >= MAX_3GRAM_REPETITION:
+            failures.append(
+                f"GATE6_REPETITION_LOOP: 3-gram repetition {rep:.2f} >= {MAX_3GRAM_REPETITION:.2f}"
+            )
             break
     if is_page_top and not has_header:
         failures.append("GATE6_CONTINUATION_NO_HEADER: page-top table lacks header styling")

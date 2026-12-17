@@ -33,7 +33,25 @@ from src.ingest.qa_gates import (
     expand_docling_table_to_grid,
     load_cibrc_rules,
     run_7_qa_gates,
+    scan_cibrc_violations,
 )
+
+# Verified 1-indexed PDF page ranges for ICAR-IIMR GAP Manual (Dec 2025)
+ICAR_IIMR_PAGE_CROPS: tuple[tuple[int, int, tuple[str, ...]], ...] = (
+    (24, 47, ("bajra",)),
+    (48, 73, ("jowar",)),
+    (74, 87, ("ragi",)),
+    (88, 147, ("other",)),
+)
+
+
+def resolve_page_crops(source: CorpusSource, page_no: int) -> tuple[str, ...]:
+    """Assign chapter-specific crop tags for multi-crop manuals (prevents crop bleed)."""
+    if source.source_id == "ICAR_IIMR_GAP_2025":
+        for start_p, end_p, crops in ICAR_IIMR_PAGE_CROPS:
+            if start_p <= page_no <= end_p:
+                return crops
+    return source.crops
 
 # Regex detecting real TNAU STCR-IPNS target-yield equations like "FN = 4.39 T - 0.52 SN"
 STCR_EQ_RE = re.compile(
@@ -174,13 +192,14 @@ def parse_and_validate_source(
             else:
                 raw_bbox_text = page.extract_text() or ""
 
+            page_crops = resolve_page_crops(source, page_no)
             grid, has_header = expand_docling_table_to_grid(table)
             gate = run_7_qa_gates(
                 grid,
                 raw_bbox_text,
                 has_header=has_header,
                 is_page_top=is_page_top,
-                crops=source.crops,
+                crops=page_crops,
                 rules=cibrc_rules,
             )
 
@@ -192,7 +211,7 @@ def parse_and_validate_source(
                     {
                         "doc_id": doc_id,
                         "source_id": source.source_id,
-                        "crop": ",".join(source.crops),
+                        "crop": ",".join(page_crops),
                         "state": source.state,
                         "page_no": page_no,
                         "chunk_type": "table",
@@ -212,7 +231,7 @@ def parse_and_validate_source(
                         {
                             "doc_id": doc_id,
                             "source_id": source.source_id,
-                            "crop": ",".join(source.crops),
+                            "crop": ",".join(page_crops),
                             "state": source.state,
                             "page_no": page_no,
                             "chunk_type": "table",
@@ -235,17 +254,16 @@ def parse_and_validate_source(
                         }
                     )
 
-        # 2. Extract page-level prose chunks (from pdfplumber text layer) for non-table context
+        # 2. Extract page-level prose chunks (from pdfplumber text layer) with FULL-PAGE CIBRC scan
         for page_no, page in enumerate(pdf.pages, start=1):
             text = (page.extract_text() or "").strip()
             if not text:
                 continue
+            page_crops = resolve_page_crops(source, page_no)
             doc_id = f"{source.source_id}_p{page_no:03d}_prose"
             cibrc_hits = [
                 h["chemical"]
-                for h in run_7_qa_gates(
-                    [[text[:450]]], text[:450], crops=source.crops, rules=cibrc_rules
-                ).cibrc_hits
+                for h in scan_cibrc_violations(text, crops=page_crops, rules=cibrc_rules)
             ]
             is_quarantined = source.quarantined or bool(cibrc_hits)
             q_reason = source.quarantine_reason or (
@@ -255,7 +273,7 @@ def parse_and_validate_source(
                 {
                     "doc_id": doc_id,
                     "source_id": source.source_id,
-                    "crop": ",".join(source.crops),
+                    "crop": ",".join(page_crops),
                     "state": source.state,
                     "page_no": page_no,
                     "chunk_type": "prose",
