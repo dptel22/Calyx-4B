@@ -1,0 +1,37 @@
+{
+  "crops": {
+    "rice": ["rice", "paddy", "dhan", "dhaan", "chawal", "धान", "चावल", "nel", "nellu", "நெல்", "அரிசி"],
+    "cotton": ["cotton", "kapas", "kapaas", "rui", "कपास", "paruthi", "பருத்தி"],
+    "ragi": ["ragi", "finger millet", "mandua", "madua", "nachni", "रागी", "मंडुआ", "मडुआ", "kelvaragu", "கேழ்வரகு", "ராகி"],
+    "bajra": ["bajra", "pearl millet", "bajri", "बाजरा", "kambu", "cumbu", "கம்பு"],
+    "jowar": ["jowar", "sorghum", "jawar", "juar", "ज्वार", "cholam", "solam", "சோளம்"],
+    "maize": ["maize", "corn", "makka", "makki", "मक्का", "makkacholam", "மக்காச்சோளம்"]
+  },
+  "pests_and_diseases": {
+    "stem borer": ["stem borer", "tana chedak", "tana chhedak", "तना छेदक", "thandu thulaippan", "தண்டு துளைப்பான்"],
+    "blast": ["blast", "neck blast", "leaf blast", "jhulsa", "ब्लास्ट", "झुलसा", "kulai noi", "குலை நோய்"],
+    "brown plant hopper": ["brown plant hopper", "bph", "bhura mahu", "भूरा फुदका", "pugalai", "புகையான்"],
+    "bollworm": ["bollworm", "pink bollworm", "american bollworm", "gulabi sundi", "गुलाबी सुंडी", "kaai puzhu", "காய்ப்புழு"],
+    "whitefly": ["whitefly", "safed makkhi", "सफेद मक्खी", "vellai ee", "வெள்ளை ஈ"],
+    "aphid": ["aphid", "mahu", "chepa", "माहू", "चेपा", "asuvini", "அசுவினி"],
+    "shoot fly": ["shoot fly", "praroh makkhi", "प्ररोह मक्खी", "kuruthu ee", "குருத்து ஈ"],
+    "downy mildew": ["downy mildew", "tulasita", "मृदुरोमिल आसिता", "adi saambal", "அடி சாம்பல் நோய்"],
+    "ergot": ["ergot", "chepa rog", "अर्गट", "then ozhugal", "தேன் ஒழுகல்"]
+  },
+  "agronomic_terms": {
+    "fertilizer": ["fertilizer", "npk", "urea", "dap", "ssp", "mop", "khad", "khaad", "खाद", "उर्वरक", "uram", "உரம்"],
+    "seed rate": ["seed rate", "beej dar", "बीज दर", "vidhai alavu", "விதை அளவு"],
+    "spacing": ["spacing", "duri", "दूरी", "idaiveli", "இடைவெளி"],
+    "weed": ["weed", "herbicide", "kharpatwar", "खरपतवार", "kalai", "களை"],
+    "spray": ["spray", "pesticide", "dawai", "chhidkav", "छिड़काव", "दवाई", "marundhu", "மருந்து", "தெளிப்பு"]
+  },
+  "brands": {
+    "chlorantraniliprole": ["coragen", "कोराजन", "கோராஜன்"],
+    "flubendiamide": ["fame", "फेम", "ஃபேம்"],
+    "imidacloprid": ["confidor", "कॉन्फिडोर", "கான்ஃபிடோர்"],
+    "fipronil": ["regent", "रीजेंट", "ரீஜென்ட்"],
+    "carbendazim": ["bavistin", "बाविस्टिन", "பாவிஸ்டின்"],
+    "tricyclazole": ["beam", "बीम", "பீம்"],
+    "mancozeb": ["dithane m-45", "indofil m-45", "डायथेन", "இண்டோஃபில்"]
+  }
+}

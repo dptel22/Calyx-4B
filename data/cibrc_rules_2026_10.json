@@ -1,0 +1,149 @@
+{
+  "metadata": {
+    "registry": "CIB&RC India Statutory List (Banned, Refused Registration, Restricted)",
+    "effective_date": "2026-10-31",
+    "source_url": "https://ppqs.gov.in/sites/default/files/list_of_pesticides_which_are_banned_refused_registration_and_restricted_in_use%20%2831.10.26%29.pdf",
+    "notes": "Statutory blocklist + crop-specific bans + restricted formulations. Under the Insecticides Act, 1968, absence from this blocklist does NOT imply legal label-claim approval on a crop."
+  },
+  "nationwide_bans": {
+    "paraquat": {
+      "canonical_name": "Paraquat Dichloride",
+      "aliases": ["paraquat", "paraquat dichloride", "gramoxone"],
+      "order": "S.O. 5234(E), 22.09.2026",
+      "reason": "Banned nationwide in India under S.O. 5234(E) (Sept 22, 2026)."
+    },
+    "endosulfan": {
+      "canonical_name": "Endosulfan",
+      "aliases": ["endosulfan", "thiodan"],
+      "order": "Supreme Court of India ban (2011/2017)",
+      "reason": "Banned nationwide in India; still appears in undated legacy PoP PDFs."
+    },
+    "ddt": {
+      "canonical_name": "DDT",
+      "aliases": ["ddt", "dichlorodiphenyltrichloroethane"],
+      "order": "CIB&RC Agricultural Ban",
+      "reason": "Banned for agricultural use in India."
+    },
+    "lindane": {
+      "canonical_name": "Lindane (Gamma-HCH)",
+      "aliases": ["lindane", "gamma-hch", "bhc"],
+      "order": "CIB&RC Statutory Ban",
+      "reason": "Banned nationwide in India."
+    },
+    "phosphamidon": {
+      "canonical_name": "Phosphamidon",
+      "aliases": ["phosphamidon", "dimecron"],
+      "order": "CIB&RC Statutory Ban",
+      "reason": "Banned nationwide in India."
+    },
+    "dichlorvos": {
+      "canonical_name": "Dichlorvos",
+      "aliases": ["dichlorvos", "ddvp", "nuvan"],
+      "order": "CIB&RC Statutory Ban",
+      "reason": "Banned nationwide in India."
+    }
+  },
+  "discontinued_or_restricted_formulations": {
+    "monocrotophos": {
+      "canonical_name": "Monocrotophos 36% SL / WSC",
+      "aliases": ["monocrotophos", "monocrotophos 36", "monocrotophos 36% sl", "monocrotophos 36 wsc", "nuvacron", "monocil"],
+      "order": "S.O. 4294(E), 03.10.2023",
+      "blocked_crops": ["*"],
+      "reason": "Monocrotophos 36% SL discontinued under S.O. 4294(E) and banned on vegetables/seed treatment."
+    },
+    "carbofuran": {
+      "canonical_name": "Carbofuran",
+      "aliases": ["carbofuran", "furadan"],
+      "order": "S.O. 4294(E)",
+      "allowed_formulation_only": "3% CG",
+      "reason": "Restricted strictly to 3% CG formulation; higher concentrations and wettable/liquid formulations are banned."
+    }
+  },
+  "crop_specific_bans": {
+    "jowar": {
+      "mancozeb": {
+        "canonical_name": "Mancozeb",
+        "aliases": ["mancozeb", "dithane m-45", "indofil m-45"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Mancozeb is prohibited on Jowar/Sorghum under S.O. 4294(E)."
+      },
+      "malathion": {
+        "canonical_name": "Malathion",
+        "aliases": ["malathion", "cythion"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Malathion is prohibited on Jowar/Sorghum under S.O. 4294(E)."
+      },
+      "quinalphos": {
+        "canonical_name": "Quinalphos",
+        "aliases": ["quinalphos", "ekalux"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Quinalphos is prohibited on Jowar/Sorghum under S.O. 4294(E)."
+      }
+    },
+    "sorghum": {
+      "mancozeb": {
+        "canonical_name": "Mancozeb",
+        "aliases": ["mancozeb", "dithane m-45", "indofil m-45"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Mancozeb is prohibited on Jowar/Sorghum under S.O. 4294(E)."
+      },
+      "malathion": {
+        "canonical_name": "Malathion",
+        "aliases": ["malathion", "cythion"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Malathion is prohibited on Jowar/Sorghum under S.O. 4294(E)."
+      },
+      "quinalphos": {
+        "canonical_name": "Quinalphos",
+        "aliases": ["quinalphos", "ekalux"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Quinalphos is prohibited on Jowar/Sorghum under S.O. 4294(E)."
+      }
+    },
+    "ber": {
+      "chlorpyriphos": {
+        "canonical_name": "Chlorpyriphos",
+        "aliases": ["chlorpyriphos", "chlorpyrifos", "dursban"],
+        "order": "CIB&RC Restricted List",
+        "reason": "Chlorpyriphos is prohibited on Ber."
+      }
+    },
+    "citrus": {
+      "chlorpyriphos": {
+        "canonical_name": "Chlorpyriphos",
+        "aliases": ["chlorpyriphos", "chlorpyrifos", "dursban"],
+        "order": "CIB&RC Restricted List",
+        "reason": "Chlorpyriphos is prohibited on Citrus."
+      }
+    },
+    "tobacco": {
+      "chlorpyriphos": {
+        "canonical_name": "Chlorpyriphos",
+        "aliases": ["chlorpyriphos", "chlorpyrifos", "dursban"],
+        "order": "CIB&RC Restricted List",
+        "reason": "Chlorpyriphos is prohibited on Tobacco."
+      }
+    }
+  },
+  "brand_to_active": {
+    "coragen": "chlorantraniliprole",
+    "fame": "flubendiamide",
+    "confidor": "imidacloprid",
+    "regent": "fipronil",
+    "bavistin": "carbendazim",
+    "beam": "tricyclazole",
+    "amistar": "azoxystrobin",
+    "caldan": "cartap hydrochloride",
+    "rogor": "dimethoate",
+    "gramoxone": "paraquat",
+    "nuvan": "dichlorvos",
+    "monocil": "monocrotophos",
+    "nuvacron": "monocrotophos",
+    "ekalux": "quinalphos",
+    "dithane m-45": "mancozeb",
+    "indofil m-45": "mancozeb",
+    "furadan": "carbofuran",
+    "thiodan": "endosulfan",
+    "dursban": "chlorpyriphos"
+  }
+}

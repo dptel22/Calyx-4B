@@ -3,7 +3,18 @@ name = "calyx-4b"
 version = "0.1.0"
 description = "Open-weight, offline-first Indian agricultural AI agent (working name isolated in src/config.py)."
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = [
+    "httpx>=0.28.0",
+    "pdfplumber>=0.11.4",
+    "pydantic>=2.10.0",
+    "pypdfium2>=4.30.0",
+]
+
+[project.optional-dependencies]
+ingest = [
+    "docling>=2.74.0",
+    "docling-core>=2.74.0",
+]
 
 [dependency-groups]
 dev = [
@@ -21,3 +32,10 @@ select = ["E", "F", "I", "W", "UP", "B"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+pythonpath = ["."]
+
+[tool.uv]
+environments = [
+    "sys_platform == 'win32'",
+    "sys_platform == 'linux'",
+]
