@@ -132,8 +132,8 @@ def pop_search(
     if not fts_expr:
         return {"crop": inp.crop, "state": inp.state, "results": []}
 
-    # Rank strictly by state preference -> BM25 relevance -> table tiebreaker
-    # (never let an irrelevant table outrank a high-BM25 prose page).
+    # Rank strictly by exact chapter crop -> state preference -> BM25 relevance -> table tiebreaker
+    # (stops multi-crop front-matter / ToC pages outranking dedicated crop chapters).
     sql = """
         SELECT
             d.doc_id,
@@ -153,6 +153,7 @@ def pop_search(
           AND (? = 'other' OR lower(d.crop) LIKE '%' || lower(?) || '%')
           AND (? = 1 OR d.quarantined = 0)
         ORDER BY
+            CASE WHEN ? != 'other' AND lower(d.crop) = lower(?) THEN 0 ELSE 1 END,
             CASE WHEN lower(d.state) = lower(?) THEN 0 ELSE 1 END,
             rank ASC,
             CASE WHEN d.chunk_type = 'table' THEN 0 ELSE 1 END
@@ -169,6 +170,8 @@ def pop_search(
                 crop_filter,
                 crop_filter,
                 1 if inp.include_quarantined else 0,
+                crop_filter,
+                crop_filter,
                 inp.state,
                 inp.top_k,
             ),

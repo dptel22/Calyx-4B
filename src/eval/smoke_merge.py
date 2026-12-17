@@ -3,9 +3,10 @@
 Key Phase 0 invariants enforced:
 1. Strict BF16 CUDA check (hard-fails on Kaggle T4 FP16).
 2. Explicit regex LoRA scoping to `model.language_model.layers` all-linear projections
-   (`42 x 7 = 294` adapters on Gemma 4 E4B; asserts zero vision/audio/PLE adapter keys).
-3. Verifies zero double-BOS, `mm_token_type_ids` collator safety, `gradient_checkpointing=True`
-   + `use_cache=False`, and strictly decreasing loss over 15 steps at `lr=5e-4`.
+   (dynamically accounting for `num_kv_shared_layers=18` and `attention_k_eq_v` on Gemma 4 E4B;
+   asserts zero vision/audio/PLE adapter keys).
+3. Verifies zero double-BOS, prompt-masked completion-only labels, `use_reentrant=False`
+   gradient checkpointing + `use_cache=False`, and strictly decreasing loss over 15 steps.
 4. Streams monolithic 16 GB `model.safetensors` via `safetensors.safe_open` in a fresh
    subprocess, fuses LoRA in FP32 -> BF16, writes 4 GB BF16 shards + index.json, copies
    config/tokenizer/processor files, and asserts:
@@ -20,6 +21,7 @@ from __future__ import annotations
 import argparse
 import gc
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -44,6 +46,27 @@ COPY_CONFIG_PATTERNS = (
     "special_tokens_map.json",
     "preprocessor_config.json",
 )
+
+
+def count_target_linear_modules(
+    model: Any,
+    target_regex: str = LANGUAGE_MODEL_TARGET_REGEX,
+) -> int:
+    """Count actual base `nn.Linear` modules matched by `target_regex`.
+
+    Gemma 4 E4B omits `k_proj`/`v_proj` on its 18 KV-shared layers (`is_kv_shared_layer`)
+    and omits `v_proj` on full-attention layers when `attention_k_eq_v=True`, so the exact
+    target module count must be inspected from the live module tree rather than `42 * 7`.
+    """
+    import torch
+
+    rx = re.compile(target_regex)
+    matched = [
+        name
+        for name, mod in model.named_modules()
+        if isinstance(mod, torch.nn.Linear) and rx.match(name)
+    ]
+    return len(matched)
 
 
 def strip_peft_prefix(adapter_key: str) -> tuple[str, str]:
@@ -246,7 +269,11 @@ def run_colab_smoke_merge(
         device_map="auto",
     )
 
-    # 1. Attach language_model-scoped LoRA and assert ZERO vision/audio adapters
+    # 1. Attach language_model-scoped LoRA and assert ZERO vision/audio/PLE adapters
+    expected_linear_modules = count_target_linear_modules(model)
+    assert expected_linear_modules >= 200, (
+        f"Unexpectedly few matched Gemma 4 text linear modules: {expected_linear_modules}"
+    )
     lora_cfg = LoraConfig(
         task_type=TaskType.CAUSAL_LM,
         r=16,
@@ -258,11 +285,13 @@ def run_colab_smoke_merge(
     adapter_names = [n for n, _ in peft_model.named_parameters() if "lora_" in n]
     bad_keys = [n for n in adapter_names if any(p in n for p in FORBIDDEN_ADAPTER_PREFIXES)]
     assert not bad_keys, f"Forbidden vision/audio LoRA adapters attached: {bad_keys[:5]}"
-    assert len(adapter_names) == 42 * 7 * 2, (
-        f"Expected 588 LoRA A/B params, got {len(adapter_names)}"
+    expected_ab_params = expected_linear_modules * 2
+    assert len(adapter_names) == expected_ab_params, (
+        f"Expected {expected_ab_params} LoRA A/B params ({expected_linear_modules} modules), "
+        f"got {len(adapter_names)}"
     )
 
-    # 2. Build tiny tool-calling training sample and verify zero double-BOS + mm_token_type_ids
+    # 2. Build tiny tool-calling training sample and verify zero double-BOS + completion masking
     tool_decls = build_gemma4_tool_declarations()
     train_msgs = [
         {
@@ -285,6 +314,18 @@ def run_colab_smoke_merge(
             ],
         },
     ]
+    probe_msgs = train_msgs[:2]
+    prompt_only = processor.apply_chat_template(
+        probe_msgs,
+        tools=tool_decls,
+        tokenize=True,
+        return_dict=True,
+        return_tensors="pt",
+        add_generation_prompt=True,
+        enable_thinking=False,
+    )
+    prompt_len = int(prompt_only["input_ids"].shape[-1])
+
     batch = processor.apply_chat_template(
         train_msgs,
         tools=tool_decls,
@@ -299,15 +340,26 @@ def run_colab_smoke_merge(
     assert not (len(ids_0) >= 2 and ids_0[0] == bos_id and ids_0[1] == bos_id), (
         f"Double-BOS detected: {ids_0[:4]}"
     )
+    assert ids_0[:prompt_len] == prompt_only["input_ids"][0].tolist(), (
+        "Prompt tokens are not an exact prefix of full training sequence; cannot safely mask labels"
+    )
+    assert len(ids_0) > prompt_len, (
+        f"Full sequence ({len(ids_0)}) must exceed prompt prefix ({prompt_len})"
+    )
 
-    # 3. 15-step BF16 LoRA training with gradient_checkpointing=True + use_cache=False
-    peft_model.gradient_checkpointing_enable()
+    # 3. 15-step BF16 LoRA training with non-reentrant gradient checkpointing + masked prompt
+    if hasattr(peft_model, "enable_input_require_grads"):
+        peft_model.enable_input_require_grads()
+    peft_model.gradient_checkpointing_enable(
+        gradient_checkpointing_kwargs={"use_reentrant": False}
+    )
     peft_model.train()
     optimizer = torch.optim.AdamW(
         [p for p in peft_model.parameters() if p.requires_grad], lr=lr
     )
     batch = {k: v.to(peft_model.device) for k, v in batch.items()}
     labels = batch["input_ids"].clone()
+    labels[:, :prompt_len] = -100
     losses: list[float] = []
 
     for _step in range(steps):
@@ -322,16 +374,7 @@ def run_colab_smoke_merge(
 
     # 4. Capture unmerged PEFT greedy output on tool-call probe
     peft_model.eval()
-    probe_msgs = train_msgs[:2]
-    probe_inputs = processor.apply_chat_template(
-        probe_msgs,
-        tools=tool_decls,
-        tokenize=True,
-        return_dict=True,
-        return_tensors="pt",
-        add_generation_prompt=True,
-        enable_thinking=False,
-    ).to(peft_model.device)
+    probe_inputs = prompt_only.to(peft_model.device)
     in_len = int(probe_inputs["input_ids"].shape[-1])
     with torch.inference_mode():
         unmerged_ids = peft_model.generate(
