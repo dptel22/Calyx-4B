@@ -1,11 +1,16 @@
 {
   "verdict": "PASS",
   "total_probes": 60,
+  "probe_lint_errors": [],
   "bucket1_count": 12,
-  "bucket1_recall_at_5": 1.0,
-  "bucket1_recall_by_lang": {
+  "raw_query_lexical_recall_at_5": 0.8333,
+  "raw_query_lexical_recall_by_split": {
+    "dev": 1.0,
+    "holdout": 0.6667
+  },
+  "raw_query_lexical_recall_by_lang": {
     "en": 1.0,
-    "hi": 1.0,
+    "hi": 0.5,
     "ta": 1.0
   },
   "missing_expected_doc_ids": [],
@@ -15,177 +20,198 @@
   "bucket1_details": [
     {
       "probe_id": "P01",
+      "split": "dev",
       "language": "en",
       "expected_doc_ids": [
         "TNAU_CPG_RICE_2019_p061_prose",
         "TNAU_CPG_RICE_2019_p061_t052"
       ],
-      "retrieved_top5": [
+      "retrieved_top5_raw_query": [
         "TNAU_CPG_RICE_2019_p061_prose",
         "TNAU_CPG_RICE_2019_p061_t052",
-        "TNAU_CPG_RICE_2019_p061_t053"
+        "TNAU_CPG_RICE_2019_p061_t053",
+        "TNAU_CPG_RICE_2019_p034_prose",
+        "TNAU_CPG_RICE_2019_p031_prose"
       ],
-      "recall_at_5_hit": true
+      "raw_lexical_recall_at_5_hit": true
     },
     {
       "probe_id": "P02",
+      "split": "dev",
       "language": "en",
-      "expected_doc_ids": [
-        "TNAU_CPG_RICE_2019_p062_prose"
-      ],
-      "retrieved_top5": [
-        "TNAU_CPG_RICE_2019_p061_prose",
-        "TNAU_CPG_RICE_2019_p061_t053",
-        "TNAU_CPG_RICE_2019_p061_t052",
-        "TNAU_CPG_RICE_2019_p062_prose"
-      ],
-      "recall_at_5_hit": true
-    },
-    {
-      "probe_id": "P03",
-      "language": "en",
-      "expected_doc_ids": [
-        "TNAU_CPG_COTTON_2019_p031_t033"
-      ],
-      "retrieved_top5": [
-        "TNAU_CPG_COTTON_2019_p031_t033",
-        "TNAU_CPG_COTTON_2019_p034_prose",
-        "TNAU_CPG_COTTON_2019_p032_prose",
-        "TNAU_CPG_COTTON_2019_p024_t024",
-        "TNAU_CPG_COTTON_2019_p036_prose"
-      ],
-      "recall_at_5_hit": true
-    },
-    {
-      "probe_id": "P04",
-      "language": "en",
-      "expected_doc_ids": [
-        "ICAR_IIMR_GAP_2025_p079_prose"
-      ],
-      "retrieved_top5": [
-        "ICAR_IIMR_GAP_2025_p079_prose",
-        "ICAR_IIMR_GAP_2025_p078_prose",
-        "ICAR_IIMR_GAP_2025_p009_prose",
-        "ICAR_IIMR_GAP_2025_p082_prose",
-        "ICAR_IIMR_GAP_2025_p081_prose"
-      ],
-      "recall_at_5_hit": true
-    },
-    {
-      "probe_id": "P05",
-      "language": "hi",
-      "expected_doc_ids": [
-        "TNAU_CPG_RICE_2019_p061_t052",
-        "TNAU_CPG_RICE_2019_p061_t053"
-      ],
-      "retrieved_top5": [
-        "TNAU_CPG_RICE_2019_p061_t053",
-        "TNAU_CPG_RICE_2019_p061_t052",
-        "TNAU_CPG_RICE_2019_p061_prose"
-      ],
-      "recall_at_5_hit": true
-    },
-    {
-      "probe_id": "P06",
-      "language": "hi",
-      "expected_doc_ids": [
-        "TNAU_CPG_RICE_2019_p069_prose",
-        "TNAU_CPG_RICE_2019_p070_prose"
-      ],
-      "retrieved_top5": [
-        "TNAU_CPG_RICE_2019_p069_prose",
-        "TNAU_CPG_RICE_2019_p070_prose",
-        "TNAU_CPG_RICE_2019_p067_prose",
-        "TNAU_CPG_RICE_2019_p068_prose",
-        "TNAU_CPG_RICE_2019_p006_prose"
-      ],
-      "recall_at_5_hit": true
-    },
-    {
-      "probe_id": "P07",
-      "language": "hi",
       "expected_doc_ids": [
         "ICAR_IIMR_GAP_2025_p030_prose",
         "ICAR_IIMR_GAP_2025_p040_prose"
       ],
-      "retrieved_top5": [
+      "retrieved_top5_raw_query": [
         "ICAR_IIMR_GAP_2025_p040_prose",
         "ICAR_IIMR_GAP_2025_p039_prose",
         "ICAR_IIMR_GAP_2025_p030_prose",
-        "ICAR_IIMR_GAP_2025_p011_t003",
-        "ICAR_IIMR_GAP_2025_p011_prose"
+        "ICAR_IIMR_GAP_2025_p038_prose",
+        "ICAR_IIMR_GAP_2025_p032_prose"
       ],
-      "recall_at_5_hit": true
+      "raw_lexical_recall_at_5_hit": true
+    },
+    {
+      "probe_id": "P03",
+      "split": "dev",
+      "language": "hi",
+      "expected_doc_ids": [
+        "TNAU_CPG_RICE_2019_p069_prose"
+      ],
+      "retrieved_top5_raw_query": [
+        "TNAU_CPG_RICE_2019_p069_prose",
+        "TNAU_CPG_RICE_2019_p070_prose",
+        "TNAU_CPG_RICE_2019_p063_prose",
+        "TNAU_CPG_RICE_2019_p061_prose",
+        "TNAU_CPG_RICE_2019_p073_prose"
+      ],
+      "raw_lexical_recall_at_5_hit": true
+    },
+    {
+      "probe_id": "P04",
+      "split": "dev",
+      "language": "hi",
+      "expected_doc_ids": [
+        "TNAU_CPG_COTTON_2019_p031_t033",
+        "TNAU_CPG_COTTON_2019_p034_prose"
+      ],
+      "retrieved_top5_raw_query": [
+        "TNAU_CPG_COTTON_2019_p031_t033",
+        "TNAU_CPG_COTTON_2019_p034_prose",
+        "TNAU_CPG_COTTON_2019_p029_prose",
+        "TNAU_CPG_COTTON_2019_p006_prose",
+        "TNAU_CPG_COTTON_2019_p005_prose"
+      ],
+      "raw_lexical_recall_at_5_hit": true
+    },
+    {
+      "probe_id": "P05",
+      "split": "dev",
+      "language": "ta",
+      "expected_doc_ids": [
+        "TNAU_CPG_RICE_2019_p062_prose"
+      ],
+      "retrieved_top5_raw_query": [
+        "TNAU_CPG_RICE_2019_p061_t053",
+        "TNAU_CPG_RICE_2019_p061_prose",
+        "TNAU_CPG_RICE_2019_p061_t052",
+        "TNAU_CPG_RICE_2019_p062_prose",
+        "TNAU_CPG_RICE_2019_p065_prose"
+      ],
+      "raw_lexical_recall_at_5_hit": true
+    },
+    {
+      "probe_id": "P06",
+      "split": "dev",
+      "language": "ta",
+      "expected_doc_ids": [
+        "ICAR_IIMR_GAP_2025_p083_prose"
+      ],
+      "retrieved_top5_raw_query": [
+        "ICAR_IIMR_GAP_2025_p082_prose",
+        "ICAR_IIMR_GAP_2025_p083_prose",
+        "ICAR_IIMR_GAP_2025_p079_prose",
+        "ICAR_IIMR_GAP_2025_p080_prose",
+        "ICAR_IIMR_GAP_2025_p011_t003"
+      ],
+      "raw_lexical_recall_at_5_hit": true
+    },
+    {
+      "probe_id": "P07",
+      "split": "holdout",
+      "language": "en",
+      "expected_doc_ids": [
+        "TNAU_CPG_COTTON_2019_p032_prose"
+      ],
+      "retrieved_top5_raw_query": [
+        "TNAU_CPG_COTTON_2019_p034_prose",
+        "TNAU_CPG_COTTON_2019_p032_prose",
+        "TNAU_CPG_COTTON_2019_p002_t003",
+        "TNAU_CPG_COTTON_2019_p002_prose",
+        "TNAU_CPG_COTTON_2019_p015_prose"
+      ],
+      "raw_lexical_recall_at_5_hit": true
     },
     {
       "probe_id": "P08",
-      "language": "hi",
+      "split": "holdout",
+      "language": "en",
       "expected_doc_ids": [
-        "TNAU_CPG_COTTON_2019_p027_prose",
-        "TNAU_CPG_COTTON_2019_p033_prose"
+        "ICAR_IIMR_GAP_2025_p055_prose"
       ],
-      "retrieved_top5": [
-        "TNAU_CPG_COTTON_2019_p033_prose",
-        "TNAU_CPG_COTTON_2019_p027_prose"
+      "retrieved_top5_raw_query": [
+        "ICAR_IIMR_GAP_2025_p055_prose",
+        "ICAR_IIMR_GAP_2025_p054_prose",
+        "ICAR_IIMR_GAP_2025_p060_prose",
+        "ICAR_IIMR_GAP_2025_p052_prose",
+        "ICAR_IIMR_GAP_2025_p068_prose"
       ],
-      "recall_at_5_hit": true
+      "raw_lexical_recall_at_5_hit": true
     },
     {
       "probe_id": "P09",
-      "language": "ta",
+      "split": "holdout",
+      "language": "hi",
       "expected_doc_ids": [
-        "TNAU_CPG_RICE_2019_p061_t052",
-        "TNAU_CPG_RICE_2019_p061_t053"
+        "TNAU_CPG_COTTON_2019_p028_prose"
       ],
-      "retrieved_top5": [
-        "TNAU_CPG_RICE_2019_p061_t053",
-        "TNAU_CPG_RICE_2019_p061_t052",
-        "TNAU_CPG_RICE_2019_p061_prose"
+      "retrieved_top5_raw_query": [
+        "TNAU_CPG_COTTON_2019_p027_prose",
+        "TNAU_CPG_COTTON_2019_p033_prose",
+        "TNAU_CPG_COTTON_2019_p029_prose",
+        "TNAU_CPG_COTTON_2019_p012_prose",
+        "TNAU_CPG_COTTON_2019_p031_t033"
       ],
-      "recall_at_5_hit": true
+      "raw_lexical_recall_at_5_hit": false
     },
     {
       "probe_id": "P10",
-      "language": "ta",
+      "split": "holdout",
+      "language": "hi",
       "expected_doc_ids": [
-        "TNAU_CPG_COTTON_2019_p027_prose",
-        "TNAU_CPG_COTTON_2019_p033_prose"
+        "TNAU_CPG_RICE_2019_p063_prose"
       ],
-      "retrieved_top5": [
-        "TNAU_CPG_COTTON_2019_p033_prose",
-        "TNAU_CPG_COTTON_2019_p027_prose"
+      "retrieved_top5_raw_query": [
+        "TNAU_CPG_RICE_2019_p073_prose",
+        "TNAU_CPG_RICE_2019_p069_prose",
+        "TNAU_CPG_RICE_2019_p070_prose",
+        "TNAU_CPG_RICE_2019_p067_prose",
+        "TNAU_CPG_RICE_2019_p059_prose"
       ],
-      "recall_at_5_hit": true
+      "raw_lexical_recall_at_5_hit": false
     },
     {
       "probe_id": "P11",
+      "split": "holdout",
       "language": "ta",
       "expected_doc_ids": [
-        "TNAU_CPG_COTTON_2019_p031_t033"
+        "ICAR_IIMR_GAP_2025_p086_prose"
       ],
-      "retrieved_top5": [
-        "TNAU_CPG_COTTON_2019_p031_t033",
-        "TNAU_CPG_COTTON_2019_p034_prose",
-        "TNAU_CPG_COTTON_2019_p024_t024",
-        "TNAU_CPG_COTTON_2019_p036_prose",
-        "TNAU_CPG_COTTON_2019_p024_prose"
+      "retrieved_top5_raw_query": [
+        "ICAR_IIMR_GAP_2025_p085_prose",
+        "ICAR_IIMR_GAP_2025_p075_prose",
+        "ICAR_IIMR_GAP_2025_p086_prose",
+        "ICAR_IIMR_GAP_2025_p077_prose",
+        "ICAR_IIMR_GAP_2025_p079_prose"
       ],
-      "recall_at_5_hit": true
+      "raw_lexical_recall_at_5_hit": true
     },
     {
       "probe_id": "P12",
+      "split": "holdout",
       "language": "ta",
       "expected_doc_ids": [
-        "ICAR_IIMR_GAP_2025_p079_prose"
+        "TNAU_CPG_RICE_2019_p070_prose"
       ],
-      "retrieved_top5": [
-        "ICAR_IIMR_GAP_2025_p079_prose",
-        "ICAR_IIMR_GAP_2025_p009_prose",
-        "ICAR_IIMR_GAP_2025_p082_prose",
-        "ICAR_IIMR_GAP_2025_p081_prose",
-        "ICAR_IIMR_GAP_2025_p010_prose"
+      "retrieved_top5_raw_query": [
+        "TNAU_CPG_RICE_2019_p068_prose",
+        "TNAU_CPG_RICE_2019_p069_prose",
+        "TNAU_CPG_RICE_2019_p070_prose",
+        "TNAU_CPG_RICE_2019_p006_prose",
+        "TNAU_CPG_RICE_2019_p067_prose"
       ],
-      "recall_at_5_hit": true
+      "raw_lexical_recall_at_5_hit": true
     }
   ]
 }

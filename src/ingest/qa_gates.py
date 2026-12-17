@@ -184,21 +184,31 @@ def scan_cibrc_violations(
                 break
 
     for key, info in rules_data.get("discontinued_or_restricted_formulations", {}).items():
+        allowed_form = info.get("allowed_formulation_only")
+        flagged = False
         for alias in info.get("aliases", [key]):
-            if re.search(rf"\b{re.escape(alias.lower())}\b", lower):
-                # Carbofuran is allowed ONLY as 3% CG
-                allowed_form = info.get("allowed_formulation_only")
-                if allowed_form and re.search(r"3\s*%?\s*cg\b", lower):
-                    break
-                hits.append(
-                    {
-                        "chemical": info["canonical_name"],
-                        "scope": "formulation_restricted",
-                        "order": info["order"],
-                        "reason": info["reason"],
-                    }
+            matches = list(re.finditer(rf"\b{re.escape(alias.lower())}\b", lower))
+            if not matches:
+                continue
+            if allowed_form:
+                # Every mention on the chunk must explicitly carry the permitted 3% CG formulation
+                all_permitted = all(
+                    bool(re.match(r"\s*3\s*%?\s*cg\b", lower[m.end() : m.end() + 24]))
+                    for m in matches
                 )
-                break
+                if all_permitted:
+                    continue
+            flagged = True
+            break
+        if flagged:
+            hits.append(
+                {
+                    "chemical": info["canonical_name"],
+                    "scope": "formulation_restricted",
+                    "order": info["order"],
+                    "reason": info["reason"],
+                }
+            )
 
     crop_bans = rules_data.get("crop_specific_bans", {})
     for crop in crops:
