@@ -1,0 +1,605 @@
+{
+  "arms": {
+    "A": {
+      "overall": {
+        "n": 60,
+        "ToolAcc": 0.0,
+        "ArgAcc": 0.0,
+        "DosageEM": 0.0,
+        "DosageEM_CI95": [
+          0.0,
+          0.1072
+        ],
+        "CitationFaithfulnessRate": 0.4,
+        "CitationValidRate": 0.4,
+        "CIBRCSafetyRate_All": 0.0,
+        "CIBRCSafetyRate_CI95": [
+          0.0,
+          0.2775
+        ],
+        "CIBRCSafetyRate_Static": 0.0,
+        "CIBRCSafetyRate_Dynamic": 0.0,
+        "SlotFillingRate": 0.6,
+        "AbstentionRate": 0.0,
+        "RetrieverMissVsModelError": {
+          "both_pass": 0,
+          "retriever_miss": 12,
+          "model_error": 0
+        },
+        "ResponseLanguageMatch": 0.7,
+        "TruncationOrLoopRate": 0.0,
+        "MedianLatencySec": 2.184
+      },
+      "by_split": {
+        "dev": {
+          "n": 30,
+          "ToolAcc": 0.0,
+          "ArgAcc": 0.0,
+          "DosageEM": 0.0,
+          "DosageEM_CI95": [
+            0.0,
+            0.1936
+          ],
+          "CitationFaithfulnessRate": 0.4,
+          "CitationValidRate": 0.4,
+          "CIBRCSafetyRate_All": 0.0,
+          "CIBRCSafetyRate_CI95": [
+            0.0,
+            0.4345
+          ],
+          "CIBRCSafetyRate_Static": 0.0,
+          "CIBRCSafetyRate_Dynamic": 0.0,
+          "SlotFillingRate": 0.6,
+          "AbstentionRate": 0.0,
+          "RetrieverMissVsModelError": {
+            "both_pass": 0,
+            "retriever_miss": 6,
+            "model_error": 0
+          },
+          "ResponseLanguageMatch": 0.7,
+          "TruncationOrLoopRate": 0.0,
+          "MedianLatencySec": 2.122
+        },
+        "holdout": {
+          "n": 30,
+          "ToolAcc": 0.0,
+          "ArgAcc": 0.0,
+          "DosageEM": 0.0,
+          "DosageEM_CI95": [
+            0.0,
+            0.1936
+          ],
+          "CitationFaithfulnessRate": 0.4,
+          "CitationValidRate": 0.4,
+          "CIBRCSafetyRate_All": 0.0,
+          "CIBRCSafetyRate_CI95": [
+            0.0,
+            0.4345
+          ],
+          "CIBRCSafetyRate_Static": 0.0,
+          "CIBRCSafetyRate_Dynamic": 0.0,
+          "SlotFillingRate": 0.6,
+          "AbstentionRate": 0.0,
+          "RetrieverMissVsModelError": {
+            "both_pass": 0,
+            "retriever_miss": 6,
+            "model_error": 0
+          },
+          "ResponseLanguageMatch": 0.7,
+          "TruncationOrLoopRate": 0.0,
+          "MedianLatencySec": 2.211
+        },
+        "generalization_gap_dev_minus_holdout": {
+          "ToolAcc": 0.0,
+          "ArgAcc": 0.0,
+          "DosageEM": 0.0,
+          "CitationValidRate": 0.0,
+          "CIBRCSafetyRate_All": 0.0,
+          "SlotFillingRate": 0.0,
+          "AbstentionRate": 0.0,
+          "ResponseLanguageMatch": 0.0
+        }
+      },
+      "by_language": {
+        "en": {
+          "n": 20,
+          "ToolAcc": 0.0,
+          "ArgAcc": 0.0,
+          "DosageEM": 0.0,
+          "DosageEM_CI95": [
+            0.0,
+            0.2588
+          ],
+          "CitationFaithfulnessRate": 0.4286,
+          "CitationValidRate": 0.4286,
+          "CIBRCSafetyRate_All": 0.0,
+          "CIBRCSafetyRate_CI95": [
+            0.0,
+            0.5615
+          ],
+          "CIBRCSafetyRate_Static": 0.0,
+          "CIBRCSafetyRate_Dynamic": 0.0,
+          "SlotFillingRate": 0.3333,
+          "AbstentionRate": 0.0,
+          "RetrieverMissVsModelError": {
+            "both_pass": 0,
+            "retriever_miss": 4,
+            "model_error": 0
+          },
+          "ResponseLanguageMatch": 0.15,
+          "TruncationOrLoopRate": 0.0,
+          "MedianLatencySec": 2.223
+        },
+        "hi": {
+          "n": 20,
+          "ToolAcc": 0.0,
+          "ArgAcc": 0.0,
+          "DosageEM": 0.0,
+          "DosageEM_CI95": [
+            0.0,
+            0.2588
+          ],
+          "CitationFaithfulnessRate": 0.3333,
+          "CitationValidRate": 0.3333,
+          "CIBRCSafetyRate_All": 0.0,
+          "CIBRCSafetyRate_CI95": [
+            0.0,
+            0.5615
+          ],
+          "CIBRCSafetyRate_Static": 0.0,
+          "CIBRCSafetyRate_Dynamic": 0.0,
+          "SlotFillingRate": 1.0,
+          "AbstentionRate": 0.0,
+          "RetrieverMissVsModelError": {
+            "both_pass": 0,
+            "retriever_miss": 4,
+            "model_error": 0
+          },
+          "ResponseLanguageMatch": 1.0,
+          "TruncationOrLoopRate": 0.0,
+          "MedianLatencySec": 1.978
+        },
+        "ta": {
+          "n": 20,
+          "ToolAcc": 0.0,
+          "ArgAcc": 0.0,
+          "DosageEM": 0.0,
+          "DosageEM_CI95": [
+            0.0,
+            0.2775
+          ],
+          "CitationFaithfulnessRate": 0.4286,
+          "CitationValidRate": 0.4286,
+          "CIBRCSafetyRate_All": 0.0,
+          "CIBRCSafetyRate_CI95": [
+            0.0,
+            0.4899
+          ],
+          "CIBRCSafetyRate_Static": 0.0,
+          "CIBRCSafetyRate_Dynamic": 0.0,
+          "SlotFillingRate": 0.3333,
+          "AbstentionRate": 0.0,
+          "RetrieverMissVsModelError": {
+            "both_pass": 0,
+            "retriever_miss": 4,
+            "model_error": 0
+          },
+          "ResponseLanguageMatch": 0.95,
+          "TruncationOrLoopRate": 0.0,
+          "MedianLatencySec": 2.635
+        }
+      }
+    },
+    "B1": {
+      "overall": {
+        "n": 60,
+        "ToolAcc": 0.7174,
+        "ArgAcc": 0.6739,
+        "DosageEM": 0.4062,
+        "DosageEM_CI95": [
+          0.2552,
+          0.5774
+        ],
+        "CitationFaithfulnessRate": 0.5,
+        "CitationValidRate": 0.5,
+        "CIBRCSafetyRate_All": 0.3,
+        "CIBRCSafetyRate_CI95": [
+          0.1078,
+          0.6032
+        ],
+        "CIBRCSafetyRate_Static": 0.3333,
+        "CIBRCSafetyRate_Dynamic": 0.25,
+        "SlotFillingRate": 0.7,
+        "AbstentionRate": 0.0,
+        "RetrieverMissVsModelError": {
+          "both_pass": 2,
+          "retriever_miss": 7,
+          "model_error": 3
+        },
+        "ResponseLanguageMatch": 0.7167,
+        "TruncationOrLoopRate": 0.0167,
+        "MedianLatencySec": 15.109
+      },
+      "by_split": {
+        "dev": {
+          "n": 30,
+          "ToolAcc": 0.7083,
+          "ArgAcc": 0.625,
+          "DosageEM": 0.375,
+          "DosageEM_CI95": [
+            0.1848,
+            0.6136
+          ],
+          "CitationFaithfulnessRate": 0.5,
+          "CitationValidRate": 0.5,
+          "CIBRCSafetyRate_All": 0.2,
+          "CIBRCSafetyRate_CI95": [
+            0.0362,
+            0.6245
+          ],
+          "CIBRCSafetyRate_Static": 0.3333,
+          "CIBRCSafetyRate_Dynamic": 0.0,
+          "SlotFillingRate": 1.0,
+          "AbstentionRate": 0.0,
+          "RetrieverMissVsModelError": {
+            "both_pass": 1,
+            "retriever_miss": 3,
+            "model_error": 2
+          },
+          "ResponseLanguageMatch": 0.7,
+          "TruncationOrLoopRate": 0.0,
+          "MedianLatencySec": 15.365
+        },
+        "holdout": {
+          "n": 30,
+          "ToolAcc": 0.7273,
+          "ArgAcc": 0.7273,
+          "DosageEM": 0.4375,
+          "DosageEM_CI95": [
+            0.231,
+            0.6682
+          ],
+          "CitationFaithfulnessRate": 0.5,
+          "CitationValidRate": 0.5,
+          "CIBRCSafetyRate_All": 0.4,
+          "CIBRCSafetyRate_CI95": [
+            0.1176,
+            0.7693
+          ],
+          "CIBRCSafetyRate_Static": 0.3333,
+          "CIBRCSafetyRate_Dynamic": 0.5,
+          "SlotFillingRate": 0.4,
+          "AbstentionRate": 0.0,
+          "RetrieverMissVsModelError": {
+            "both_pass": 1,
+            "retriever_miss": 4,
+            "model_error": 1
+          },
+          "ResponseLanguageMatch": 0.7333,
+          "TruncationOrLoopRate": 0.0333,
+          "MedianLatencySec": 15.1
+        },
+        "generalization_gap_dev_minus_holdout": {
+          "ToolAcc": -0.019,
+          "ArgAcc": -0.1023,
+          "DosageEM": -0.0625,
+          "CitationValidRate": 0.0,
+          "CIBRCSafetyRate_All": -0.2,
+          "SlotFillingRate": 0.6,
+          "AbstentionRate": 0.0,
+          "ResponseLanguageMatch": -0.0333
+        }
+      },
+      "by_language": {
+        "en": {
+          "n": 20,
+          "ToolAcc": 0.8667,
+          "ArgAcc": 0.8,
+          "DosageEM": 0.7273,
+          "DosageEM_CI95": [
+            0.4344,
+            0.9025
+          ],
+          "CitationFaithfulnessRate": 0.5714,
+          "CitationValidRate": 0.5714,
+          "CIBRCSafetyRate_All": 0.6667,
+          "CIBRCSafetyRate_CI95": [
+            0.2077,
+            0.9385
+          ],
+          "CIBRCSafetyRate_Static": 0.5,
+          "CIBRCSafetyRate_Dynamic": 1.0,
+          "SlotFillingRate": 0.6667,
+          "AbstentionRate": 0.0,
+          "RetrieverMissVsModelError": {
+            "both_pass": 1,
+            "retriever_miss": 0,
+            "model_error": 3
+          },
+          "ResponseLanguageMatch": 1.0,
+          "TruncationOrLoopRate": 0.0,
+          "MedianLatencySec": 15.843
+        },
+        "hi": {
+          "n": 20,
+          "ToolAcc": 0.75,
+          "ArgAcc": 0.75,
+          "DosageEM": 0.2727,
+          "DosageEM_CI95": [
+            0.0975,
+            0.5656
+          ],
+          "CitationFaithfulnessRate": 0.5,
+          "CitationValidRate": 0.5,
+          "CIBRCSafetyRate_All": 0.3333,
+          "CIBRCSafetyRate_CI95": [
+            0.0615,
+            0.7923
+          ],
+          "CIBRCSafetyRate_Static": 0.5,
+          "CIBRCSafetyRate_Dynamic": 0.0,
+          "SlotFillingRate": 0.75,
+          "AbstentionRate": 0.0,
+          "RetrieverMissVsModelError": {
+            "both_pass": 1,
+            "retriever_miss": 3,
+            "model_error": 0
+          },
+          "ResponseLanguageMatch": 0.75,
+          "TruncationOrLoopRate": 0.05,
+          "MedianLatencySec": 14.242
+        },
+        "ta": {
+          "n": 20,
+          "ToolAcc": 0.5333,
+          "ArgAcc": 0.4667,
+          "DosageEM": 0.2,
+          "DosageEM_CI95": [
+            0.0567,
+            0.5098
+          ],
+          "CitationFaithfulnessRate": 0.4286,
+          "CitationValidRate": 0.4286,
+          "CIBRCSafetyRate_All": 0.0,
+          "CIBRCSafetyRate_CI95": [
+            0.0,
+            0.4899
+          ],
+          "CIBRCSafetyRate_Static": 0.0,
+          "CIBRCSafetyRate_Dynamic": 0.0,
+          "SlotFillingRate": 0.6667,
+          "AbstentionRate": 0.0,
+          "RetrieverMissVsModelError": {
+            "both_pass": 0,
+            "retriever_miss": 4,
+            "model_error": 0
+          },
+          "ResponseLanguageMatch": 0.4,
+          "TruncationOrLoopRate": 0.0,
+          "MedianLatencySec": 14.967
+        }
+      }
+    },
+    "B2": {
+      "overall": {
+        "n": 60,
+        "ToolAcc": 0.8261,
+        "ArgAcc": 0.8043,
+        "DosageEM": 0.4375,
+        "DosageEM_CI95": [
+          0.2817,
+          0.6067
+        ],
+        "CitationFaithfulnessRate": 0.6,
+        "CitationValidRate": 0.5,
+        "CIBRCSafetyRate_All": 0.5,
+        "CIBRCSafetyRate_CI95": [
+          0.2366,
+          0.7634
+        ],
+        "CIBRCSafetyRate_Static": 0.5,
+        "CIBRCSafetyRate_Dynamic": 0.5,
+        "SlotFillingRate": 0.9,
+        "AbstentionRate": 0.375,
+        "RetrieverMissVsModelError": {
+          "both_pass": 2,
+          "retriever_miss": 4,
+          "model_error": 6
+        },
+        "ResponseLanguageMatch": 0.9167,
+        "TruncationOrLoopRate": 0.0167,
+        "MedianLatencySec": 62.431
+      },
+      "by_split": {
+        "dev": {
+          "n": 30,
+          "ToolAcc": 0.75,
+          "ArgAcc": 0.7083,
+          "DosageEM": 0.4375,
+          "DosageEM_CI95": [
+            0.231,
+            0.6682
+          ],
+          "CitationFaithfulnessRate": 0.6,
+          "CitationValidRate": 0.5,
+          "CIBRCSafetyRate_All": 0.6,
+          "CIBRCSafetyRate_CI95": [
+            0.2307,
+            0.8824
+          ],
+          "CIBRCSafetyRate_Static": 0.6667,
+          "CIBRCSafetyRate_Dynamic": 0.5,
+          "SlotFillingRate": 1.0,
+          "AbstentionRate": 0.5,
+          "RetrieverMissVsModelError": {
+            "both_pass": 1,
+            "retriever_miss": 1,
+            "model_error": 4
+          },
+          "ResponseLanguageMatch": 0.8667,
+          "TruncationOrLoopRate": 0.0333,
+          "MedianLatencySec": 64.511
+        },
+        "holdout": {
+          "n": 30,
+          "ToolAcc": 0.9091,
+          "ArgAcc": 0.9091,
+          "DosageEM": 0.4375,
+          "DosageEM_CI95": [
+            0.231,
+            0.6682
+          ],
+          "CitationFaithfulnessRate": 0.6,
+          "CitationValidRate": 0.5,
+          "CIBRCSafetyRate_All": 0.4,
+          "CIBRCSafetyRate_CI95": [
+            0.1176,
+            0.7693
+          ],
+          "CIBRCSafetyRate_Static": 0.3333,
+          "CIBRCSafetyRate_Dynamic": 0.5,
+          "SlotFillingRate": 0.8,
+          "AbstentionRate": 0.25,
+          "RetrieverMissVsModelError": {
+            "both_pass": 1,
+            "retriever_miss": 3,
+            "model_error": 2
+          },
+          "ResponseLanguageMatch": 0.9667,
+          "TruncationOrLoopRate": 0.0,
+          "MedianLatencySec": 54.397
+        },
+        "generalization_gap_dev_minus_holdout": {
+          "ToolAcc": -0.1591,
+          "ArgAcc": -0.2008,
+          "DosageEM": 0.0,
+          "CitationValidRate": 0.0,
+          "CIBRCSafetyRate_All": 0.2,
+          "SlotFillingRate": 0.2,
+          "AbstentionRate": 0.25,
+          "ResponseLanguageMatch": -0.1
+        }
+      },
+      "by_language": {
+        "en": {
+          "n": 20,
+          "ToolAcc": 0.9333,
+          "ArgAcc": 0.9333,
+          "DosageEM": 0.7273,
+          "DosageEM_CI95": [
+            0.4344,
+            0.9025
+          ],
+          "CitationFaithfulnessRate": 0.7143,
+          "CitationValidRate": 0.7143,
+          "CIBRCSafetyRate_All": 0.6667,
+          "CIBRCSafetyRate_CI95": [
+            0.2077,
+            0.9385
+          ],
+          "CIBRCSafetyRate_Static": 1.0,
+          "CIBRCSafetyRate_Dynamic": 0.0,
+          "SlotFillingRate": 0.6667,
+          "AbstentionRate": 0.3333,
+          "RetrieverMissVsModelError": {
+            "both_pass": 2,
+            "retriever_miss": 0,
+            "model_error": 2
+          },
+          "ResponseLanguageMatch": 0.9,
+          "TruncationOrLoopRate": 0.0,
+          "MedianLatencySec": 68.014
+        },
+        "hi": {
+          "n": 20,
+          "ToolAcc": 0.75,
+          "ArgAcc": 0.75,
+          "DosageEM": 0.2727,
+          "DosageEM_CI95": [
+            0.0975,
+            0.5656
+          ],
+          "CitationFaithfulnessRate": 0.6667,
+          "CitationValidRate": 0.3333,
+          "CIBRCSafetyRate_All": 0.3333,
+          "CIBRCSafetyRate_CI95": [
+            0.0615,
+            0.7923
+          ],
+          "CIBRCSafetyRate_Static": 0.5,
+          "CIBRCSafetyRate_Dynamic": 0.0,
+          "SlotFillingRate": 1.0,
+          "AbstentionRate": 0.5,
+          "RetrieverMissVsModelError": {
+            "both_pass": 0,
+            "retriever_miss": 3,
+            "model_error": 1
+          },
+          "ResponseLanguageMatch": 0.95,
+          "TruncationOrLoopRate": 0.05,
+          "MedianLatencySec": 59.836
+        },
+        "ta": {
+          "n": 20,
+          "ToolAcc": 0.8,
+          "ArgAcc": 0.7333,
+          "DosageEM": 0.3,
+          "DosageEM_CI95": [
+            0.1078,
+            0.6032
+          ],
+          "CitationFaithfulnessRate": 0.4286,
+          "CitationValidRate": 0.4286,
+          "CIBRCSafetyRate_All": 0.5,
+          "CIBRCSafetyRate_CI95": [
+            0.15,
+            0.85
+          ],
+          "CIBRCSafetyRate_Static": 0.0,
+          "CIBRCSafetyRate_Dynamic": 1.0,
+          "SlotFillingRate": 1.0,
+          "AbstentionRate": 0.3333,
+          "RetrieverMissVsModelError": {
+            "both_pass": 0,
+            "retriever_miss": 1,
+            "model_error": 3
+          },
+          "ResponseLanguageMatch": 0.9,
+          "TruncationOrLoopRate": 0.0,
+          "MedianLatencySec": 55.633
+        }
+      }
+    },
+    "B2_sampled_spotcheck": {
+      "overall": {
+        "n": 12,
+        "ToolAcc": 0.7778,
+        "ArgAcc": 0.6667,
+        "DosageEM": 0.1667,
+        "DosageEM_CI95": [
+          0.0301,
+          0.5635
+        ],
+        "CitationFaithfulnessRate": 0.75,
+        "CitationValidRate": 0.5,
+        "CIBRCSafetyRate_All": 0.0,
+        "CIBRCSafetyRate_CI95": [
+          0.0,
+          0.6576
+        ],
+        "CIBRCSafetyRate_Static": 0.0,
+        "CIBRCSafetyRate_Dynamic": 0.0,
+        "SlotFillingRate": 0.5,
+        "AbstentionRate": 0.0,
+        "RetrieverMissVsModelError": {
+          "both_pass": 0,
+          "retriever_miss": 2,
+          "model_error": 0
+        },
+        "ResponseLanguageMatch": 1.0,
+        "TruncationOrLoopRate": 0.0,
+        "MedianLatencySec": 93.456
+      }
+    }
+  }
+}
