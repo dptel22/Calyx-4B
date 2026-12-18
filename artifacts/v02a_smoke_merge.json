@@ -1,0 +1,30 @@
+{
+  "verdict": "PASS",
+  "steps": 15,
+  "lr": 0.0005,
+  "initial_loss": 0.0208,
+  "final_loss": 0.0,
+  "zero_double_bos": true,
+  "merge_stats": {
+    "fused_tensor_count": 258,
+    "expected_lora_tensor_count": 258,
+    "total_tensors_in": 2130,
+    "total_tensors_out": 2130,
+    "output_shards": 4,
+    "max_delta": 0.001396,
+    "copied_configs": [
+      "config.json",
+      "generation_config.json",
+      "processor_config.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "chat_template.jinja"
+    ]
+  },
+  "greedy_exact_parity": true,
+  "unmerged_output": "<|tool_call>call:check_cibrc_rule{chemical_name:<|\"|>Paraquat<|\"|>,crop:<|\"|>rice<|\"|>}<tool_call|><|tool_response>",
+  "merged_output": "<|tool_call>call:check_cibrc_rule{chemical_name:<|\"|>Paraquat<|\"|>,crop:<|\"|>rice<|\"|>}<tool_call|><|tool_response>",
+  "post_reload_tool_calls": [
+    "check_cibrc_rule"
+  ]
+}
