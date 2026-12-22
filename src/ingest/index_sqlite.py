@@ -15,6 +15,13 @@ def load_aliases(path: Path = ALIASES_PATH) -> dict[str, dict[str, list[str]]]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _term_regex(term: str) -> str:
+    t = term.lower()
+    if len(t) >= 3 and t.endswith("y"):
+        return rf"\b{re.escape(t[:-1])}(?:y|ies)\b"
+    return rf"\b{re.escape(t)}(?:s|es)?\b"
+
+
 def build_alias_string(
     crop_csv: str,
     content: str,
@@ -31,11 +38,11 @@ def build_alias_string(
 
     for category in ("pests_and_diseases", "agronomic_terms", "brands"):
         for canonical, variants in aliases_data.get(category, {}).items():
-            matched = bool(re.search(rf"\b{re.escape(canonical.lower())}(?:s|es)?\b", lower))
+            matched = bool(re.search(_term_regex(canonical), lower))
             if not matched:
                 for v in variants:
                     if v.isascii() and len(v) >= 3:
-                        if re.search(rf"\b{re.escape(v.lower())}(?:s|es)?\b", lower):
+                        if re.search(_term_regex(v), lower):
                             matched = True
                             break
             if matched:
