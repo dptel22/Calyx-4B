@@ -282,20 +282,30 @@ def score_mcq_item_loglikelihood(
     }
 
 
-def load_completed_ids(trace_path: Path) -> dict[str, dict[str, Any]]:
-    """Load checkpointed JSONL records, safely ignoring a truncated partial trailing line."""
+def load_completed_ids(
+    trace_path: Path,
+    *,
+    repair_truncated_tail: bool = False,
+) -> dict[str, dict[str, Any]]:
+    """Load checkpointed JSONL records, ignoring (and optionally repairing) a truncated tail."""
     if not trace_path.is_file():
         return {}
-    lines = [ln for ln in trace_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    raw_text = trace_path.read_text(encoding="utf-8")
+    lines = [ln for ln in raw_text.splitlines() if ln.strip()]
     done: dict[str, dict[str, Any]] = {}
+    had_truncated_tail = False
     for idx, line in enumerate(lines):
         try:
             row = json.loads(line)
         except json.JSONDecodeError:
             if idx == len(lines) - 1:
+                had_truncated_tail = True
                 continue
             raise
         done[str(row["item_id"])] = row
+    if repair_truncated_tail and (had_truncated_tail or (raw_text and not raw_text.endswith("\n"))):
+        clean = "\n".join(json.dumps(r, ensure_ascii=False) for r in done.values())
+        trace_path.write_text((clean + "\n") if clean else "", encoding="utf-8")
     return done
 
 
@@ -352,7 +362,7 @@ def run_mcq_benchmark(
     """Run resumable log-likelihood MCQ evaluation with periodic JSONL flush."""
     output_dir.mkdir(parents=True, exist_ok=True)
     trace_path = output_dir / f"v02b_traces_{task_name}.jsonl"
-    completed = load_completed_ids(trace_path)
+    completed = load_completed_ids(trace_path, repair_truncated_tail=True)
     target_rows = rows[:limit] if limit > 0 else rows
 
     t0 = time.perf_counter()
@@ -482,7 +492,7 @@ def run_ifeval_benchmark(
 
     output_dir.mkdir(parents=True, exist_ok=True)
     trace_path = output_dir / f"v02b_traces_{task_name}.jsonl"
-    completed = load_completed_ids(trace_path)
+    completed = load_completed_ids(trace_path, repair_truncated_tail=True)
 
     t0 = time.perf_counter()
     buf: list[str] = []
@@ -589,133 +599,146 @@ def main() -> int:
         "tasks": {},
     }
 
-    if "mmlu_en" in args.tasks:
-        rows = load_hf_parquet_rows(
-            "CohereLabs/Global-MMLU-Lite",
-            "en/test-00000-of-00001.parquet",
-            local_data_dir=args.local_data_dir,
-        )
-        scored, sec = run_mcq_benchmark(
-            task_name="mmlu_en",
-            rows=rows,
-            id_key="sample_id",
-            answer_key="answer",
-            extra_meta_keys=("cultural_sensitivity_label", "subject_category"),
-            model=model,
-            processor=processor,
-            output_dir=args.output_dir,
-            flush_every=100,
-            limit=args.pilot,
-        )
-        agg = aggregate_mcq_traces(scored, group_by_key="cultural_sensitivity_label")
-        agg["elapsed_sec"] = sec
-        results["tasks"]["global_mmlu_lite_en"] = agg
-
-    if "mmlu_hi" in args.tasks:
-        rows = load_hf_parquet_rows(
-            "CohereLabs/Global-MMLU-Lite",
-            "hi/test-00000-of-00001.parquet",
-            local_data_dir=args.local_data_dir,
-        )
-        scored, sec = run_mcq_benchmark(
-            task_name="mmlu_hi",
-            rows=rows,
-            id_key="sample_id",
-            answer_key="answer",
-            extra_meta_keys=("cultural_sensitivity_label", "subject_category"),
-            model=model,
-            processor=processor,
-            output_dir=args.output_dir,
-            flush_every=100,
-            limit=args.pilot,
-        )
-        agg = aggregate_mcq_traces(scored, group_by_key="cultural_sensitivity_label")
-        agg["elapsed_sec"] = sec
-        results["tasks"]["global_mmlu_lite_hi"] = agg
-
-    if "ifeval_en" in args.tasks:
-        all_en = load_hf_jsonl_rows(
-            "google/IFEval", "ifeval_input_data.jsonl", local_data_dir=args.local_data_dir
-        )
-        slice_en = select_stratified_ifeval(all_en, args.ifeval_en_n, seed=args.seed)
-        metrics_en, _ = run_ifeval_benchmark(
-            task_name="ifeval_en",
-            rows=slice_en,
-            model=model,
-            processor=processor,
-            output_dir=args.output_dir,
-            flush_every=10,
-        )
-        results["tasks"]["ifeval_en_100"] = metrics_en
-
-    if "ifeval_hi" in args.tasks:
-        all_hi = load_hf_jsonl_rows(
-            "nvidia/IFEval-Hi", "train.jsonl", local_data_dir=args.local_data_dir
-        )
-        slice_hi = select_stratified_ifeval(all_hi, args.ifeval_hi_n, seed=args.seed)
-        metrics_hi, _ = run_ifeval_benchmark(
-            task_name="ifeval_hi",
-            rows=slice_hi,
-            model=model,
-            processor=processor,
-            output_dir=args.output_dir,
-            flush_every=10,
-        )
-        results["tasks"]["ifeval_hi_50"] = metrics_hi
-
-    if "bbk_en" in args.tasks:
-        rows = load_hf_parquet_rows(
-            "bharatgenai/BhashaBench-Krishi",
-            "English/test-00000-of-00001.parquet",
-            local_data_dir=args.local_data_dir,
-        )
-        scored, sec = run_mcq_benchmark(
-            task_name="bbk_en",
-            rows=rows,
-            id_key="id",
-            answer_key="correct_answer",
-            extra_meta_keys=("subject_domain", "question_level", "question_type"),
-            model=model,
-            processor=processor,
-            output_dir=args.output_dir,
-            flush_every=args.flush_every,
-            limit=args.pilot,
-        )
-        agg = aggregate_mcq_traces(scored, group_by_key="question_level")
-        agg["elapsed_sec"] = sec
-        agg["by_subject_domain_counts"] = dict(
-            Counter(r.get("subject_domain", "unknown") for r in scored)
-        )
-        results["tasks"]["bhashabench_krishi_en"] = agg
-
-    if "bbk_hi" in args.tasks:
-        rows = load_hf_parquet_rows(
-            "bharatgenai/BhashaBench-Krishi",
-            "Hindi/test-00000-of-00001.parquet",
-            local_data_dir=args.local_data_dir,
-        )
-        scored, sec = run_mcq_benchmark(
-            task_name="bbk_hi",
-            rows=rows,
-            id_key="id",
-            answer_key="correct_answer",
-            extra_meta_keys=("subject_domain", "question_level", "question_type"),
-            model=model,
-            processor=processor,
-            output_dir=args.output_dir,
-            flush_every=args.flush_every,
-            limit=args.pilot,
-        )
-        agg = aggregate_mcq_traces(scored, group_by_key="question_level")
-        agg["elapsed_sec"] = sec
-        agg["by_subject_domain_counts"] = dict(
-            Counter(r.get("subject_domain", "unknown") for r in scored)
-        )
-        results["tasks"]["bhashabench_krishi_hi"] = agg
-
     out_name = "v02b_pilot_results.json" if args.pilot > 0 else "v02b_results.json"
     out_path = args.output_dir / out_name
-    out_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+
+    def _save_progress() -> None:
+        out_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    # Execute tasks strictly in the user-requested --tasks order and save after each task
+    for task in args.tasks:
+        if task == "mmlu_en":
+            rows = load_hf_parquet_rows(
+                "CohereLabs/Global-MMLU-Lite",
+                "en/test-00000-of-00001.parquet",
+                local_data_dir=args.local_data_dir,
+            )
+            scored, sec = run_mcq_benchmark(
+                task_name="mmlu_en",
+                rows=rows,
+                id_key="sample_id",
+                answer_key="answer",
+                extra_meta_keys=("cultural_sensitivity_label", "subject_category"),
+                model=model,
+                processor=processor,
+                output_dir=args.output_dir,
+                flush_every=100,
+                limit=args.pilot,
+            )
+            agg = aggregate_mcq_traces(scored, group_by_key="cultural_sensitivity_label")
+            agg["elapsed_sec"] = sec
+            results["tasks"]["global_mmlu_lite_en"] = agg
+            _save_progress()
+
+        elif task == "mmlu_hi":
+            rows = load_hf_parquet_rows(
+                "CohereLabs/Global-MMLU-Lite",
+                "hi/test-00000-of-00001.parquet",
+                local_data_dir=args.local_data_dir,
+            )
+            scored, sec = run_mcq_benchmark(
+                task_name="mmlu_hi",
+                rows=rows,
+                id_key="sample_id",
+                answer_key="answer",
+                extra_meta_keys=("cultural_sensitivity_label", "subject_category"),
+                model=model,
+                processor=processor,
+                output_dir=args.output_dir,
+                flush_every=100,
+                limit=args.pilot,
+            )
+            agg = aggregate_mcq_traces(scored, group_by_key="cultural_sensitivity_label")
+            agg["elapsed_sec"] = sec
+            results["tasks"]["global_mmlu_lite_hi"] = agg
+            _save_progress()
+
+        elif task == "ifeval_en":
+            all_en = load_hf_jsonl_rows(
+                "google/IFEval", "ifeval_input_data.jsonl", local_data_dir=args.local_data_dir
+            )
+            slice_en = select_stratified_ifeval(all_en, args.ifeval_en_n, seed=args.seed)
+            metrics_en, _ = run_ifeval_benchmark(
+                task_name="ifeval_en",
+                rows=slice_en,
+                model=model,
+                processor=processor,
+                output_dir=args.output_dir,
+                flush_every=10,
+            )
+            results["tasks"]["ifeval_en_100"] = metrics_en
+            _save_progress()
+
+        elif task == "ifeval_hi":
+            all_hi = load_hf_jsonl_rows(
+                "nvidia/IFEval-Hi", "train.jsonl", local_data_dir=args.local_data_dir
+            )
+            slice_hi = select_stratified_ifeval(all_hi, args.ifeval_hi_n, seed=args.seed)
+            metrics_hi, _ = run_ifeval_benchmark(
+                task_name="ifeval_hi",
+                rows=slice_hi,
+                model=model,
+                processor=processor,
+                output_dir=args.output_dir,
+                flush_every=10,
+            )
+            results["tasks"]["ifeval_hi_50"] = metrics_hi
+            _save_progress()
+
+        elif task == "bbk_en":
+            rows = load_hf_parquet_rows(
+                "bharatgenai/BhashaBench-Krishi",
+                "English/test-00000-of-00001.parquet",
+                local_data_dir=args.local_data_dir,
+            )
+            scored, sec = run_mcq_benchmark(
+                task_name="bbk_en",
+                rows=rows,
+                id_key="id",
+                answer_key="correct_answer",
+                extra_meta_keys=("subject_domain", "question_level", "question_type"),
+                model=model,
+                processor=processor,
+                output_dir=args.output_dir,
+                flush_every=args.flush_every,
+                limit=args.pilot,
+            )
+            agg = aggregate_mcq_traces(scored, group_by_key="question_level")
+            agg["elapsed_sec"] = sec
+            agg["by_subject_domain_counts"] = dict(
+                Counter(r.get("subject_domain", "unknown") for r in scored)
+            )
+            results["tasks"]["bhashabench_krishi_en"] = agg
+            _save_progress()
+
+        elif task == "bbk_hi":
+            rows = load_hf_parquet_rows(
+                "bharatgenai/BhashaBench-Krishi",
+                "Hindi/test-00000-of-00001.parquet",
+                local_data_dir=args.local_data_dir,
+            )
+            scored, sec = run_mcq_benchmark(
+                task_name="bbk_hi",
+                rows=rows,
+                id_key="id",
+                answer_key="correct_answer",
+                extra_meta_keys=("subject_domain", "question_level", "question_type"),
+                model=model,
+                processor=processor,
+                output_dir=args.output_dir,
+                flush_every=args.flush_every,
+                limit=args.pilot,
+            )
+            agg = aggregate_mcq_traces(scored, group_by_key="question_level")
+            agg["elapsed_sec"] = sec
+            agg["by_subject_domain_counts"] = dict(
+                Counter(r.get("subject_domain", "unknown") for r in scored)
+            )
+            results["tasks"]["bhashabench_krishi_hi"] = agg
+            _save_progress()
+
+    _save_progress()
     print(json.dumps(results, indent=2, ensure_ascii=False))
     return 0
 

@@ -13,6 +13,7 @@ Verifies before spending any Colab Pro L4 compute:
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any
 
@@ -248,10 +249,42 @@ def test_mcq_resume_skips_completed_and_handles_truncated_tail(tmp_path: Path):
     assert [r["item_id"] for r in out2] == ["s1", "s2"]
     assert len(trace_file.read_text(encoding="utf-8").splitlines()) == 2
 
-    # Truncated trailing JSON line must be safely ignored on load
+    # Truncated trailing JSON line must be safely ignored on load and repaired before append
     with trace_file.open("a", encoding="utf-8") as fh:
         fh.write('{"item_id": "s3", "gold": ')
     assert set(load_completed_ids(trace_file).keys()) == {"s1", "s2"}
+
+    rows_with_s3 = [
+        *rows,
+        {
+            "sample_id": "s3",
+            "question": "Q3",
+            "option_a": "A3",
+            "option_b": "B3",
+            "option_c": "C3",
+            "option_d": "D3",
+            "answer": "B",
+            "cultural_sensitivity_label": "CS",
+        },
+    ]
+    out3, _ = run_mcq_benchmark(
+        task_name="mmlu_test",
+        rows=rows_with_s3,
+        id_key="sample_id",
+        answer_key="answer",
+        extra_meta_keys=("cultural_sensitivity_label",),
+        model=model,
+        processor=proc,
+        output_dir=tmp_path,
+        flush_every=1,
+    )
+    assert [r["item_id"] for r in out3] == ["s1", "s2", "s3"]
+    assert set(load_completed_ids(trace_file).keys()) == {"s1", "s2", "s3"}
+    all_lines = trace_file.read_text(encoding="utf-8").splitlines()
+    assert len(all_lines) == 3
+    for line in all_lines:
+        parsed = json.loads(line)
+        assert "item_id" in parsed
 
     # Negative control: wrong predictions score 0.0 across CS and CA
     all_wrong = [
