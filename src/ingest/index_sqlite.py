@@ -19,10 +19,11 @@ def build_alias_string(
     crop_csv: str,
     content: str,
     aliases_data: dict[str, dict[str, list[str]]],
+    title: str = "",
 ) -> str:
     """Attach matching EN/HI/Hinglish/TA aliases for crops, pests, terms, and brands."""
     tokens: set[str] = set()
-    lower = content.lower()
+    lower = f"{title}\n{content}".lower()
     crops = [c.strip().lower() for c in crop_csv.split(",") if c.strip()]
 
     for crop in crops:
@@ -30,7 +31,14 @@ def build_alias_string(
 
     for category in ("pests_and_diseases", "agronomic_terms", "brands"):
         for canonical, variants in aliases_data.get(category, {}).items():
-            if re.search(rf"\b{re.escape(canonical.lower())}\b", lower):
+            matched = bool(re.search(rf"\b{re.escape(canonical.lower())}(?:s|es)?\b", lower))
+            if not matched:
+                for v in variants:
+                    if v.isascii() and len(v) >= 3:
+                        if re.search(rf"\b{re.escape(v.lower())}(?:s|es)?\b", lower):
+                            matched = True
+                            break
+            if matched:
                 tokens.add(canonical)
                 tokens.update(variants)
 
@@ -64,7 +72,7 @@ def init_schema(conn: sqlite3.Connection) -> None:
             title,
             content,
             aliases,
-            tokenize='unicode61'
+            tokenize='porter unicode61'
         );
         """
     )
@@ -92,6 +100,7 @@ def build_sqlite_index(
                     chunk.get("crop", ""),
                     chunk.get("content", ""),
                     aliases_data,
+                    title=chunk.get("title", ""),
                 )
                 is_q = 1 if chunk.get("quarantined", False) else 0
                 if is_q:
