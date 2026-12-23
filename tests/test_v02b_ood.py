@@ -351,6 +351,38 @@ def test_ifeval_kwargs_sanitization_and_negative_control():
     good = score_ifeval_official(rows, {"101": "all lowercase works"}, eval_lib=_FakeEvalLib)
     assert good["prompt_level_strict_acc"] == 1.0
 
+    # Also test josejg/instruction_following_eval single-function API (evaluation.py)
+    nltk_called = False
+
+    class _FakeJosejgEvalLib:
+        InputExample = _FakeInput
+
+        @staticmethod
+        def ensure_nltk_resource() -> None:
+            nonlocal nltk_called
+            nltk_called = True
+
+        @staticmethod
+        def test_instruction_following(
+            inp: _FakeInput, resp: str, strict: bool = True
+        ) -> _FakeOut:
+            del inp
+            chk = resp if strict else resp.replace("*", "")
+            return _FakeOut(bool(chk) and chk == chk.lower())
+
+    josejg_res = score_ifeval_official(
+        rows, {"101": "*lowercase with markdown*"}, eval_lib=_FakeJosejgEvalLib
+    )
+    assert nltk_called is True
+    assert josejg_res["prompt_level_strict_acc"] == 1.0
+    assert josejg_res["prompt_level_loose_acc"] == 1.0
+
+    josejg_bad = score_ifeval_official(
+        rows, {"101": "BAD UPPERCASE"}, eval_lib=_FakeJosejgEvalLib
+    )
+    assert josejg_bad["prompt_level_strict_acc"] == 0.0
+    assert josejg_bad["prompt_level_loose_acc"] == 0.0
+
 
 def test_stratified_ifeval_covers_categories_deterministically():
     rows = [

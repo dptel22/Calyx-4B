@@ -440,6 +440,11 @@ def score_ifeval_official(
         except ImportError:
             from instruction_following_eval import evaluation as eval_lib
 
+    if hasattr(eval_lib, "ensure_nltk_resource"):
+        eval_lib.ensure_nltk_resource()
+
+    use_single_fn = hasattr(eval_lib, "test_instruction_following")
+
     strict_prompt_ok = 0
     loose_prompt_ok = 0
     strict_inst_ok = 0
@@ -455,9 +460,13 @@ def score_ifeval_official(
             prompt=str(row["prompt"]),
             kwargs=sanitize_ifeval_kwargs(list(row["kwargs"])),
         )
-        prompt_to_resp = {inp.prompt: resp}
-        s_out = eval_lib.test_instruction_following_strict(inp, prompt_to_resp)
-        l_out = eval_lib.test_instruction_following_loose(inp, prompt_to_resp)
+        if use_single_fn:
+            s_out = eval_lib.test_instruction_following(inp, resp, strict=True)
+            l_out = eval_lib.test_instruction_following(inp, resp, strict=False)
+        else:
+            prompt_to_resp = {inp.prompt: resp}
+            s_out = eval_lib.test_instruction_following_strict(inp, prompt_to_resp)
+            l_out = eval_lib.test_instruction_following_loose(inp, prompt_to_resp)
 
         strict_prompt_ok += int(bool(s_out.follow_all_instructions))
         loose_prompt_ok += int(bool(l_out.follow_all_instructions))
