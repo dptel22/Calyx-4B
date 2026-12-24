@@ -23,6 +23,7 @@ from src.eval.eval_v02b_ood import (
     aggregate_mcq_traces,
     format_mcq_prompt,
     load_completed_ids,
+    merge_results_file,
     run_mcq_benchmark,
     sanitize_ifeval_kwargs,
     score_ifeval_official,
@@ -393,3 +394,17 @@ def test_stratified_ifeval_covers_categories_deterministically():
     s2 = select_stratified_ifeval(rows, 15, seed=42)
     assert [r["key"] for r in s1] == [r["key"] for r in s2]
     assert len({r["instruction_id_list"][0].split(":")[0] for r in s1}) == 5
+
+
+def test_merge_results_file_preserves_prior_tasks(tmp_path: Path):
+    out_path = tmp_path / "v02b_results.json"
+    merge_results_file(
+        out_path, {"metadata": {"seed": 42}, "tasks": {"global_mmlu_lite_en": {"n": 400}}}
+    )
+    merged = merge_results_file(
+        out_path, {"metadata": {"seed": 42}, "tasks": {"bhashabench_krishi_hi": {"n": 2757}}}
+    )
+    assert set(merged["tasks"].keys()) == {"global_mmlu_lite_en", "bhashabench_krishi_hi"}
+    reloaded = json.loads(out_path.read_text(encoding="utf-8"))
+    assert reloaded["tasks"]["global_mmlu_lite_en"]["n"] == 400
+    assert reloaded["tasks"]["bhashabench_krishi_hi"]["n"] == 2757

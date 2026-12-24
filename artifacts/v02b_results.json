@@ -6,7 +6,11 @@
     "do_sample": false,
     "transformers_version": "5.27.1",
     "pilot_limit": 0,
-    "notes": "BhashaBench-Krishi uses BharatGen utils_bbk.py exact prompt + full-option log-likelihood (`acc`). Global-MMLU-Lite excludes Tamil (`ta` not in dataset). IFEval uses official deterministic instruction_following_eval verifiers (josejg/instruction_following_eval). Provenance: all runs used untouched google/gemma-4-E4B-it in BF16 (transformers==5.27.1, enable_thinking=False, do_sample=False); global_mmlu_lite_en/hi, ifeval_en/hi, bhashabench_krishi_hi, and bhashabench_krishi_en[0:7750] ran on Colab Pro L4, and bhashabench_krishi_en[7750:12648] resumed on Colab Pro A100-SXM4-80GB."
+    "seed": 42,
+    "ifeval_en_n": 100,
+    "ifeval_hi_n": 50,
+    "split_role": "external_blind_ood_test_only",
+    "notes": "BhashaBench-Krishi uses BharatGen utils_bbk.py exact prompt + full-option log-likelihood (`acc`, primary metric). Global-MMLU-Lite excludes Tamil (`ta` not in dataset). IFEval uses official deterministic instruction_following_eval verifiers (josejg/instruction_following_eval). External test-only OOD benchmarks (no internal dev/tuning split; dev/holdout gap applies to v0.2a internal eval in artifacts/v02a_results.json). Secondary `acc_letter` values in this locked run used bare 'A'-'D' tokens (future runs encode ' A'-' D' with leading space). `invocation_elapsed_sec` records only the final resumed invocation (0.0 for tasks skipped from cache). Provenance: all runs used untouched google/gemma-4-E4B-it in BF16 (transformers==5.27.1, enable_thinking=False, do_sample=False); global_mmlu_lite_en/hi, ifeval_en/hi, bhashabench_krishi_hi, and bhashabench_krishi_en[0:7750] ran on Colab Pro L4, and bhashabench_krishi_en[7750:12648] resumed on Colab Pro A100-SXM4-80GB."
   },
   "tasks": {
     "global_mmlu_lite_en": {
@@ -32,7 +36,7 @@
           "acc_letter": 0.37
         }
       },
-      "elapsed_sec": 0.0
+      "invocation_elapsed_sec": 0.0
     },
     "global_mmlu_lite_hi": {
       "n": 400,
@@ -57,7 +61,7 @@
           "acc_letter": 0.3
         }
       },
-      "elapsed_sec": 0.0
+      "invocation_elapsed_sec": 0.0
     },
     "ifeval_en_100": {
       "n_prompts": 100,
@@ -70,7 +74,7 @@
       "inst_level_strict_acc": 0.915,
       "prompt_level_loose_acc": 0.87,
       "inst_level_loose_acc": 0.915,
-      "elapsed_sec": 0.0
+      "invocation_elapsed_sec": 0.0
     },
     "ifeval_hi_50": {
       "n_prompts": 50,
@@ -83,7 +87,7 @@
       "inst_level_strict_acc": 0.8,
       "prompt_level_loose_acc": 0.76,
       "inst_level_loose_acc": 0.8143,
-      "elapsed_sec": 0.0
+      "invocation_elapsed_sec": 0.0
     },
     "bhashabench_krishi_hi": {
       "n": 2757,
@@ -114,7 +118,7 @@
           "acc_letter": 0.2665
         }
       },
-      "elapsed_sec": 0.0,
+      "invocation_elapsed_sec": 0.0,
       "by_subject_domain_counts": {
         "Horticulture": 403,
         "Agronomy": 1334,
@@ -167,7 +171,7 @@
           "acc_letter": 0.3075
         }
       },
-      "elapsed_sec": 2216.269,
+      "invocation_elapsed_sec": 2216.269,
       "by_subject_domain_counts": {
         "Agronomy": 3744,
         "Soil Science": 984,
