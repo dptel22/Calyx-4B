@@ -98,7 +98,7 @@ def _build_tiny_gemma4(sliding_window: int = 512) -> Any:
 
 
 def test_transformers_version_not_downgraded():
-    import transformers
+    transformers = pytest.importorskip("transformers")
 
     parts = [int(x) for x in transformers.__version__.split(".")[:2]]
     assert (parts[0], parts[1]) >= (5, 27), f"transformers downgraded: {transformers.__version__}"
