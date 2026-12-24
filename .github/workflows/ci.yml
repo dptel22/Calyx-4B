@@ -16,7 +16,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          LEAKS=$(git ls-files | grep -E '(^data_local/|\.(pdf|sqlite|sqlite3|db)$|^\.env($|\.))' || true)
+          LEAKS=$(git ls-files | grep -E '(^data_local/|\.(pdf|sqlite|sqlite3|db)$|(^|/)\.env($|\.))' || true)
           if [ -n "$LEAKS" ]; then
             echo "::error::Forbidden files tracked in git:"
             echo "$LEAKS"
