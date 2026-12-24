@@ -204,7 +204,10 @@ def score_mcq_item_loglikelihood(
 
     letter_token_ids: list[int] = []
     for letter in OPTION_LETTERS:
-        toks = tokenizer.encode(letter, add_special_tokens=False)
+        # Match full-option continuation convention: single leading space after `Answer:`
+        toks = tokenizer.encode(f" {letter}", add_special_tokens=False)
+        if not toks:
+            toks = tokenizer.encode(letter, add_special_tokens=False)
         if not toks:
             raise ValueError(f"Option letter {letter!r} tokenized to empty sequence")
         letter_token_ids.append(toks[0])
@@ -427,6 +430,43 @@ def run_mcq_benchmark(
     return ordered, elapsed_total
 
 
+def _load_ifeval_lib() -> Any:
+    """Import the official deterministic IFEval verifier, failing fast with install help."""
+    try:
+        from instruction_following_eval import evaluation_lib as eval_lib
+
+        return eval_lib
+    except ImportError:
+        try:
+            from instruction_following_eval import evaluation as eval_lib
+
+            return eval_lib
+        except ImportError as exc:
+            raise RuntimeError(
+                "Missing `instruction_following_eval` scorer. Install with:\n"
+                "  pip install --no-deps "
+                "git+https://github.com/josejg/instruction_following_eval.git\n"
+                "plus runtime deps: langdetect nltk immutabledict absl-py typer rich."
+            ) from exc
+
+
+def merge_results_file(out_path: Path, new_results: dict[str, Any]) -> dict[str, Any]:
+    """Merge `new_results['tasks']` into an existing summary JSON instead of overwriting it."""
+    if out_path.is_file():
+        try:
+            existing = json.loads(out_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            existing = {}
+        merged_tasks = dict(existing.get("tasks", {}))
+        merged_tasks.update(new_results.get("tasks", {}))
+        merged = {**existing, **new_results, "tasks": merged_tasks}
+    else:
+        merged = dict(new_results)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(merged, indent=2, ensure_ascii=False), encoding="utf-8")
+    return merged
+
+
 def score_ifeval_official(
     rows: list[dict[str, Any]],
     responses_by_key: dict[str, str],
@@ -435,10 +475,7 @@ def score_ifeval_official(
 ) -> dict[str, Any]:
     """Score IFEval responses using Google's official `instruction_following_eval` verifiers."""
     if eval_lib is None:
-        try:
-            from instruction_following_eval import evaluation_lib as eval_lib
-        except ImportError:
-            from instruction_following_eval import evaluation as eval_lib
+        eval_lib = _load_ifeval_lib()
 
     if hasattr(eval_lib, "ensure_nltk_resource"):
         eval_lib.ensure_nltk_resource()
@@ -547,7 +584,7 @@ def run_ifeval_benchmark(
     elapsed = round(time.perf_counter() - t0, 3)
     responses_by_key = {k: str(v["response"]) for k, v in completed.items()}
     metrics = score_ifeval_official(rows, responses_by_key)
-    metrics["elapsed_sec"] = elapsed
+    metrics["invocation_elapsed_sec"] = elapsed
     return metrics, elapsed
 
 
@@ -588,6 +625,10 @@ def main() -> int:
     parser.add_argument("--local-data-dir", type=Path, default=None)
     args = parser.parse_args()
 
+    # Fail fast before loading the 16 GB model if IFEval is requested without its scorer
+    if "ifeval_en" in args.tasks or "ifeval_hi" in args.tasks:
+        _load_ifeval_lib()
+
     model, processor = load_gemma4_bf16(MODEL_ID)
     import transformers
 
@@ -599,10 +640,16 @@ def main() -> int:
             "do_sample": False,
             "transformers_version": transformers.__version__,
             "pilot_limit": args.pilot,
+            "seed": args.seed,
+            "ifeval_en_n": args.ifeval_en_n,
+            "ifeval_hi_n": args.ifeval_hi_n,
+            "split_role": "external_blind_ood_test_only",
             "notes": (
                 "BhashaBench-Krishi uses BharatGen utils_bbk.py exact prompt + full-option "
                 "log-likelihood (`acc`). Global-MMLU-Lite excludes Tamil (`ta` not in dataset). "
-                "IFEval uses Google's official deterministic instruction_following_eval verifiers."
+                "IFEval uses official deterministic instruction_following_eval verifiers "
+                "(josejg/instruction_following_eval). External test-only OOD benchmarks "
+                "(no internal dev/tuning split)."
             ),
         },
         "tasks": {},
@@ -613,7 +660,8 @@ def main() -> int:
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
     def _save_progress() -> None:
-        out_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
+        nonlocal results
+        results = merge_results_file(out_path, results)
 
     # Execute tasks strictly in the user-requested --tasks order and save after each task
     for task in args.tasks:
@@ -636,7 +684,7 @@ def main() -> int:
                 limit=args.pilot,
             )
             agg = aggregate_mcq_traces(scored, group_by_key="cultural_sensitivity_label")
-            agg["elapsed_sec"] = sec
+            agg["invocation_elapsed_sec"] = sec
             results["tasks"]["global_mmlu_lite_en"] = agg
             _save_progress()
 
@@ -659,7 +707,7 @@ def main() -> int:
                 limit=args.pilot,
             )
             agg = aggregate_mcq_traces(scored, group_by_key="cultural_sensitivity_label")
-            agg["elapsed_sec"] = sec
+            agg["invocation_elapsed_sec"] = sec
             results["tasks"]["global_mmlu_lite_hi"] = agg
             _save_progress()
 
@@ -676,7 +724,7 @@ def main() -> int:
                 output_dir=args.output_dir,
                 flush_every=10,
             )
-            results["tasks"]["ifeval_en_100"] = metrics_en
+            results["tasks"][f"ifeval_en_{args.ifeval_en_n}"] = metrics_en
             _save_progress()
 
         elif task == "ifeval_hi":
@@ -692,7 +740,7 @@ def main() -> int:
                 output_dir=args.output_dir,
                 flush_every=10,
             )
-            results["tasks"]["ifeval_hi_50"] = metrics_hi
+            results["tasks"][f"ifeval_hi_{args.ifeval_hi_n}"] = metrics_hi
             _save_progress()
 
         elif task == "bbk_en":
@@ -714,7 +762,7 @@ def main() -> int:
                 limit=args.pilot,
             )
             agg = aggregate_mcq_traces(scored, group_by_key="question_level")
-            agg["elapsed_sec"] = sec
+            agg["invocation_elapsed_sec"] = sec
             agg["by_subject_domain_counts"] = dict(
                 Counter(r.get("subject_domain", "unknown") for r in scored)
             )
@@ -740,7 +788,7 @@ def main() -> int:
                 limit=args.pilot,
             )
             agg = aggregate_mcq_traces(scored, group_by_key="question_level")
-            agg["elapsed_sec"] = sec
+            agg["invocation_elapsed_sec"] = sec
             agg["by_subject_domain_counts"] = dict(
                 Counter(r.get("subject_domain", "unknown") for r in scored)
             )
