@@ -1,0 +1,200 @@
+{
+  "metadata": {
+    "model_id": "google/gemma-4-E4B-it",
+    "dtype": "bfloat16",
+    "enable_thinking": false,
+    "do_sample": false,
+    "transformers_version": "5.27.1",
+    "pilot_limit": 0,
+    "notes": "BhashaBench-Krishi uses BharatGen utils_bbk.py exact prompt + full-option log-likelihood (`acc`). Global-MMLU-Lite excludes Tamil (`ta` not in dataset). IFEval uses official deterministic instruction_following_eval verifiers (josejg/instruction_following_eval). Provenance: all runs used untouched google/gemma-4-E4B-it in BF16 (transformers==5.27.1, enable_thinking=False, do_sample=False); global_mmlu_lite_en/hi, ifeval_en/hi, bhashabench_krishi_hi, and bhashabench_krishi_en[0:7750] ran on Colab Pro L4, and bhashabench_krishi_en[7750:12648] resumed on Colab Pro A100-SXM4-80GB."
+  },
+  "tasks": {
+    "global_mmlu_lite_en": {
+      "n": 400,
+      "acc": 0.395,
+      "acc_ci95": [
+        0.3483,
+        0.4437
+      ],
+      "acc_norm": 0.3425,
+      "acc_letter": 0.3425,
+      "by_cultural_sensitivity_label": {
+        "CA": {
+          "n": 200,
+          "acc": 0.385,
+          "acc_norm": 0.315,
+          "acc_letter": 0.315
+        },
+        "CS": {
+          "n": 200,
+          "acc": 0.405,
+          "acc_norm": 0.37,
+          "acc_letter": 0.37
+        }
+      },
+      "elapsed_sec": 0.0
+    },
+    "global_mmlu_lite_hi": {
+      "n": 400,
+      "acc": 0.38,
+      "acc_ci95": [
+        0.3338,
+        0.4285
+      ],
+      "acc_norm": 0.325,
+      "acc_letter": 0.28,
+      "by_cultural_sensitivity_label": {
+        "CA": {
+          "n": 200,
+          "acc": 0.395,
+          "acc_norm": 0.315,
+          "acc_letter": 0.26
+        },
+        "CS": {
+          "n": 200,
+          "acc": 0.365,
+          "acc_norm": 0.335,
+          "acc_letter": 0.3
+        }
+      },
+      "elapsed_sec": 0.0
+    },
+    "ifeval_en_100": {
+      "n_prompts": 100,
+      "n_instructions": 153,
+      "prompt_level_strict_acc": 0.87,
+      "prompt_level_strict_ci95": [
+        0.7902,
+        0.9224
+      ],
+      "inst_level_strict_acc": 0.915,
+      "prompt_level_loose_acc": 0.87,
+      "inst_level_loose_acc": 0.915,
+      "elapsed_sec": 0.0
+    },
+    "ifeval_hi_50": {
+      "n_prompts": 50,
+      "n_instructions": 70,
+      "prompt_level_strict_acc": 0.74,
+      "prompt_level_strict_ci95": [
+        0.6045,
+        0.8413
+      ],
+      "inst_level_strict_acc": 0.8,
+      "prompt_level_loose_acc": 0.76,
+      "inst_level_loose_acc": 0.8143,
+      "elapsed_sec": 0.0
+    },
+    "bhashabench_krishi_hi": {
+      "n": 2757,
+      "acc": 0.321,
+      "acc_ci95": [
+        0.3038,
+        0.3387
+      ],
+      "acc_norm": 0.3119,
+      "acc_letter": 0.3069,
+      "by_question_level": {
+        "Easy": {
+          "n": 1670,
+          "acc": 0.3395,
+          "acc_norm": 0.3132,
+          "acc_letter": 0.3359
+        },
+        "Hard": {
+          "n": 55,
+          "acc": 0.2,
+          "acc_norm": 0.3636,
+          "acc_letter": 0.1818
+        },
+        "Medium": {
+          "n": 1032,
+          "acc": 0.2975,
+          "acc_norm": 0.3072,
+          "acc_letter": 0.2665
+        }
+      },
+      "elapsed_sec": 0.0,
+      "by_subject_domain_counts": {
+        "Horticulture": 403,
+        "Agronomy": 1334,
+        "Agricultural Biotechnology": 24,
+        "Entomology": 5,
+        "Agricultural Chemistry & Biochemistry": 52,
+        "Plant Pathology": 28,
+        "Soil Science": 373,
+        "Agricultural Microbiology": 5,
+        "Agriculture Communication": 6,
+        "Agricultural Extension Education": 151,
+        "Agricultural Economics & Policy": 140,
+        "Animal Sciences": 2,
+        "Agricultural Engineering & Technology": 124,
+        "Fisheries and Aquaculture": 2,
+        "Nematology": 1,
+        "Genetics and Plant Breeding": 30,
+        "Plant Sciences & Physiology": 35,
+        "Agri-Environmental & Allied Disciplines": 10,
+        "General Knowledge & Reasoning": 18,
+        "Agriculture Information Technology": 14
+      }
+    },
+    "bhashabench_krishi_en": {
+      "n": 12648,
+      "acc": 0.3522,
+      "acc_ci95": [
+        0.3439,
+        0.3605
+      ],
+      "acc_norm": 0.3429,
+      "acc_letter": 0.325,
+      "by_question_level": {
+        "Easy": {
+          "n": 5084,
+          "acc": 0.3613,
+          "acc_norm": 0.3324,
+          "acc_letter": 0.3615
+        },
+        "Hard": {
+          "n": 1655,
+          "acc": 0.3245,
+          "acc_norm": 0.3329,
+          "acc_letter": 0.2755
+        },
+        "Medium": {
+          "n": 5909,
+          "acc": 0.352,
+          "acc_norm": 0.3547,
+          "acc_letter": 0.3075
+        }
+      },
+      "elapsed_sec": 2216.269,
+      "by_subject_domain_counts": {
+        "Agronomy": 3744,
+        "Soil Science": 984,
+        "Agricultural Economics & Policy": 487,
+        "Agricultural Engineering & Technology": 120,
+        "Agricultural Extension Education": 623,
+        "Plant Pathology": 369,
+        "Horticulture": 1667,
+        "Agricultural Biotechnology": 500,
+        "Agriculture Information Technology": 176,
+        "Seed Science and Technology": 202,
+        "Agricultural Chemistry & Biochemistry": 229,
+        "Genetics and Plant Breeding": 359,
+        "Entomology": 691,
+        "Agri-Environmental & Allied Disciplines": 166,
+        "Dairy & Poultry Science": 89,
+        "Agricultural Microbiology": 106,
+        "Plant Sciences & Physiology": 94,
+        "Animal Sciences": 146,
+        "Fisheries and Aquaculture": 32,
+        "Veterinary Sciences": 48,
+        "Agriculture Communication": 248,
+        "Nematology": 183,
+        "General Knowledge & Reasoning": 643,
+        "Crop Sciences": 549,
+        "Natural Resource Management": 193
+      }
+    }
+  }
+}
