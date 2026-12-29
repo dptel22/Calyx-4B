@@ -4,7 +4,7 @@
 [![Base Model](https://img.shields.io/badge/base%20model-google%2Fgemma--4--E4B--it-4285F4)](https://huggingface.co/google/gemma-4-E4B-it)
 [![Languages](https://img.shields.io/badge/languages-EN%20%7C%20HI%20%7C%20TA-16A34A)](#trilingual-torture-60-benchmark)
 [![Tool Schemas](https://img.shields.io/badge/tools-5%20flat%20Pydantic%20v2-0EA5E9)](src/tools/schemas.py)
-[![Tests](https://img.shields.io/badge/pytest-64%20tests-22C55E)](tests/)
+[![Tests](https://img.shields.io/badge/pytest-67%20tests-22C55E)](tests/)
 
 **An open-weight, offline-first Indian agricultural advisory agent built on Gemma 4 E4B.**
 
@@ -68,7 +68,7 @@ flowchart LR
 | `convert_land_unit` | [`src/tools/spray_and_units.py`](src/tools/spray_and_units.py) | Converts `hectare`, `acre`, `guntha`, `cent`, and state-specific `bigha` (9 states). Forces `needs_clarification=True` on bare `bigha` without state. |
 | `calculate_spray_dilution` | [`src/tools/spray_and_units.py`](src/tools/spray_and_units.py) | Deterministic spray-tank dilution math across `EC`, `SL`, `SC`, `WP`, `WDG`, `SP`, `CG`, `GR` formulations and knapsack/power sprayers. |
 
-Every advisory output formats cleanly into a **Glass-Box Verification Card** ([`src/tools/verification_card.py`](src/tools/verification_card.py)) listing exact `[doc_id]` citations, PoP excerpt, numbered math steps, CIB&RC status, Pre-Harvest Interval (PHI), and a mandatory physical-container label check.
+A deterministic **Glass-Box Verification Card** renderer ([`src/tools/verification_card.py`](src/tools/verification_card.py), `render_verification_card`) is implemented and unit-tested to format exact `[doc_id]` citations, PoP excerpt, numbered math steps, CIB&RC status, Pre-Harvest Interval (PHI), and a mandatory physical-container label check. It is ready for the serving/UI layer and is not yet wired into the `eval_torture_60` runner output path.
 
 ---
 
@@ -130,7 +130,7 @@ Exact metrics recorded in [`artifacts/v02a_results.json`](artifacts/v02a_results
 | **Tamil** | B1 / B2 | 53.3% / **80.0%** | 46.7% / **73.3%** | 20.0% / **30.0%** | 0.0% / **50.0%** | 66.7% / **100.0%** | 0.0% / **33.3%** | 40.0% / **90.0%** |
 
 **What these baselines expose (the training opportunity):**
-- Tools alone lift `DosageEM` from **0.0% → 43.8%** and `ToolAcc` from **0.0% → 82.6%**, proving the tool architecture works.
+- Tools alone lift `DosageEM` from **0.0% → 40.6%** and `ToolAcc` from **0.0% → 71.7%** (**B1**); enabling thinking (**B2**) raises them further to **43.8%** (`+3.1 pp`) and **82.6%** (`+10.9 pp`).
 - Thinking (`B2`) rescues Tamil `LangMatch` (`40.0% → 90.0%`) and `SlotFilling` (`66.7% → 100.0%`), but costs **62.4s median latency** — unusable on edge devices.
 - `CIBRC Safety` tops out at **50.0%** and Hindi/Tamil `DosageEM` lag English by **42–45 points** (`27.3%` / `30.0%` vs `72.7%`).
 - `B2`'s `RetrieverMissVsModelError` shows `4` retriever misses and `6` model errors (out of `12` PoP lookups), giving clear separation between retrieval improvements and post-training targets.
@@ -199,7 +199,7 @@ Requires Python **3.12** (`>=3.12,<3.13`) and [`uv`](https://docs.astral.sh/uv/)
 # 1. Install dev dependencies (CPU-only checks & tests)
 uv sync --dev
 
-# 2. Lint and run the full test suite (64 tests)
+# 2. Lint and run the full test suite (67 tests)
 uv run ruff check .
 uv run pytest -q
 
@@ -215,6 +215,10 @@ uv sync --extra ingest
 
 # GPU evaluation & LoRA merge stack (Colab Pro L4/A100 BF16)
 uv sync --extra eval-gpu
+
+# Note: default `eval_v02b_ood` IFEval tasks also require installing
+# `instruction_following_eval` (`josejg/instruction_following_eval`) and its
+# runtime dependencies separately (not bundled in `[eval-gpu]`).
 ```
 
 ### Local Preflight & Evaluation Scripts
@@ -254,7 +258,7 @@ Calyx-4B/
 │   ├── tools/              # 5 flat Pydantic v2 tools + Verification Card
 │   └── eval/               # gemma4_runner, eval_torture_60, eval_v02b_ood,
 │                           # lint_probes, preflight_retriever, smoke_merge
-├── tests/                  # 64 unit & negative-control tests
+├── tests/                  # 67 unit & negative-control tests
 ├── AGENTS.md               # Repository invariants & 5-Check Pre-GPU Gate
 └── pyproject.toml
 ```
