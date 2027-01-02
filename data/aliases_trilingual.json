@@ -62,5 +62,6 @@
     "emamectin": ["proclaim", "प्रोक्लेम"],
     "spinosad": ["tracer", "ट्रेसर"],
     "thiamethoxam": ["actara", "एक्टारा"]
-  }
+  },
+  "minor_millets": ["minor millet", "minor millets", "small millet", "small millets", "foxtail millet", "foxtail", "little millet", "proso millet", "proso", "kodo millet", "kodo", "barnyard millet", "barnyard", "browntop millet", "browntop", "brown top millet", "fonio", "teff", "job's tears", "thinai", "samai", "saamai", "panivaragu", "varagu", "kuthiraivali", "kangni", "kakun", "kutki", "cheena millet", "kodon", "sanwa", "sawan millet", "jhangora", "कंगनी", "काकुन", "कुटकी", "चीना", "कोदो", "कोदों", "सांवा", "साँवा", "झंगोरा", "தினை", "சாமை", "பனிவரகு", "வரகு", "குதிரைவாலி", "சிறுதானியம்"]
 }

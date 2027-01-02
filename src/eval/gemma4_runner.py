@@ -167,7 +167,8 @@ def execute_tool_call(
     db_path: Path = SQLITE_DB_PATH,
 ) -> dict[str, Any]:
     """Execute one validated tool call with harness-injected `dynamic_test_bans` and db_path."""
-    args = dict(arguments or {})
+    # The model sometimes sends null for an optional field; treat that as "not given".
+    args = {k: v for k, v in (arguments or {}).items() if v is not None}
     try:
         if name == "pop_search":
             args.pop("include_quarantined", None)

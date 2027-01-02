@@ -79,7 +79,7 @@ class ConvertLandUnitInput(BaseModel):
 class CalculateSprayDilutionInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    active_or_product_name: str = Field(min_length=1)
+    active_or_product_name: str = Field(default="product", min_length=1)
     formulation_type: FormulationEnum
     recommended_rate: float = Field(gt=0.0, le=5000.0)
     rate_unit: RateUnitEnum

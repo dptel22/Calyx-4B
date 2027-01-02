@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from src.config import ALIASES_PATH, SQLITE_DB_PATH
+from src.tools.names import find_crops, mentions, minor_millet_names
 from src.tools.schemas import PopSearchInput
 
 FTS_SANITIZE_RE = re.compile(r"[^\w\u0900-\u097F\u0B80-\u0BFF]+", re.UNICODE)
@@ -262,10 +263,10 @@ def _run_fts_query(
         FROM documents_fts
         JOIN documents d ON d.doc_id = documents_fts.doc_id
         WHERE documents_fts MATCH ?
-          AND (? = 'other' OR lower(d.crop) LIKE '%' || lower(?) || '%')
+          AND lower(d.crop) LIKE '%' || lower(?) || '%'
           AND (? = 1 OR d.quarantined = 0)
         ORDER BY
-            CASE WHEN ? != 'other' AND lower(d.crop) = lower(?) THEN 0 ELSE 1 END,
+            CASE WHEN lower(d.crop) = lower(?) THEN 0 ELSE 1 END,
             CASE WHEN lower(d.state) = lower(?) THEN 0 ELSE 1 END,
             rank ASC,
             CASE WHEN d.chunk_type = 'table' THEN 0 ELSE 1 END
@@ -276,14 +277,36 @@ def _run_fts_query(
         (
             fts_expr,
             crop_filter,
-            crop_filter,
             1 if include_quarantined else 0,
-            crop_filter,
             crop_filter,
             state,
             limit,
         ),
     ).fetchall()
+
+
+def _indexed_crops(conn: sqlite3.Connection, include_quarantined: bool) -> set[str]:
+    rows = conn.execute(
+        "SELECT DISTINCT lower(crop) FROM documents WHERE ? = 1 OR quarantined = 0",
+        (1 if include_quarantined else 0,),
+    )
+    return {c.strip() for (csv,) in rows for c in csv.split(",") if c.strip()}
+
+
+def _resolve_crop(crop: str, query: str, indexed: set[str]) -> str | None:
+    """Return the indexed crop to search, or None when the manuals do not cover it.
+
+    The crop argument wins. Only a generic "other" falls back to the crop named in the query.
+    Pages stored as "other" are about minor millets, so only those names may open them.
+    """
+    texts = [query] if crop.strip().lower() in {"", "other"} else [crop]
+    for text in texts:
+        found = find_crops(text)
+        if found:
+            return found[0] if found[0] in indexed else None
+        if mentions(text, minor_millet_names()):
+            return "other" if "other" in indexed else None
+    return None
 
 
 def pop_search(
@@ -296,9 +319,13 @@ def pop_search(
     db_path: Path = SQLITE_DB_PATH,
     max_excerpt_chars: int = DEFAULT_MAX_EXCERPT_CHARS,
 ) -> dict[str, Any]:
-    """Query the local SQLite FTS5 PoP index across EN, HI/Hinglish, and Tamil aliases."""
+    """Query the local SQLite FTS5 PoP index across EN, HI/Hinglish, and Tamil aliases.
+
+    `status` is OK, NO_MATCH (crop covered, nothing found), or CROP_NOT_COVERED.
+    """
+    named = find_crops(crop)
     inp = PopSearchInput(
-        crop=crop,  # type: ignore[arg-type]
+        crop=named[0] if named else "other",  # type: ignore[arg-type]
         query=query,
         state=state,
         top_k=top_k,
@@ -312,17 +339,26 @@ def pop_search(
             "error": f"SQLite PoP index not found at {db_path}. Run stage0 ingestion first.",
         }
 
-    crop_filter = "jowar" if inp.crop == "sorghum" else inp.crop
-    and_expr, or_expr, highlight_terms = _build_fts_queries(
-        inp.query,
-        strip_crop_aliases=(crop_filter != "other"),
-    )
-    if not or_expr:
-        return {"crop": inp.crop, "state": inp.state, "results": []}
-
     conn = sqlite3.connect(str(db_path))
     conn.row_factory = sqlite3.Row
     try:
+        indexed = _indexed_crops(conn, inp.include_quarantined)
+        crop_filter = _resolve_crop(crop, inp.query, indexed)
+        if crop_filter is None:
+            return {
+                "status": "CROP_NOT_COVERED",
+                "crop": crop,
+                "state": inp.state,
+                "covered_crops": sorted("minor millets" if c == "other" else c for c in indexed),
+                "message": "The local manuals do not cover this crop. Do not give a dose from "
+                "another crop's page.",
+                "count": 0,
+                "results": [],
+            }
+        and_expr, or_expr, highlight_terms = _build_fts_queries(
+            inp.query,
+            strip_crop_aliases=(crop_filter != "other"),
+        )
         rows: list[sqlite3.Row] = []
         seen_ids: set[str] = set()
 
@@ -341,7 +377,7 @@ def pop_search(
                     rows.append(r)
 
         # Stage 2: OR backfill if AND returned fewer than top_k results
-        if len(rows) < inp.top_k:
+        if or_expr and len(rows) < inp.top_k:
             for r in _run_fts_query(
                 conn,
                 or_expr,
@@ -379,7 +415,8 @@ def pop_search(
         for r in rows
     ]
     return {
-        "crop": inp.crop,
+        "status": "OK" if results else "NO_MATCH",
+        "crop": crop_filter,
         "state": inp.state,
         "include_quarantined": inp.include_quarantined,
         "count": len(results),

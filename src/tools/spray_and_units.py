@@ -83,10 +83,10 @@ def convert_land_unit(
 
 
 def calculate_spray_dilution(
-    active_or_product_name: str,
     formulation_type: str,
     recommended_rate: float,
     rate_unit: str,
+    active_or_product_name: str = "product",
     area_ha: float = 1.0,
     spray_volume_l_per_ha: float = 500.0,
     tank_capacity_l: float = 16.0,

@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from src.config import ALIASES_PATH, PARSED_DIR, SQLITE_DB_PATH
+from src.ingest.qa_gates import load_cibrc_rules, scan_cibrc_violations
 
 
 def load_aliases(path: Path = ALIASES_PATH) -> dict[str, dict[str, list[str]]]:
@@ -90,8 +91,13 @@ def build_sqlite_index(
     db_path: Path = SQLITE_DB_PATH,
     aliases_path: Path = ALIASES_PATH,
 ) -> dict[str, int]:
-    """Read `data_local/parsed/*.json` and populate `data_local/pop.sqlite`."""
+    """Read `data_local/parsed/*.json` and populate `data_local/pop.sqlite`.
+
+    Every chunk is checked against the current ban list here as well as at parse time, so a ban
+    list update only needs a re-index, not a slow re-parse of the PDFs.
+    """
     aliases_data = load_aliases(aliases_path)
+    rules = load_cibrc_rules()
     db_path.parent.mkdir(parents=True, exist_ok=True)
 
     conn = sqlite3.connect(str(db_path))
@@ -110,6 +116,15 @@ def build_sqlite_index(
                     title=chunk.get("title", ""),
                 )
                 is_q = 1 if chunk.get("quarantined", False) else 0
+                reason = chunk.get("quarantine_reason", "")
+                if not is_q:
+                    crops = tuple(c.strip() for c in chunk["crop"].split(",") if c.strip())
+                    hits = scan_cibrc_violations(chunk["content"], crops=crops, rules=rules)
+                    if hits:
+                        is_q = 1
+                        reason = "CIBRC ban: " + "; ".join(
+                            f"{h['chemical']} ({h['scope']})" for h in hits
+                        )
                 if is_q:
                     quarantined_count += 1
                 conn.execute(
@@ -127,7 +142,7 @@ def build_sqlite_index(
                         int(chunk["page_no"]),
                         chunk["chunk_type"],
                         is_q,
-                        chunk.get("quarantine_reason", ""),
+                        reason,
                         chunk["title"],
                         chunk["content"],
                         alias_str,
