@@ -12,6 +12,7 @@ from typing import Any
 from src.config import ALIASES_PATH
 
 _TOKEN_RE = re.compile(r"[a-z]+|\d+(?:\.\d+)?|[\u0900-\u097F]+|[\u0B80-\u0BFF]+")
+_DOTTED_RE = re.compile(r"(?<![a-z])(?:[a-z]\.){2,}[a-z]?")
 _TAMIL_RE = re.compile(r"[\u0B80-\u0BFF]")
 INDIC_RE = re.compile(r"[\u0900-\u097F\u0B80-\u0BFF]")
 
@@ -26,7 +27,9 @@ def fold(text: str) -> str:
 
 
 def tokens(text: str) -> tuple[str, ...]:
-    return tuple(_TOKEN_RE.findall(fold(text)))
+    # Read dotted abbreviations such as "D.D.T." as one word.
+    undotted = _DOTTED_RE.sub(lambda m: m[0].replace(".", ""), fold(text))
+    return tuple(_TOKEN_RE.findall(undotted))
 
 
 def _word_matches(alias: str, word: str) -> bool:
@@ -178,14 +181,18 @@ def _within_one_edit(a: str, b: str) -> bool:
     return True
 
 
+# Farm words that happen to be one letter away from a banned chemical (nitrofen).
+_NOT_MISSPELT = frozenset({"nitrogen"})
+
+
 def near_matches(text: str, index: dict[tuple[str, ...], str]) -> list[str]:
     """Return actives whose Latin name is a likely misspelling of a word or word pair in `text`."""
     joined = {k: a for k, a in _joined_index(index).items() if k.isascii() and k.isalpha()}
     words = [w for w in tokens(text) if w.isascii() and w.isalpha()]
-    pairs = [a + b for a, b in zip(words, words[1:], strict=False)]
+    pairs = [a + b for a, b in zip(words, words[1:], strict=False) if min(len(a), len(b)) >= 3]
     out: list[str] = []
     for word in (*words, *pairs):
-        if len(word) < 6 or word in joined:
+        if len(word) < 6 or word in joined or word in _NOT_MISSPELT:
             continue
         for name, active in joined.items():
             if _within_one_edit(_sound(word), _sound(name)) and active not in out:

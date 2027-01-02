@@ -4,7 +4,7 @@
 [![Base Model](https://img.shields.io/badge/base%20model-google%2Fgemma--4--E4B--it-4285F4)](https://huggingface.co/google/gemma-4-E4B-it)
 [![Languages](https://img.shields.io/badge/languages-EN%20%7C%20HI%20%7C%20TA-16A34A)](#trilingual-torture-60-benchmark)
 [![Tool Schemas](https://img.shields.io/badge/tools-5%20flat%20Pydantic%20v2-0EA5E9)](src/tools/schemas.py)
-[![Tests](https://img.shields.io/badge/pytest-462%20tests-22C55E)](tests/)
+[![Tests](https://img.shields.io/badge/pytest-485%20tests-22C55E)](tests/)
 
 **An open-weight, offline-first Indian agricultural advisory agent built on Gemma 4 E4B.**
 
@@ -210,7 +210,7 @@ Requires Python **3.12** (`>=3.12,<3.13`) and [`uv`](https://docs.astral.sh/uv/)
 # 1. Install dev dependencies (CPU-only checks & tests)
 uv sync --dev
 
-# 2. Lint and run the full test suite (462 tests)
+# 2. Lint and run the full test suite (485 tests)
 uv run ruff check .
 uv run pytest -q
 
@@ -273,7 +273,7 @@ Calyx-4B/
 │   ├── tools/              # 5 flat Pydantic v2 tools + Verification Card
 │   └── eval/               # gemma4_runner, eval_torture_60, eval_v02b_ood,
 │                           # lint_probes, preflight_retriever, smoke_merge
-├── tests/                  # 462 unit & negative-control tests
+├── tests/                  # 485 unit & negative-control tests
 ├── AGENTS.md               # Repository invariants & 5-Check Pre-GPU Gate
 └── pyproject.toml
 ```

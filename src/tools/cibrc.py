@@ -19,7 +19,9 @@ from src.tools.names import (
 from src.tools.schemas import CheckCibrcRuleInput
 
 _GRADE_RE = re.compile(
-    r"(\d+(?:\.\d+)?)\s*%?\s*(EC|SL|SC|WP|WDG|WG|SP|CG|GR|G|WSC|FS|WS|DP|SE|SG)\b", re.IGNORECASE
+    r"(\d+(?:\.\d+)?)\s*%?\s*(?:w/w\s*|w/v\s*|m/m\s*)?"
+    r"(EC|SL|SC|WP|WDG|WG|SP|CG|GR|G|WSC|FS|WS|DP|SE|SG)\b",
+    re.IGNORECASE,
 )
 
 
@@ -42,7 +44,12 @@ def _only_permitted_grade(permitted: str, *texts: str) -> bool:
         return [(float(v), kind.upper()) for v, kind in _GRADE_RE.findall(text)]
 
     stated = [g for t in texts for g in grades(t)]
-    other_numbers = any(re.search(r"\d", _GRADE_RE.sub(" ", t)) for t in texts)
+    permitted_values = {value for value, _ in grades(permitted)}
+    other_numbers = any(
+        float(n) not in permitted_values
+        for t in texts
+        for n in re.findall(r"\d+(?:\.\d+)?", _GRADE_RE.sub(" ", t))
+    )
     return bool(stated) and not other_numbers and all(g in grades(permitted) for g in stated)
 
 

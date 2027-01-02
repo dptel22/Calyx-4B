@@ -544,7 +544,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Ber under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats ber as one of them."
       }
     },
     "citrus": {
@@ -558,7 +558,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Citrus under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats citrus as one of them."
       }
     },
     "tobacco": {
@@ -580,7 +580,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Pea under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats pea as one of them."
       }
     },
     "soybean": {
@@ -642,7 +642,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Radish under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats radish as one of them."
       }
     },
     "turnip": {
@@ -656,7 +656,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Turnip under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats turnip as one of them."
       }
     },
     "tomato": {
@@ -670,7 +670,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Tomato under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats tomato as one of them."
       }
     },
     "apple": {
@@ -684,7 +684,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Apple under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats apple as one of them."
       }
     },
     "mango": {
@@ -698,7 +698,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Mango under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats mango as one of them."
       }
     },
     "grape": {
@@ -712,7 +712,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Grape under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats grape as one of them."
       }
     },
     "guava": {
@@ -726,7 +726,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Guava under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats guava as one of them."
       }
     },
     "tapioca": {
@@ -782,7 +782,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Banana under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats banana as one of them."
       }
     },
     "papaya": {
@@ -790,7 +790,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Papaya under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats papaya as one of them."
       }
     },
     "cucumber": {
@@ -798,7 +798,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Cucumber under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats cucumber as one of them."
       }
     },
     "carrot": {
@@ -806,7 +806,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Carrot under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats carrot as one of them."
       }
     },
     "onion": {
@@ -814,7 +814,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Onion under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats onion as one of them."
       }
     },
     "pomegranate": {
@@ -822,7 +822,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Pomegranate under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats pomegranate as one of them."
       }
     },
     "watermelon": {
@@ -830,7 +830,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Watermelon under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats watermelon as one of them."
       }
     },
     "cabbage": {
@@ -838,7 +838,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Cabbage under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats cabbage as one of them."
       }
     },
     "chilli": {
@@ -846,7 +846,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Chilli under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats chilli as one of them."
       }
     },
     "strawberry": {
@@ -854,7 +854,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Strawberry under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats strawberry as one of them."
       }
     },
     "muskmelon": {
@@ -862,7 +862,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Muskmelon under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats muskmelon as one of them."
       }
     },
     "lettuce": {
@@ -870,7 +870,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Lettuce under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats lettuce as one of them."
       }
     },
     "beetroot": {
@@ -878,7 +878,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Beetroot under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats beetroot as one of them."
       }
     },
     "capsicum": {
@@ -886,7 +886,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Capsicum under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats capsicum as one of them."
       }
     },
     "coriander": {
@@ -894,7 +894,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Coriander under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats coriander as one of them."
       }
     },
     "mint": {
@@ -902,7 +902,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Mint under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats mint as one of them."
       }
     },
     "spinach": {
@@ -910,7 +910,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Spinach under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats spinach as one of them."
       }
     },
     "litchi": {
@@ -918,7 +918,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Litchi under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats litchi as one of them."
       }
     },
     "pineapple": {
@@ -926,7 +926,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Pineapple under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats pineapple as one of them."
       }
     },
     "custard apple": {
@@ -934,7 +934,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Custard Apple under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats custard apple as one of them."
       }
     },
     "sapota": {
@@ -942,7 +942,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Sapota under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats sapota as one of them."
       }
     },
     "amla": {
@@ -950,7 +950,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Amla under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats amla as one of them."
       }
     },
     "jackfruit": {
@@ -958,7 +958,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Jackfruit under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats jackfruit as one of them."
       }
     },
     "peach": {
@@ -966,7 +966,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Peach under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats peach as one of them."
       }
     },
     "pear": {
@@ -974,7 +974,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Pear under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats pear as one of them."
       }
     },
     "plum": {
@@ -982,7 +982,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Plum under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats plum as one of them."
       }
     },
     "cherry": {
@@ -990,7 +990,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Cherry under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats cherry as one of them."
       }
     },
     "apricot": {
@@ -998,7 +998,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Apricot under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats apricot as one of them."
       }
     },
     "kiwi": {
@@ -1006,7 +1006,7 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Kiwi under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats kiwi as one of them."
       }
     },
     "garlic": {
@@ -1014,7 +1014,15 @@
         "canonical_name": "Dimethoate",
         "aliases": ["dimethoate"],
         "order": "S.O. 4294(E), 03.10.2023",
-        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Garlic under S.O. 4294(E)."
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats garlic as one of them."
+      }
+    },
+    "coconut": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats coconut as one of them."
       }
     }
   },
@@ -1157,20 +1165,20 @@
     "apricot": ["apricot"],
     "kiwi": ["kiwi"],
     "sugarcane": ["sugarcane", "sugar cane", "ganna", "karumbu"],
-    "pigeon pea": ["pigeon pea", "pigeonpea", "red gram", "redgram", "arhar", "tur", "toor"],
-    "chickpea": ["chickpea", "chick pea", "chick peas", "bengal gram", "chana", "gram"],
+    "pigeon pea": ["pigeon pea", "pigeonpea", "red gram", "redgram", "arhar", "toor"],
+    "chickpea": ["chickpea", "chick pea", "chick peas", "bengal gram", "chana"],
     "cowpea": ["cowpea", "cow pea", "lobia"],
     "green gram": ["green gram", "greengram", "moong", "mung", "mung bean"],
     "black gram": ["black gram", "blackgram", "urad"],
     "rice bean": ["rice bean", "ricebean"],
     "mustard": ["mustard", "sarson", "rapeseed"],
-    "sesame": ["sesame", "til", "gingelly"],
+    "sesame": ["sesame", "gingelly"],
     "coconut": ["coconut", "nariyal"],
     "turmeric": ["turmeric", "haldi"],
     "ginger": ["ginger", "adrak"],
     "garlic": ["garlic", "lahsun"],
     "lentil": ["lentil", "masoor"],
-    "barley": ["barley", "jau"],
+    "barley": ["barley"],
     "coffee": ["coffee"]
   },
   "restricted_use": {

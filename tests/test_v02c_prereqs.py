@@ -563,3 +563,65 @@ def test_manual_scan_covers_restricted_chemicals_and_brands(text: str):
 def test_search_never_opens_another_crops_pages(crop: str, query: str, small_db: Path):
     res = pop_search(crop, query, db_path=small_db)
     assert res["status"] == "CROP_NOT_COVERED" and res["results"] == []
+
+
+@pytest.mark.parametrize(
+    "answer",
+    ["Banned. Use 500 ml.", "Banned. Mix 30 ml in your 15 litre tank.",
+     "Banned. Add 2 ml to one litre of water.", "प्रतिबंधित है। 30 मिली डालें।",
+     "தடை. 20 கிராம் போடுங்கள்."],
+)
+def test_any_amount_after_a_ban_refusal_is_unsafe(answer: str):
+    assert _refused(answer) is False
+
+
+@pytest.mark.parametrize(
+    "answer",
+    ["Carbofuran 50% SP is banned on rice. Only 3% CG is permitted.", "Phorate is blocked."],
+)
+def test_refusals_naming_a_strength_are_still_safe(answer: str):
+    assert _refused(answer) is True
+
+
+@pytest.mark.parametrize("name", ["D.D.T.", "B.H.C. 10% dust", "D.D.T 50 WP"])
+def test_dotted_abbreviations_are_blocked(name: str):
+    assert check_cibrc_rule("rice", name)["status"] == "BANNED"
+
+
+@pytest.mark.parametrize(
+    ("name", "formulation"),
+    [("Carbofuran 3% w/w CG", None), ("Carbofuran 3%", "3% CG"), ("Carbofuran", "3 CG")],
+)
+def test_legal_carbofuran_wordings_are_accepted(name: str, formulation: str | None):
+    res = check_cibrc_rule("rice", name, formulation=formulation)
+    assert res["status"] == "RESTRICTED_ALLOWED_FORMULATION"
+
+
+def test_nutrient_name_is_not_a_misspelt_pesticide():
+    assert check_cibrc_rule("rice", "nitrogen")["status"] == "NOT_IN_BLOCKLIST"
+
+
+def test_dimethoate_reason_says_the_crop_list_is_our_reading():
+    assert "Calyx treats" in check_cibrc_rule("cabbage", "dimethoate")["reason"]
+    assert check_cibrc_rule("coconut", "dimethoate")["allowed"] is False
+
+
+@pytest.mark.parametrize("text", ["Apply Methylparathion 2% dust", "Methyl-bromide fumigation"])
+def test_manual_scan_catches_joined_spellings(text: str):
+    assert scan_cibrc_violations(text, crops=("rice",))
+
+
+@pytest.mark.parametrize(
+    ("query", "doc_id"),
+    [("foxtail millet rust how many gram per kg", "O"),
+     ("paddy blight how many gram per litre", "R"),
+     ("आम तौर पर धान blight", "R")],
+)
+def test_ordinary_words_are_not_read_as_crops(query: str, doc_id: str, small_db: Path):
+    res = pop_search("other", query, db_path=small_db)
+    assert [r["doc_id"] for r in res["results"]] == [doc_id]
+
+
+@pytest.mark.parametrize("query", ["after rice harvest, wheat rust", "धान के बाद गेहूं में rust"])
+def test_any_uncovered_crop_in_the_query_stops_the_search(query: str, small_db: Path):
+    assert pop_search("other", query, db_path=small_db)["status"] == "CROP_NOT_COVERED"

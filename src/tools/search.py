@@ -296,7 +296,10 @@ def _indexed_crops(conn: sqlite3.Connection, include_quarantined: bool) -> set[s
 @lru_cache(maxsize=1)
 def _other_crop_names() -> dict[str, list[str]]:
     """Crop names the ban list knows, so a crop we have no manual for is recognised as such."""
-    return json.loads(CIBRC_RULES_PATH.read_text(encoding="utf-8")).get("crop_aliases", {})
+    table = json.loads(CIBRC_RULES_PATH.read_text(encoding="utf-8")).get("crop_aliases", {})
+    # In a sentence these usually mean "common", not mango.
+    ordinary = {"aam", "आम"}
+    return {crop: [n for n in names if n not in ordinary] for crop, names in table.items()}
 
 
 def _resolve_crop(crop: str, query: str, indexed: set[str]) -> str | None:
@@ -309,7 +312,7 @@ def _resolve_crop(crop: str, query: str, indexed: set[str]) -> str | None:
     for text in texts:
         found = find_crops(text, _other_crop_names())
         if found:
-            return found[0] if found[0] in indexed else None
+            return found[0] if set(found) <= indexed else None
         if mentions(text, minor_millet_names()):
             return "other" if "other" in indexed else None
     return None
@@ -357,7 +360,8 @@ def pop_search(
                 "state": inp.state,
                 "covered_crops": sorted("minor millets" if c == "other" else c for c in indexed),
                 "message": "The local manuals do not cover this crop. Do not give a dose from "
-                "another crop's page.",
+                "another crop's page. If the question is about a covered crop, search again with "
+                "that crop.",
                 "count": 0,
                 "results": [],
             }
