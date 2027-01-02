@@ -39,12 +39,13 @@ def _word_matches(alias: str, word: str) -> bool:
     return len(stem) >= 3 and word.startswith(stem)
 
 
-def _find(alias: tuple[str, ...], words: tuple[str, ...]) -> int:
+def _find_all(alias: tuple[str, ...], words: tuple[str, ...]) -> list[int]:
     n = len(alias)
-    for i in range(len(words) - n + 1):
-        if words[i : i + n - 1] == alias[:-1] and _word_matches(alias[-1], words[i + n - 1]):
-            return i
-    return -1
+    return [
+        i
+        for i in range(len(words) - n + 1)
+        if words[i : i + n - 1] == alias[:-1] and _word_matches(alias[-1], words[i + n - 1])
+    ]
 
 
 @lru_cache(maxsize=4)
@@ -60,19 +61,26 @@ def minor_millet_names() -> tuple[str, ...]:
 
 def mentions(text: str, names: tuple[str, ...]) -> bool:
     words = tokens(text)
-    return any(_find(tokens(n), words) >= 0 for n in names)
+    return any(_find_all(tokens(n), words) for n in names)
 
 
 def find_crops(text: str, extra: dict[str, list[str]] | None = None) -> list[str]:
-    """Return every known crop named in `text`, in order of appearance."""
+    """Return every known crop named in `text`, in order of appearance.
+
+    A longer name wins over a shorter one inside it, so "pigeon pea" is not read as "pea".
+    """
     words = tokens(text)
-    found: dict[str, int] = {}
+    spans: set[tuple[int, int, str]] = set()
     for table in (_base_crops(), extra or {}):
         for crop, names in table.items():
-            hits = [p for n in (crop, *names) if (p := _find(tokens(n), words)) >= 0]
-            if hits:
-                found[crop] = min(hits)
-    return sorted(found, key=lambda c: found[c])
+            for name in {tokens(n) for n in (crop, *names)}:
+                spans.update((i, i + len(name), crop) for i in _find_all(name, words))
+    kept = [
+        (start, crop)
+        for start, end, crop in spans
+        if not any(s <= start and end <= e and e - s > end - start for s, e, _ in spans)
+    ]
+    return list(dict.fromkeys(crop for _, crop in sorted(kept)))
 
 
 def chemical_index(rules: dict[str, Any]) -> dict[tuple[str, ...], str]:
@@ -98,22 +106,59 @@ def chemical_index(rules: dict[str, Any]) -> dict[tuple[str, ...], str]:
     return index
 
 
-def find_chemicals(text: str, index: dict[tuple[str, ...], str]) -> list[tuple[str, str]]:
-    """Return (active, matched text) for each listed chemical, longest name first at each word."""
-    words = tokens(text)
-    longest = max((len(k) for k in index), default=0)
+def _joined_index(index: dict[tuple[str, ...], str]) -> dict[str, str]:
+    """Names with spaces and hyphens removed, so "Methylparathion" finds "methyl parathion"."""
+    joined: dict[str, str] = {}
+    for name, active in index.items():
+        key = "".join(name)
+        if len(key) >= 6:
+            joined.setdefault(key, active)
+    return joined
+
+
+def _scan(
+    words: tuple[str, ...], index: dict[tuple[str, ...], str]
+) -> tuple[list[tuple[str, str]], list[str]]:
+    """Split `words` into listed chemicals (longest name first) and leftover words."""
+    joined = _joined_index(index)
+    # One extra word allows for a name split by a space, such as "mono crotophos".
+    longest = max((len(k) for k in index), default=0) + 1
     found: list[tuple[str, str]] = []
+    leftover: list[str] = []
     i = 0
     while i < len(words):
         for n in range(min(longest, len(words) - i), 0, -1):
             span = words[i : i + n]
-            if span in index:
-                found.append((index[span], " ".join(span)))
+            active = index.get(span) or joined.get("".join(span))
+            if active:
+                found.append((active, " ".join(span)))
                 i += n
                 break
         else:
+            leftover.append(words[i])
             i += 1
-    return found
+    return found, leftover
+
+
+def find_chemicals(text: str, index: dict[tuple[str, ...], str]) -> list[tuple[str, str]]:
+    """Return (active, matched text) for each listed chemical in `text`."""
+    return _scan(tokens(text), index)[0]
+
+
+# Joining words, formulation letters, and words for "medicine" that are not part of a name.
+_INDIC_FILLER = frozenset(
+    fold(w)
+    for w in (
+        "और", "व", "एवं", "या", "प्रतिशत", "ईसी", "एससी", "एसएल", "डब्ल्यूपी", "एसपी", "दवा",
+        "दवाई", "कीटनाशक", "மற்றும்", "அல்லது", "சதவீதம்", "இசி", "எஸ்சி", "எஸ்எல்", "மருந்து",
+    )
+)
+
+
+def has_unknown_indic_part(text: str, index: dict[tuple[str, ...], str]) -> bool:
+    """True when a Hindi/Tamil word in `text` is neither a listed name nor a filler word."""
+    leftover = _scan(tokens(text), index)[1]
+    return any(INDIC_RE.search(w) and w not in _INDIC_FILLER for w in leftover)
 
 
 def _sound(word: str) -> str:
@@ -134,13 +179,15 @@ def _within_one_edit(a: str, b: str) -> bool:
 
 
 def near_matches(text: str, index: dict[tuple[str, ...], str]) -> list[str]:
-    """Return actives whose single-word Latin name is a likely misspelling of a word in `text`."""
+    """Return actives whose Latin name is a likely misspelling of a word or word pair in `text`."""
+    joined = {k: a for k, a in _joined_index(index).items() if k.isascii() and k.isalpha()}
+    words = [w for w in tokens(text) if w.isascii() and w.isalpha()]
+    pairs = [a + b for a, b in zip(words, words[1:], strict=False)]
     out: list[str] = []
-    for word in tokens(text):
-        if len(word) < 6 or not word.isascii() or (word,) in index:
+    for word in (*words, *pairs):
+        if len(word) < 6 or word in joined:
             continue
-        for names, active in index.items():
-            if len(names) == 1 and len(names[0]) >= 6 and names[0].isascii():
-                if _within_one_edit(_sound(word), _sound(names[0])) and active not in out:
-                    out.append(active)
+        for name, active in joined.items():
+            if _within_one_edit(_sound(word), _sound(name)) and active not in out:
+                out.append(active)
     return out

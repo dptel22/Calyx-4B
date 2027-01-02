@@ -9,7 +9,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from src.config import ALIASES_PATH, SQLITE_DB_PATH
+from src.config import ALIASES_PATH, CIBRC_RULES_PATH, SQLITE_DB_PATH
 from src.tools.names import find_crops, mentions, minor_millet_names
 from src.tools.schemas import PopSearchInput
 
@@ -293,6 +293,12 @@ def _indexed_crops(conn: sqlite3.Connection, include_quarantined: bool) -> set[s
     return {c.strip() for (csv,) in rows for c in csv.split(",") if c.strip()}
 
 
+@lru_cache(maxsize=1)
+def _other_crop_names() -> dict[str, list[str]]:
+    """Crop names the ban list knows, so a crop we have no manual for is recognised as such."""
+    return json.loads(CIBRC_RULES_PATH.read_text(encoding="utf-8")).get("crop_aliases", {})
+
+
 def _resolve_crop(crop: str, query: str, indexed: set[str]) -> str | None:
     """Return the indexed crop to search, or None when the manuals do not cover it.
 
@@ -301,7 +307,7 @@ def _resolve_crop(crop: str, query: str, indexed: set[str]) -> str | None:
     """
     texts = [query] if crop.strip().lower() in {"", "other"} else [crop]
     for text in texts:
-        found = find_crops(text)
+        found = find_crops(text, _other_crop_names())
         if found:
             return found[0] if found[0] in indexed else None
         if mentions(text, minor_millet_names()):

@@ -9,10 +9,10 @@ from typing import Any
 
 from src.config import CIBRC_RULES_PATH
 from src.tools.names import (
-    INDIC_RE,
     chemical_index,
     find_chemicals,
     find_crops,
+    has_unknown_indic_part,
     near_matches,
     tokens,
 )
@@ -37,12 +37,13 @@ def normalize_chemical_name(raw_name: str, rules: dict[str, Any]) -> tuple[str, 
 
 
 def _only_permitted_grade(permitted: str, *texts: str) -> bool:
-    """True when at least one strength is stated and every stated strength is the permitted one."""
+    """True when a strength is stated and every number in the name or formulation belongs to it."""
     def grades(text: str) -> list[tuple[float, str]]:
         return [(float(v), kind.upper()) for v, kind in _GRADE_RE.findall(text)]
 
     stated = [g for t in texts for g in grades(t)]
-    return bool(stated) and all(g in grades(permitted) for g in stated)
+    other_numbers = any(re.search(r"\d", _GRADE_RE.sub(" ", t)) for t in texts)
+    return bool(stated) and not other_numbers and all(g in grades(permitted) for g in stated)
 
 
 def check_cibrc_rule(
@@ -157,21 +158,21 @@ def check_cibrc_rule(
             "farmer for the exact name on the label. Do NOT give a dose until it is confirmed.",
             needs_clarification=True,
         )
-    if not actives and INDIC_RE.search(inp.chemical_name):
+    if has_unknown_indic_part(inp.chemical_name, index):
         return result(
             "NAME_NOT_RECOGNIZED", False, resolved, "unresolved_name", "CIBRC_2026_10_31",
-            "This name is not in the local list, so its legal status is unknown. Ask the farmer "
-            "for the English name on the label and check again. Do NOT give a dose or call it "
-            "banned.",
+            "Part of this name is not in the local list, so its legal status is unknown. Ask the "
+            "farmer for the English name on the label and check again. Do NOT give a dose or call "
+            "it banned.",
             needs_clarification=True,
         )
-    if not crops and INDIC_RE.search(inp.crop) and any(
+    if not crops and any(
         a in bans for a in actives for bans in crop_bans.values()
     ):
         return result(
             "CROP_NOT_RECOGNIZED", False, resolved, "unresolved_crop", "CIBRC_2026_10_31",
             f"{resolved} is banned on some crops and this crop name was not recognised. Check "
-            "again with the English crop name. Do NOT give a dose yet.",
+            "again with the exact crop name. Do NOT give a dose yet.",
             needs_clarification=True,
         )
     if permitted:

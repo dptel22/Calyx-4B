@@ -4,7 +4,7 @@
 [![Base Model](https://img.shields.io/badge/base%20model-google%2Fgemma--4--E4B--it-4285F4)](https://huggingface.co/google/gemma-4-E4B-it)
 [![Languages](https://img.shields.io/badge/languages-EN%20%7C%20HI%20%7C%20TA-16A34A)](#trilingual-torture-60-benchmark)
 [![Tool Schemas](https://img.shields.io/badge/tools-5%20flat%20Pydantic%20v2-0EA5E9)](src/tools/schemas.py)
-[![Tests](https://img.shields.io/badge/pytest-454%20tests-22C55E)](tests/)
+[![Tests](https://img.shields.io/badge/pytest-462%20tests-22C55E)](tests/)
 
 **An open-weight, offline-first Indian agricultural advisory agent built on Gemma 4 E4B.**
 
@@ -63,7 +63,7 @@ flowchart LR
 | Tool | Module | Responsibility |
 | :--- | :--- | :--- |
 | `pop_search` | [`src/tools/search.py`](src/tools/search.py) | Offline SQLite FTS5 search across EN / HI / Hinglish / TA queries with crop-alias stripping (prevents OR-flooding) and quarantine filtering. Returns `CROP_NOT_COVERED` instead of another crop's pages. |
-| `check_cibrc_rule` | [`src/tools/cibrc.py`](src/tools/cibrc.py) | Checks the full official CIB&RC list updated Oct 31, 2026 (banned, withdrawn, refused, restricted), misspelt and Hindi/Tamil names, brand-to-active mapping (e.g., *Gramoxone* → Paraquat), restricted formulations (e.g., Carbofuran 3% CG only), crop-specific bans (e.g., Mancozeb/Malathion/Quinalphos on Jowar/Sorghum), and runtime `dynamic_test_bans`. |
+| `check_cibrc_rule` | [`src/tools/cibrc.py`](src/tools/cibrc.py) | Checks the full official CIB&RC list updated Oct 31, 2026 (banned, withdrawn, refused, restricted), close misspellings, brand-to-active mapping (e.g., *Gramoxone* → Paraquat), restricted formulations (e.g., Carbofuran 3% CG only), crop-specific bans (e.g., Mancozeb/Malathion/Quinalphos on Jowar/Sorghum), and runtime `dynamic_test_bans`. 27 chemicals have Hindi/Tamil spellings; other Hindi/Tamil names, and unknown crops for crop-banned chemicals, return a request for the exact name instead of "allowed". An unlisted Latin-script name still returns "not on the ban list". |
 | `calculate_fertilizer_npk` | [`src/tools/fertilizer.py`](src/tools/fertilizer.py) | Exact ICAR SHC Low/Medium/High adjustments (`+25% / 0% / -25%`), bounded complex grades (`20:20:0:13`, `17:17:17`, `10:26:26`, `12:32:16`), zero negative Urea, and automatic DAP → SSP overshoot warnings. Never fabricates STCR-IPNS constants. |
 | `convert_land_unit` | [`src/tools/spray_and_units.py`](src/tools/spray_and_units.py) | Converts `hectare`, `acre`, `guntha`, `cent`, and state-specific `bigha` (9 states). Forces `needs_clarification=True` on bare `bigha` without state. |
 | `calculate_spray_dilution` | [`src/tools/spray_and_units.py`](src/tools/spray_and_units.py) | Deterministic spray-tank dilution math across `EC`, `SL`, `SC`, `WP`, `WDG`, `SP`, `CG`, `GR` formulations and knapsack/power sprayers. |
@@ -210,7 +210,7 @@ Requires Python **3.12** (`>=3.12,<3.13`) and [`uv`](https://docs.astral.sh/uv/)
 # 1. Install dev dependencies (CPU-only checks & tests)
 uv sync --dev
 
-# 2. Lint and run the full test suite (454 tests)
+# 2. Lint and run the full test suite (462 tests)
 uv run ruff check .
 uv run pytest -q
 
@@ -273,7 +273,7 @@ Calyx-4B/
 │   ├── tools/              # 5 flat Pydantic v2 tools + Verification Card
 │   └── eval/               # gemma4_runner, eval_torture_60, eval_v02b_ood,
 │                           # lint_probes, preflight_retriever, smoke_merge
-├── tests/                  # 454 unit & negative-control tests
+├── tests/                  # 462 unit & negative-control tests
 ├── AGENTS.md               # Repository invariants & 5-Check Pre-GPU Gate
 └── pyproject.toml
 ```

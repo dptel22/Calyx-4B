@@ -50,7 +50,7 @@ Don't start a round until the one before it is finished and published.
 
 ## Round 1: a trained model, as soon as possible
 
-1. **Finish the fixes.** Independent review and a pull request for the marker, ban list, search and tool fixes. Correct the README, which still shows old scores.
+1. **Finish the fixes.** Independent review and a pull request for the marker, ban list, search and tool fixes.
 2. **Try running offline before training.** Shrink the original model and run it on the owner's laptop with our tools. Try one photo too, because round 2 needs it. Record memory use and time per answer. If this breaks, we find out before paying for training.
 3. **Make the ban check automatic.** Code checks every chemical in an answer, so the model can't skip it. Report scores with and without it, so it doesn't hide what the model gets wrong. Then freeze the five tools.
 4. **Write the round 1 questions** and get the "before" scores: original Gemma without tools, with tools, and with tools and thinking.

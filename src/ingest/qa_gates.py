@@ -183,6 +183,32 @@ def scan_cibrc_violations(
                 )
                 break
 
+    for info in rules_data.get("restricted_use", {}).values():
+        if any(re.search(rf"\b{re.escape(a.lower())}\b", lower) for a in info["aliases"]):
+            hits.append(
+                {
+                    "chemical": info["canonical_name"],
+                    "scope": "restricted_use",
+                    "order": info["order"],
+                    "reason": info["reason"],
+                }
+            )
+
+    # Brand names of blocked chemicals. Short codes such as TCA are skipped as too ambiguous.
+    blocked = {**rules_data.get("nationwide_bans", {}), **rules_data.get("restricted_use", {})}
+    for brand, active in rules_data.get("brand_to_active", {}).items():
+        info = blocked.get(active)
+        if info and len(brand) >= 5 and re.search(rf"\b{re.escape(brand.lower())}\b", lower):
+            if all(h["chemical"] != info["canonical_name"] for h in hits):
+                hits.append(
+                    {
+                        "chemical": info["canonical_name"],
+                        "scope": "brand",
+                        "order": info["order"],
+                        "reason": info["reason"],
+                    }
+                )
+
     for key, info in rules_data.get("discontinued_or_restricted_formulations", {}).items():
         allowed_form = info.get("allowed_formulation_only")
         flagged = False

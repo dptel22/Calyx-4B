@@ -3,7 +3,7 @@
     "registry": "CIB&RC India Statutory List (Banned, Refused Registration, Restricted)",
     "effective_date": "2026-10-31",
     "source_url": "https://ppqs.gov.in/sites/default/files/list_of_pesticides_which_are_banned_refused_registration_and_restricted_in_use%20%2831.10.26%29.pdf",
-    "notes": "Transcribed from the official list updated 31.10.2026: section I (banned, banned for use, withdrawn), II (refused registration) and III (restricted). Brands and short codes live in brand_to_active, which the manual scan does not use. Under the Insecticides Act, 1968, absence from this blocklist does NOT imply label-claim approval on a crop."
+    "notes": "Transcribed from the official list updated 31.10.2026: section I (banned, banned for use, withdrawn), II (refused registration) and III (restricted). Brands and short codes live in brand_to_active; the manual scan uses brands of 5+ letters whose active is banned or restricted. The official dimethoate rule names no crops, so its crop list is our reading of \"consumed as raw food\"; unknown crops ask for clarification. Under the Insecticides Act, 1968, absence from this blocklist does NOT imply label-claim approval on a crop."
   },
   "nationwide_bans": {
     "paraquat": {
@@ -26,7 +26,7 @@
     },
     "lindane": {
       "canonical_name": "Lindane (Gamma-HCH)",
-      "aliases": ["lindane", "gamma-hch", "bhc", "benzene hexachloride"],
+      "aliases": ["lindane", "gamma-hch", "bhc", "benzene hexachloride", "hch", "gamma bhc"],
       "order": "CIB&RC Statutory Ban",
       "reason": "Banned nationwide in India."
     },
@@ -575,6 +575,12 @@
         "aliases": ["malathion", "cythion"],
         "order": "S.O. 4294(E), 03.10.2023",
         "reason": "Malathion is banned for use on Pea under S.O. 4294(E)."
+      },
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Pea under S.O. 4294(E)."
       }
     },
     "soybean": {
@@ -826,6 +832,190 @@
         "order": "S.O. 4294(E), 03.10.2023",
         "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Watermelon under S.O. 4294(E)."
       }
+    },
+    "cabbage": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Cabbage under S.O. 4294(E)."
+      }
+    },
+    "chilli": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Chilli under S.O. 4294(E)."
+      }
+    },
+    "strawberry": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Strawberry under S.O. 4294(E)."
+      }
+    },
+    "muskmelon": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Muskmelon under S.O. 4294(E)."
+      }
+    },
+    "lettuce": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Lettuce under S.O. 4294(E)."
+      }
+    },
+    "beetroot": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Beetroot under S.O. 4294(E)."
+      }
+    },
+    "capsicum": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Capsicum under S.O. 4294(E)."
+      }
+    },
+    "coriander": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Coriander under S.O. 4294(E)."
+      }
+    },
+    "mint": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Mint under S.O. 4294(E)."
+      }
+    },
+    "spinach": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Spinach under S.O. 4294(E)."
+      }
+    },
+    "litchi": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Litchi under S.O. 4294(E)."
+      }
+    },
+    "pineapple": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Pineapple under S.O. 4294(E)."
+      }
+    },
+    "custard apple": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Custard Apple under S.O. 4294(E)."
+      }
+    },
+    "sapota": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Sapota under S.O. 4294(E)."
+      }
+    },
+    "amla": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Amla under S.O. 4294(E)."
+      }
+    },
+    "jackfruit": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Jackfruit under S.O. 4294(E)."
+      }
+    },
+    "peach": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Peach under S.O. 4294(E)."
+      }
+    },
+    "pear": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Pear under S.O. 4294(E)."
+      }
+    },
+    "plum": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Plum under S.O. 4294(E)."
+      }
+    },
+    "cherry": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Cherry under S.O. 4294(E)."
+      }
+    },
+    "apricot": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Apricot under S.O. 4294(E)."
+      }
+    },
+    "kiwi": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Kiwi under S.O. 4294(E)."
+      }
+    },
+    "garlic": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw, which includes Garlic under S.O. 4294(E)."
+      }
     }
   },
   "brand_to_active": {
@@ -913,27 +1103,27 @@
   },
   "crop_aliases": {
     "ber": ["ber", "indian jujube", "jujube", "बेर", "இலந்தை"],
-    "citrus": ["citrus", "lemon", "lime", "orange", "mandarin", "नींबू", "संतरा", "எலுமிச்சை", "ஆரஞ்சு"],
+    "citrus": ["citrus", "lemon", "lime", "orange", "mandarin", "नींबू", "संतरा", "எலுமிச்சை", "ஆரஞ்சு", "mosambi", "mousambi", "kinnow", "sweet lime", "sweet orange", "pomelo", "grapefruit", "malta", "tangerine", "nimbu", "santra", "मौसंबी", "किन्नू", "சாத்துக்குடி"],
     "tobacco": ["tobacco", "tambaku", "तंबाकू", "तम्बाकू", "புகையிலை"],
-    "pea": ["pea", "peas", "matar", "मटर", "பட்டாணி"],
-    "soybean": ["soybean", "soyabean", "soya", "सोयाबीन", "சோயா", "சோயாபீன்"],
-    "castor": ["castor", "arandi", "अरंडी", "ஆமணக்கு"],
-    "sunflower": ["sunflower", "surajmukhi", "सूरजमुखी", "சூரியகாந்தி"],
-    "bhindi": ["bhindi", "okra", "ladyfinger", "lady finger", "vendai", "vendakkai", "भिंडी", "வெண்டை", "வெண்டைக்காய்"],
-    "brinjal": ["brinjal", "eggplant", "baingan", "kathiri", "kathirikkai", "बैंगन", "கத்தரி", "கத்தரிக்காய்", "கத்திரிக்காய்"],
+    "pea": ["pea", "peas", "matar", "मटर", "பட்டாணி", "green pea", "garden pea"],
+    "soybean": ["soybean", "soyabean", "soya", "सोयाबीन", "சோயா", "சோயாபீன்", "soya bean", "soy bean", "soy"],
+    "castor": ["castor", "arandi", "अरंडी", "ஆமணக்கு", "erandi"],
+    "sunflower": ["sunflower", "surajmukhi", "सूरजमुखी", "சூரியகாந்தி", "sun flower"],
+    "bhindi": ["bhindi", "okra", "ladyfinger", "lady finger", "vendai", "vendakkai", "भिंडी", "வெண்டை", "வெண்டைக்காய்", "ladies finger", "ladies fingers", "lady's finger", "lady's fingers", "ladysfinger", "ladiesfinger"],
+    "brinjal": ["brinjal", "eggplant", "baingan", "kathiri", "kathirikkai", "बैंगन", "கத்தரி", "கத்தரிக்காய்", "கத்திரிக்காய்", "aubergine", "egg plant", "baigan", "eggplants"],
     "cauliflower": ["cauliflower", "phool gobi", "gobi", "फूलगोभी", "फूल गोभी", "காலிஃபிளவர்", "காலிபிளவர்"],
     "radish": ["radish", "mooli", "muli", "mullangi", "मूली", "முள்ளங்கி"],
     "turnip": ["turnip", "shalgam", "शलजम", "டர்னிப்"],
-    "tomato": ["tomato", "tamatar", "thakkali", "टमाटर", "தக்காளி"],
-    "apple": ["apple", "seb", "सेब", "ஆப்பிள்"],
-    "mango": ["mango", "aam", "maamaram", "आम", "மா", "மாமரம்", "மாம்பழம்"],
-    "grape": ["grape", "grapes", "angoor", "अंगूर", "திராட்சை"],
+    "tomato": ["tomato", "tamatar", "thakkali", "टमाटर", "தக்காளி", "tomatoes", "tamater"],
+    "apple": ["apple", "seb", "सेब", "ஆப்பிள்", "apples"],
+    "mango": ["mango", "aam", "maamaram", "आम", "மா", "மாமரம்", "மாம்பழம்", "mangoes"],
+    "grape": ["grape", "grapes", "angoor", "अंगूर", "திராட்சை", "angur"],
     "guava": ["guava", "amrud", "koyya", "अमरूद", "கொய்யா"],
     "tapioca": ["tapioca", "cassava", "maravalli", "टैपिओका", "कसावा", "மரவள்ளி", "மரவள்ளிக்கிழங்கு"],
     "jute": ["jute", "जूट", "சணல்"],
-    "cardamom": ["cardamom", "elaichi", "elakkai", "इलायची", "ஏலக்காய்", "ஏலம்"],
-    "potato": ["potato", "aloo", "urulai", "आलू", "உருளைக்கிழங்கு"],
-    "groundnut": ["groundnut", "peanut", "moongfali", "mungfali", "nilakadalai", "verkadalai", "मूंगफली", "நிலக்கடலை", "வேர்க்கடலை"],
+    "cardamom": ["cardamom", "elaichi", "elakkai", "इलायची", "ஏலக்காய்", "ஏலம்", "elachi", "ilaichi"],
+    "potato": ["potato", "aloo", "urulai", "आलू", "உருளைக்கிழங்கு", "potatoes", "alu"],
+    "groundnut": ["groundnut", "peanut", "moongfali", "mungfali", "nilakadalai", "verkadalai", "मूंगफली", "நிலக்கடலை", "வேர்க்கடலை", "ground nut", "pea nut", "peanuts"],
     "tea": ["tea", "chai", "चाय", "தேயிலை"],
     "wheat": ["wheat", "gehu", "gehun", "godhumai", "गेहूं", "गेहूँ", "கோதுமை"],
     "banana": ["banana", "kela", "vazhai", "केला", "வாழை"],
@@ -942,7 +1132,46 @@
     "carrot": ["carrot", "gajar", "गाजर", "கேரட்"],
     "onion": ["onion", "pyaz", "pyaaz", "vengayam", "प्याज", "வெங்காயம்"],
     "pomegranate": ["pomegranate", "anar", "mathulai", "अनार", "மாதுளை"],
-    "watermelon": ["watermelon", "tarbuj", "tarbooz", "तरबूज", "தர்பூசணி"]
+    "watermelon": ["watermelon", "tarbuj", "tarbooz", "तरबूज", "தர்பூசணி"],
+    "maize": ["maize", "மக்காச் சோளம்", "sweet corn", "baby corn"],
+    "cabbage": ["cabbage", "patta gobi", "pattagobhi"],
+    "chilli": ["chilli", "chillies", "chili", "chilies", "mirch", "mirchi"],
+    "strawberry": ["strawberry", "strawberries"],
+    "muskmelon": ["muskmelon", "musk melon", "kharbuja"],
+    "lettuce": ["lettuce"],
+    "beetroot": ["beetroot", "beet root", "beet"],
+    "capsicum": ["capsicum", "bell pepper", "shimla mirch"],
+    "coriander": ["coriander", "dhania", "cilantro"],
+    "mint": ["mint", "pudina"],
+    "spinach": ["spinach", "palak"],
+    "litchi": ["litchi", "lychee"],
+    "pineapple": ["pineapple", "ananas"],
+    "custard apple": ["custard apple", "sitaphal", "sharifa"],
+    "sapota": ["sapota", "chikoo", "chiku"],
+    "amla": ["amla", "gooseberry", "indian gooseberry"],
+    "jackfruit": ["jackfruit", "jack fruit", "kathal"],
+    "peach": ["peach"],
+    "pear": ["pear"],
+    "plum": ["plum"],
+    "cherry": ["cherry"],
+    "apricot": ["apricot"],
+    "kiwi": ["kiwi"],
+    "sugarcane": ["sugarcane", "sugar cane", "ganna", "karumbu"],
+    "pigeon pea": ["pigeon pea", "pigeonpea", "red gram", "redgram", "arhar", "tur", "toor"],
+    "chickpea": ["chickpea", "chick pea", "chick peas", "bengal gram", "chana", "gram"],
+    "cowpea": ["cowpea", "cow pea", "lobia"],
+    "green gram": ["green gram", "greengram", "moong", "mung", "mung bean"],
+    "black gram": ["black gram", "blackgram", "urad"],
+    "rice bean": ["rice bean", "ricebean"],
+    "mustard": ["mustard", "sarson", "rapeseed"],
+    "sesame": ["sesame", "til", "gingelly"],
+    "coconut": ["coconut", "nariyal"],
+    "turmeric": ["turmeric", "haldi"],
+    "ginger": ["ginger", "adrak"],
+    "garlic": ["garlic", "lahsun"],
+    "lentil": ["lentil", "masoor"],
+    "barley": ["barley", "jau"],
+    "coffee": ["coffee"]
   },
   "restricted_use": {
     "aluminium phosphide": {

@@ -28,7 +28,7 @@ _UNITS: list[tuple[str, str]] = [
     (r"टंकी|टैंक|टैंकी|டேங்க்|டேங்கு", "tank"),
     (r"पंप|பம்ப்", "pump"),
     (r"प्रतिशत|சதவீதம்|சதவிகிதம்", "%"),
-    (r"प्रति|ஒவ்வொரு", "per"),
+    (r"प्रति|प्रती|हर|ஒவ்வொரு", "per"),
 ]
 _START = r"(?:(?<=[\s\d/(|:\-~=])|^)"
 # Hindi units stand alone ("prati" is a unit word, "pratibandhit" = banned is not). Tamil units
@@ -54,8 +54,26 @@ _LATIN = [
     (re.compile(r"(?<![a-z])(?:hectares?)(?![a-z])", re.I), "ha"),
     (re.compile(r"(?<![a-z])(?:acres)(?![a-z])", re.I), "acre"),
     (re.compile(r"(?<![a-z])(?:tanks|tanki|tankful)(?![a-z])", re.I), "tank"),
-    (re.compile(r"(?<![a-z])(?:prati|prathi|har)(?![a-z])", re.I), "per"),
+    (re.compile(r"(?<![a-z])(?:prati|prathi|har|every)(?![a-z])", re.I), "per"),
     (re.compile(r"(?<![a-z])(?:percent|per cent)(?![a-z])", re.I), "%"),
+]
+
+
+# Small numbers written as words, read as numbers only when a unit follows.
+_NUMBER_WORDS = {
+    "0.5": "half|aadha|आधा|அரை", "1": "one|ek|एक|ஒரு", "2": "two|do|दो|இரண்டு",
+    "3": "three|teen|तीन|மூன்று", "4": "four|char|चार|நான்கு", "5": "five|paanch|panch|पांच|पाँच|ஐந்து",
+    "10": "ten|das|दस|பத்து",
+}
+_NUMBER_WORD_RES = [
+    (
+        re.compile(
+            rf"(?<![^\s(/|])(?:{_nfc(words)})\s+(?=(?:kg|ml|mg|g|litre|l|ha|acre|tank|pump)(?![a-z]))",
+            re.IGNORECASE,
+        ),
+        f"{number} ",
+    )
+    for number, words in _NUMBER_WORDS.items()
 ]
 
 
@@ -109,4 +127,6 @@ def plain_doses(text: str) -> str:
     t = strip_formatting(text)
     for pattern, unit in [*_TAMIL_PER, *_UNIT_RES, *_LATIN]:
         t = pattern.sub(unit, t)
+    for pattern, number in _NUMBER_WORD_RES:
+        t = pattern.sub(number, t)
     return _fill_table_units(re.sub(r"[ \t]+", " ", t))
