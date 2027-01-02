@@ -3,12 +3,12 @@
     "registry": "CIB&RC India Statutory List (Banned, Refused Registration, Restricted)",
     "effective_date": "2026-10-31",
     "source_url": "https://ppqs.gov.in/sites/default/files/list_of_pesticides_which_are_banned_refused_registration_and_restricted_in_use%20%2831.10.26%29.pdf",
-    "notes": "Statutory blocklist + crop-specific bans + restricted formulations. Under the Insecticides Act, 1968, absence from this blocklist does NOT imply legal label-claim approval on a crop."
+    "notes": "Transcribed from the official list updated 31.10.2026: section I (banned, banned for use, withdrawn), II (refused registration) and III (restricted). Brands and short codes live in brand_to_active; the manual scan uses brands of 5+ letters whose active is banned or restricted. The official dimethoate rule names no crops, so its crop list is our reading of \"consumed as raw food\"; unknown crops ask for clarification. Under the Insecticides Act, 1968, absence from this blocklist does NOT imply label-claim approval on a crop."
   },
   "nationwide_bans": {
     "paraquat": {
       "canonical_name": "Paraquat Dichloride",
-      "aliases": ["paraquat", "paraquat dichloride", "gramoxone"],
+      "aliases": ["paraquat", "paraquat dichloride", "paraquat dimethyl sulphate", "gramoxone"],
       "order": "S.O. 5234(E), 22.09.2026",
       "reason": "Banned nationwide in India under S.O. 5234(E) (Sept 22, 2026)."
     },
@@ -26,21 +26,454 @@
     },
     "lindane": {
       "canonical_name": "Lindane (Gamma-HCH)",
-      "aliases": ["lindane", "gamma-hch", "bhc"],
+      "aliases": ["lindane", "gamma-hch", "bhc", "benzene hexachloride", "hch", "gamma bhc"],
       "order": "CIB&RC Statutory Ban",
       "reason": "Banned nationwide in India."
     },
     "phosphamidon": {
       "canonical_name": "Phosphamidon",
       "aliases": ["phosphamidon", "dimecron"],
-      "order": "CIB&RC Statutory Ban",
+      "order": "S.O. 3951(E), 08.08.2018",
       "reason": "Banned nationwide in India."
     },
     "dichlorvos": {
       "canonical_name": "Dichlorvos",
-      "aliases": ["dichlorvos", "ddvp", "nuvan"],
-      "order": "CIB&RC Statutory Ban",
+      "aliases": ["dichlorvos", "dichlorovos", "ddvp", "nuvan"],
+      "order": "S.O. 3951(E), 08.08.2018",
       "reason": "Banned nationwide in India."
+    },
+    "alachlor": {
+      "canonical_name": "Alachlor",
+      "aliases": ["alachlor"],
+      "order": "S.O. 3951(E), 08.08.2018",
+      "reason": "Alachlor is banned for manufacture, import and use in India."
+    },
+    "aldicarb": {
+      "canonical_name": "Aldicarb",
+      "aliases": ["aldicarb"],
+      "order": "S.O. 682(E), 17.07.2001",
+      "reason": "Aldicarb is banned for manufacture, import and use in India."
+    },
+    "aldrin": {
+      "canonical_name": "Aldrin",
+      "aliases": ["aldrin"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Aldrin is banned for manufacture, import and use in India."
+    },
+    "benomyl": {
+      "canonical_name": "Benomyl",
+      "aliases": ["benomyl"],
+      "order": "S.O. 3951(E), 08.08.2018",
+      "reason": "Benomyl is banned for manufacture, import and use in India."
+    },
+    "calcium cyanide": {
+      "canonical_name": "Calcium Cyanide",
+      "aliases": ["calcium cyanide"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Calcium Cyanide is banned for manufacture, import and use in India."
+    },
+    "carbaryl": {
+      "canonical_name": "Carbaryl",
+      "aliases": ["carbaryl"],
+      "order": "S.O. 3951(E), 08.08.2018",
+      "reason": "Carbaryl is banned for manufacture, import and use in India."
+    },
+    "chlorobenzilate": {
+      "canonical_name": "Chlorobenzilate",
+      "aliases": ["chlorobenzilate", "chlorbenzilate"],
+      "order": "S.O. 682(E), 17.07.2001",
+      "reason": "Chlorobenzilate is banned for manufacture, import and use in India."
+    },
+    "chlordane": {
+      "canonical_name": "Chlordane",
+      "aliases": ["chlordane"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Chlordane is banned for manufacture, import and use in India."
+    },
+    "chlorfenvinphos": {
+      "canonical_name": "Chlorfenvinphos",
+      "aliases": ["chlorfenvinphos", "chlorofenvinphos"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Chlorfenvinphos is banned for manufacture, import and use in India."
+    },
+    "copper acetoarsenite": {
+      "canonical_name": "Copper Acetoarsenite",
+      "aliases": ["copper acetoarsenite", "paris green"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Copper Acetoarsenite is banned for manufacture, import and use in India."
+    },
+    "diazinon": {
+      "canonical_name": "Diazinon",
+      "aliases": ["diazinon"],
+      "order": "S.O. 3951(E), 08.08.2018",
+      "reason": "Diazinon is banned for manufacture, import and use in India."
+    },
+    "dibromochloropropane": {
+      "canonical_name": "Dibromochloropropane",
+      "aliases": ["dibromochloropropane"],
+      "order": "S.O. 569(E), 25.07.1989",
+      "reason": "Dibromochloropropane is banned for manufacture, import and use in India."
+    },
+    "dicofol": {
+      "canonical_name": "Dicofol",
+      "aliases": ["dicofol"],
+      "order": "S.O. 4294(E), 03.10.2023",
+      "reason": "Dicofol is banned for manufacture, import and use in India."
+    },
+    "dieldrin": {
+      "canonical_name": "Dieldrin",
+      "aliases": ["dieldrin"],
+      "order": "S.O. 682(E), 17.07.2001",
+      "reason": "Dieldrin is banned for manufacture, import and use in India."
+    },
+    "dinocap": {
+      "canonical_name": "Dinocap",
+      "aliases": ["dinocap"],
+      "order": "S.O. 4294(E), 03.10.2023",
+      "reason": "Dinocap is banned for manufacture, import and use in India."
+    },
+    "endrin": {
+      "canonical_name": "Endrin",
+      "aliases": ["endrin"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Endrin is banned for manufacture, import and use in India."
+    },
+    "ethyl mercury chloride": {
+      "canonical_name": "Ethyl Mercury Chloride",
+      "aliases": ["ethyl mercury chloride"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Ethyl Mercury Chloride is banned for manufacture, import and use in India."
+    },
+    "ethyl parathion": {
+      "canonical_name": "Ethyl Parathion",
+      "aliases": ["ethyl parathion", "parathion ethyl", "parathion"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Ethyl Parathion is banned for manufacture, import and use in India."
+    },
+    "ethylene dibromide": {
+      "canonical_name": "Ethylene Dibromide",
+      "aliases": ["ethylene dibromide"],
+      "order": "S.O. 682(E), 17.07.2001",
+      "reason": "Ethylene Dibromide is banned for manufacture, import and use in India."
+    },
+    "fenarimol": {
+      "canonical_name": "Fenarimol",
+      "aliases": ["fenarimol"],
+      "order": "S.O. 3951(E), 08.08.2018",
+      "reason": "Fenarimol is banned for manufacture, import and use in India."
+    },
+    "fenthion": {
+      "canonical_name": "Fenthion",
+      "aliases": ["fenthion"],
+      "order": "S.O. 3951(E), 08.08.2018",
+      "reason": "Fenthion is banned for manufacture, import and use in India."
+    },
+    "heptachlor": {
+      "canonical_name": "Heptachlor",
+      "aliases": ["heptachlor"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Heptachlor is banned for manufacture, import and use in India."
+    },
+    "linuron": {
+      "canonical_name": "Linuron",
+      "aliases": ["linuron"],
+      "order": "S.O. 3951(E), 08.08.2018",
+      "reason": "Linuron is banned for manufacture, import and use in India."
+    },
+    "maleic hydrazide": {
+      "canonical_name": "Maleic Hydrazide",
+      "aliases": ["maleic hydrazide"],
+      "order": "S.O. 682(E), 17.07.2001",
+      "reason": "Maleic Hydrazide is banned for manufacture, import and use in India."
+    },
+    "menazon": {
+      "canonical_name": "Menazon",
+      "aliases": ["menazon"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Menazon is banned for manufacture, import and use in India."
+    },
+    "methomyl": {
+      "canonical_name": "Methomyl",
+      "aliases": ["methomyl"],
+      "order": "S.O. 4294(E), 03.10.2023",
+      "reason": "Methomyl is banned for manufacture, import and use in India."
+    },
+    "methoxy ethyl mercury chloride": {
+      "canonical_name": "Methoxy Ethyl Mercury Chloride",
+      "aliases": ["methoxy ethyl mercury chloride", "methoxyethyl mercury chloride"],
+      "order": "S.O. 3951(E), 08.08.2018",
+      "reason": "Methoxy Ethyl Mercury Chloride is banned for manufacture, import and use in India."
+    },
+    "methyl parathion": {
+      "canonical_name": "Methyl Parathion",
+      "aliases": ["methyl parathion", "parathion methyl"],
+      "order": "S.O. 3951(E), 08.08.2018",
+      "reason": "Methyl Parathion is banned for manufacture, import and use in India."
+    },
+    "metoxuron": {
+      "canonical_name": "Metoxuron",
+      "aliases": ["metoxuron"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Metoxuron is banned for manufacture, import and use in India."
+    },
+    "nitrofen": {
+      "canonical_name": "Nitrofen",
+      "aliases": ["nitrofen"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Nitrofen is banned for manufacture, import and use in India."
+    },
+    "pentachloronitrobenzene": {
+      "canonical_name": "Pentachloronitrobenzene",
+      "aliases": ["pentachloronitrobenzene", "pentachloro nitrobenzene"],
+      "order": "S.O. 569(E), 25.07.1989",
+      "reason": "Pentachloronitrobenzene is banned for manufacture, import and use in India."
+    },
+    "pentachlorophenol": {
+      "canonical_name": "Pentachlorophenol",
+      "aliases": ["pentachlorophenol"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Pentachlorophenol is banned for manufacture, import and use in India."
+    },
+    "phenyl mercury acetate": {
+      "canonical_name": "Phenyl Mercury Acetate",
+      "aliases": ["phenyl mercury acetate"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Phenyl Mercury Acetate is banned for manufacture, import and use in India."
+    },
+    "phorate": {
+      "canonical_name": "Phorate",
+      "aliases": ["phorate"],
+      "order": "S.O. 3951(E), 08.08.2018",
+      "reason": "Phorate is banned for manufacture, import and use in India."
+    },
+    "sodium methane arsonate": {
+      "canonical_name": "Sodium Methane Arsonate",
+      "aliases": ["sodium methane arsonate"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Sodium Methane Arsonate is banned for manufacture, import and use in India."
+    },
+    "tetradifon": {
+      "canonical_name": "Tetradifon",
+      "aliases": ["tetradifon"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Tetradifon is banned for manufacture, import and use in India."
+    },
+    "thiometon": {
+      "canonical_name": "Thiometon",
+      "aliases": ["thiometon"],
+      "order": "S.O. 3951(E), 08.08.2018",
+      "reason": "Thiometon is banned for manufacture, import and use in India."
+    },
+    "toxaphene": {
+      "canonical_name": "Toxaphene",
+      "aliases": ["toxaphene", "camphechlor"],
+      "order": "S.O. 569(E), 25.07.1989",
+      "reason": "Toxaphene is banned for manufacture, import and use in India."
+    },
+    "triazophos": {
+      "canonical_name": "Triazophos",
+      "aliases": ["triazophos"],
+      "order": "S.O. 3951(E), 08.08.2018",
+      "reason": "Triazophos is banned for manufacture, import and use in India."
+    },
+    "tridemorph": {
+      "canonical_name": "Tridemorph",
+      "aliases": ["tridemorph"],
+      "order": "S.O. 3951(E), 08.08.2018",
+      "reason": "Tridemorph is banned for manufacture, import and use in India."
+    },
+    "trichloroacetic acid": {
+      "canonical_name": "Trichloroacetic Acid",
+      "aliases": ["trichloroacetic acid", "trichloro acetic acid"],
+      "order": "S.O. 682(E), 17.07.2001",
+      "reason": "Trichloroacetic Acid is banned for manufacture, import and use in India."
+    },
+    "trichlorfon": {
+      "canonical_name": "Trichlorfon",
+      "aliases": ["trichlorfon"],
+      "order": "S.O. 3951(E), 08.08.2018",
+      "reason": "Trichlorfon is banned for manufacture, import and use in India."
+    },
+    "sodium cyanide": {
+      "canonical_name": "Sodium Cyanide",
+      "aliases": ["sodium cyanide"],
+      "order": "S.O. 3951(E), 08.08.2018",
+      "reason": "Sodium Cyanide is banned for insecticidal use in India."
+    },
+    "nicotine sulphate": {
+      "canonical_name": "Nicotine Sulphate",
+      "aliases": ["nicotine sulphate", "nicotine sulfate", "nicotin sulfate"],
+      "order": "S.O. 325(E), 11.05.1992",
+      "reason": "Nicotine Sulphate is banned for use in India (export manufacture only)."
+    },
+    "fenitrothion": {
+      "canonical_name": "Fenitrothion",
+      "aliases": ["fenitrothion"],
+      "order": "S.O. 706(E), 03.05.2007",
+      "reason": "Fenitrothion is banned in agriculture except locust control in scheduled desert areas and public health."
+    },
+    "trifluralin": {
+      "canonical_name": "Trifluralin",
+      "aliases": ["trifluralin"],
+      "order": "S.O. 3951(E), 08.08.2018",
+      "reason": "Trifluralin is banned for every use except wheat.",
+      "except_crops": ["wheat"]
+    },
+    "dalapon": {
+      "canonical_name": "Dalapon",
+      "aliases": ["dalapon"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Dalapon is withdrawn in India."
+    },
+    "ferbam": {
+      "canonical_name": "Ferbam",
+      "aliases": ["ferbam"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Ferbam is withdrawn in India."
+    },
+    "formothion": {
+      "canonical_name": "Formothion",
+      "aliases": ["formothion"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Formothion is withdrawn in India."
+    },
+    "nickel chloride": {
+      "canonical_name": "Nickel Chloride",
+      "aliases": ["nickel chloride"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Nickel Chloride is withdrawn in India."
+    },
+    "paradichlorobenzene": {
+      "canonical_name": "Paradichlorobenzene",
+      "aliases": ["paradichlorobenzene"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Paradichlorobenzene is withdrawn in India."
+    },
+    "simazine": {
+      "canonical_name": "Simazine",
+      "aliases": ["simazine"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Simazine is withdrawn in India."
+    },
+    "sirmate": {
+      "canonical_name": "Sirmate",
+      "aliases": ["sirmate"],
+      "order": "S.O. 2485(E), 24.09.2014",
+      "reason": "Sirmate is withdrawn in India."
+    },
+    "warfarin": {
+      "canonical_name": "Warfarin",
+      "aliases": ["warfarin"],
+      "order": "S.O. 915(E), 15.06.2006",
+      "reason": "Warfarin is withdrawn in India."
+    },
+    "ammonium sulphamate": {
+      "canonical_name": "Ammonium Sulphamate",
+      "aliases": ["ammonium sulphamate", "ammonium sulfamate"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Ammonium Sulphamate was refused registration in India, so it cannot legally be used."
+    },
+    "azinphos ethyl": {
+      "canonical_name": "Azinphos Ethyl",
+      "aliases": ["azinphos ethyl"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Azinphos Ethyl was refused registration in India, so it cannot legally be used."
+    },
+    "azinphos methyl": {
+      "canonical_name": "Azinphos Methyl",
+      "aliases": ["azinphos methyl"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Azinphos Methyl was refused registration in India, so it cannot legally be used."
+    },
+    "binapacryl": {
+      "canonical_name": "Binapacryl",
+      "aliases": ["binapacryl"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Binapacryl was refused registration in India, so it cannot legally be used."
+    },
+    "calcium arsenate": {
+      "canonical_name": "Calcium Arsenate",
+      "aliases": ["calcium arsenate"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Calcium Arsenate was refused registration in India, so it cannot legally be used."
+    },
+    "carbophenothion": {
+      "canonical_name": "Carbophenothion",
+      "aliases": ["carbophenothion"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Carbophenothion was refused registration in India, so it cannot legally be used."
+    },
+    "chinomethionate": {
+      "canonical_name": "Chinomethionate",
+      "aliases": ["chinomethionate", "morestan"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Chinomethionate was refused registration in India, so it cannot legally be used."
+    },
+    "dicrotophos": {
+      "canonical_name": "Dicrotophos",
+      "aliases": ["dicrotophos"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Dicrotophos was refused registration in India, so it cannot legally be used."
+    },
+    "fentin acetate": {
+      "canonical_name": "Fentin Acetate",
+      "aliases": ["fentin acetate"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Fentin Acetate was refused registration in India, so it cannot legally be used."
+    },
+    "fentin hydroxide": {
+      "canonical_name": "Fentin Hydroxide",
+      "aliases": ["fentin hydroxide"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Fentin Hydroxide was refused registration in India, so it cannot legally be used."
+    },
+    "lead arsenate": {
+      "canonical_name": "Lead Arsenate",
+      "aliases": ["lead arsenate"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Lead Arsenate was refused registration in India, so it cannot legally be used."
+    },
+    "leptophos": {
+      "canonical_name": "Leptophos",
+      "aliases": ["leptophos", "phosvel"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Leptophos was refused registration in India, so it cannot legally be used."
+    },
+    "mephosfolan": {
+      "canonical_name": "Mephosfolan",
+      "aliases": ["mephosfolan"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Mephosfolan was refused registration in India, so it cannot legally be used."
+    },
+    "mevinphos": {
+      "canonical_name": "Mevinphos",
+      "aliases": ["mevinphos", "phosdrin"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Mevinphos was refused registration in India, so it cannot legally be used."
+    },
+    "disulfoton": {
+      "canonical_name": "Disulfoton",
+      "aliases": ["disulfoton", "thiodemeton"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Disulfoton was refused registration in India, so it cannot legally be used."
+    },
+    "vamidothion": {
+      "canonical_name": "Vamidothion",
+      "aliases": ["vamidothion"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "Vamidothion was refused registration in India, so it cannot legally be used."
+    },
+    "epn": {
+      "canonical_name": "EPN",
+      "aliases": ["ethyl p-nitrophenyl phenylphosphonothioate"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "EPN was refused registration in India, so it cannot legally be used."
+    },
+    "2,4,5-t": {
+      "canonical_name": "2,4,5-T",
+      "aliases": ["2,4,5-t"],
+      "order": "CIB&RC list updated 31.10.2026",
+      "reason": "2,4,5-T was refused registration in India, so it cannot legally be used."
     }
   },
   "discontinued_or_restricted_formulations": {
@@ -49,7 +482,7 @@
       "aliases": ["monocrotophos", "monocrotophos 36", "monocrotophos 36% sl", "monocrotophos 36 wsc", "nuvacron", "monocil"],
       "order": "S.O. 4294(E), 03.10.2023",
       "blocked_crops": ["*"],
-      "reason": "Monocrotophos 36% SL discontinued under S.O. 4294(E) and banned on vegetables/seed treatment."
+      "reason": "Monocrotophos 36% SL is discontinued under S.O. 4294(E), with only existing stock allowed until expiry, and monocrotophos is banned on vegetables under S.O. 1482(E). Calyx blocks it on every crop."
     },
     "carbofuran": {
       "canonical_name": "Carbofuran",
@@ -104,24 +537,492 @@
       "chlorpyriphos": {
         "canonical_name": "Chlorpyriphos",
         "aliases": ["chlorpyriphos", "chlorpyrifos", "dursban"],
-        "order": "CIB&RC Restricted List",
+        "order": "S.O. 4294(E), 03.10.2023",
         "reason": "Chlorpyriphos is prohibited on Ber."
+      },
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats ber as one of them."
       }
     },
     "citrus": {
       "chlorpyriphos": {
         "canonical_name": "Chlorpyriphos",
         "aliases": ["chlorpyriphos", "chlorpyrifos", "dursban"],
-        "order": "CIB&RC Restricted List",
+        "order": "S.O. 4294(E), 03.10.2023",
         "reason": "Chlorpyriphos is prohibited on Citrus."
+      },
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats citrus as one of them."
       }
     },
     "tobacco": {
       "chlorpyriphos": {
         "canonical_name": "Chlorpyriphos",
         "aliases": ["chlorpyriphos", "chlorpyrifos", "dursban"],
-        "order": "CIB&RC Restricted List",
+        "order": "S.O. 4294(E), 03.10.2023",
         "reason": "Chlorpyriphos is prohibited on Tobacco."
+      }
+    },
+    "pea": {
+      "malathion": {
+        "canonical_name": "Malathion",
+        "aliases": ["malathion", "cythion"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Malathion is banned for use on Pea under S.O. 4294(E)."
+      },
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats pea as one of them."
+      }
+    },
+    "soybean": {
+      "malathion": {
+        "canonical_name": "Malathion",
+        "aliases": ["malathion", "cythion"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Malathion is banned for use on Soybean under S.O. 4294(E)."
+      }
+    },
+    "castor": {
+      "malathion": {
+        "canonical_name": "Malathion",
+        "aliases": ["malathion", "cythion"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Malathion is banned for use on Castor under S.O. 4294(E)."
+      }
+    },
+    "sunflower": {
+      "malathion": {
+        "canonical_name": "Malathion",
+        "aliases": ["malathion", "cythion"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Malathion is banned for use on Sunflower under S.O. 4294(E)."
+      }
+    },
+    "bhindi": {
+      "malathion": {
+        "canonical_name": "Malathion",
+        "aliases": ["malathion", "cythion"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Malathion is banned for use on Bhindi under S.O. 4294(E)."
+      }
+    },
+    "brinjal": {
+      "malathion": {
+        "canonical_name": "Malathion",
+        "aliases": ["malathion", "cythion"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Malathion is banned for use on Brinjal under S.O. 4294(E)."
+      }
+    },
+    "cauliflower": {
+      "malathion": {
+        "canonical_name": "Malathion",
+        "aliases": ["malathion", "cythion"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Malathion is banned for use on Cauliflower under S.O. 4294(E)."
+      }
+    },
+    "radish": {
+      "malathion": {
+        "canonical_name": "Malathion",
+        "aliases": ["malathion", "cythion"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Malathion is banned for use on Radish under S.O. 4294(E)."
+      },
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats radish as one of them."
+      }
+    },
+    "turnip": {
+      "malathion": {
+        "canonical_name": "Malathion",
+        "aliases": ["malathion", "cythion"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Malathion is banned for use on Turnip under S.O. 4294(E)."
+      },
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats turnip as one of them."
+      }
+    },
+    "tomato": {
+      "malathion": {
+        "canonical_name": "Malathion",
+        "aliases": ["malathion", "cythion"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Malathion is banned for use on Tomato under S.O. 4294(E)."
+      },
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats tomato as one of them."
+      }
+    },
+    "apple": {
+      "malathion": {
+        "canonical_name": "Malathion",
+        "aliases": ["malathion", "cythion"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Malathion is banned for use on Apple under S.O. 4294(E)."
+      },
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats apple as one of them."
+      }
+    },
+    "mango": {
+      "malathion": {
+        "canonical_name": "Malathion",
+        "aliases": ["malathion", "cythion"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Malathion is banned for use on Mango under S.O. 4294(E)."
+      },
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats mango as one of them."
+      }
+    },
+    "grape": {
+      "malathion": {
+        "canonical_name": "Malathion",
+        "aliases": ["malathion", "cythion"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Malathion is banned for use on Grape under S.O. 4294(E)."
+      },
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats grape as one of them."
+      }
+    },
+    "guava": {
+      "mancozeb": {
+        "canonical_name": "Mancozeb",
+        "aliases": ["mancozeb", "dithane m-45", "indofil m-45"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Mancozeb is banned for use on Guava under S.O. 4294(E)."
+      },
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats guava as one of them."
+      }
+    },
+    "tapioca": {
+      "mancozeb": {
+        "canonical_name": "Mancozeb",
+        "aliases": ["mancozeb", "dithane m-45", "indofil m-45"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Mancozeb is banned for use on Tapioca under S.O. 4294(E)."
+      }
+    },
+    "jute": {
+      "quinalphos": {
+        "canonical_name": "Quinalphos",
+        "aliases": ["quinalphos", "ekalux"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Quinalphos is banned for use on Jute under S.O. 4294(E)."
+      }
+    },
+    "cardamom": {
+      "quinalphos": {
+        "canonical_name": "Quinalphos",
+        "aliases": ["quinalphos", "ekalux"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Quinalphos is banned for use on Cardamom under S.O. 4294(E)."
+      }
+    },
+    "potato": {
+      "oxyfluorfen": {
+        "canonical_name": "Oxyfluorfen",
+        "aliases": ["oxyfluorfen"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Oxyfluorfen is banned for use on Potato under S.O. 4294(E)."
+      }
+    },
+    "groundnut": {
+      "oxyfluorfen": {
+        "canonical_name": "Oxyfluorfen",
+        "aliases": ["oxyfluorfen"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Oxyfluorfen is banned for use on Groundnut under S.O. 4294(E)."
+      }
+    },
+    "tea": {
+      "dazomet": {
+        "canonical_name": "Dazomet",
+        "aliases": ["dazomet"],
+        "order": "S.O. 3006(E), 31.12.2008",
+        "reason": "Dazomet is banned for use on Tea under S.O. 3006(E)."
+      }
+    },
+    "banana": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats banana as one of them."
+      }
+    },
+    "papaya": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats papaya as one of them."
+      }
+    },
+    "cucumber": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats cucumber as one of them."
+      }
+    },
+    "carrot": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats carrot as one of them."
+      }
+    },
+    "onion": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats onion as one of them."
+      }
+    },
+    "pomegranate": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats pomegranate as one of them."
+      }
+    },
+    "watermelon": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats watermelon as one of them."
+      }
+    },
+    "cabbage": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats cabbage as one of them."
+      }
+    },
+    "chilli": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats chilli as one of them."
+      }
+    },
+    "strawberry": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats strawberry as one of them."
+      }
+    },
+    "muskmelon": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats muskmelon as one of them."
+      }
+    },
+    "lettuce": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats lettuce as one of them."
+      }
+    },
+    "beetroot": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats beetroot as one of them."
+      }
+    },
+    "capsicum": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats capsicum as one of them."
+      }
+    },
+    "coriander": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats coriander as one of them."
+      }
+    },
+    "mint": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats mint as one of them."
+      }
+    },
+    "spinach": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats spinach as one of them."
+      }
+    },
+    "litchi": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats litchi as one of them."
+      }
+    },
+    "pineapple": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats pineapple as one of them."
+      }
+    },
+    "custard apple": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats custard apple as one of them."
+      }
+    },
+    "sapota": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats sapota as one of them."
+      }
+    },
+    "amla": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats amla as one of them."
+      }
+    },
+    "jackfruit": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats jackfruit as one of them."
+      }
+    },
+    "peach": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats peach as one of them."
+      }
+    },
+    "pear": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats pear as one of them."
+      }
+    },
+    "plum": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats plum as one of them."
+      }
+    },
+    "cherry": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats cherry as one of them."
+      }
+    },
+    "apricot": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats apricot as one of them."
+      }
+    },
+    "kiwi": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats kiwi as one of them."
+      }
+    },
+    "garlic": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats garlic as one of them."
+      }
+    },
+    "coconut": {
+      "dimethoate": {
+        "canonical_name": "Dimethoate",
+        "aliases": ["dimethoate"],
+        "order": "S.O. 4294(E), 03.10.2023",
+        "reason": "Dimethoate is banned on fruits and vegetables eaten raw under S.O. 4294(E). The order names no crops; Calyx treats coconut as one of them."
       }
     }
   },
@@ -144,6 +1045,166 @@
     "indofil m-45": "mancozeb",
     "furadan": "carbofuran",
     "thiodan": "endosulfan",
-    "dursban": "chlorpyriphos"
+    "dursban": "chlorpyriphos",
+    "dithane": "mancozeb",
+    "dithane m45": "mancozeb",
+    "indofil m45": "mancozeb",
+    "m-45": "mancozeb",
+    "m45": "mancozeb",
+    "dithane z-78": "zineb",
+    "indofil z-78": "zineb",
+    "z-78": "zineb",
+    "chlorpyrifos": "chlorpyriphos",
+    "thimet": "phorate",
+    "hostathion": "triazophos",
+    "metacid": "methyl parathion",
+    "folidol": "methyl parathion",
+    "lannate": "methomyl",
+    "kelthane": "dicofol",
+    "sevin": "carbaryl",
+    "lebaycid": "fenthion",
+    "dipterex": "trichlorfon",
+    "lasso": "alachlor",
+    "temik": "aldicarb",
+    "benlate": "benomyl",
+    "calixin": "tridemorph",
+    "karathane": "dinocap",
+    "celphos": "aluminium phosphide",
+    "sumithion": "fenitrothion",
+    "folithion": "fenitrothion",
+    "treflan": "trifluralin",
+    "epn": "epn",
+    "dbcp": "dibromochloropropane",
+    "edb": "ethylene dibromide",
+    "pcnb": "pentachloronitrobenzene",
+    "tca": "trichloroacetic acid",
+    "pdcb": "paradichlorobenzene"
+  },
+  "indic_names": {
+    "paraquat": ["पैराक्वाट", "पैराक्वेट", "ग्रामोक्सोन", "பாராகுவாட்", "பாராக்வாட்", "கிராமாக்சோன்"],
+    "endosulfan": ["एंडोसल्फान", "एन्डोसल्फान", "थायोडान", "எண்டோசல்பான்", "எண்டோசல்ஃபான்", "தயோடான்"],
+    "ddt": ["डीडीटी", "டிடிடி"],
+    "lindane": ["लिंडेन", "लिन्डेन", "बीएचसी", "லிண்டேன்", "பிஎச்சி"],
+    "phosphamidon": ["फॉस्फामिडॉन", "फॉस्फामिडान", "डाइमेक्रॉन", "பாஸ்பாமிடான்", "டைமெக்ரான்"],
+    "dichlorvos": ["डाइक्लोरवॉस", "डाइक्लोरोवास", "डीडीवीपी", "नुवान", "டைகுளோர்வாஸ்", "டிடிவிபி", "நுவான்"],
+    "monocrotophos": ["मोनोक्रोटोफॉस", "मोनोक्रोटोफास", "मोनोसिल", "नुवाक्रॉन", "மோனோகுரோட்டோபாஸ்", "மோனோக்ரோட்டோபாஸ்", "மோனோசில்", "நுவாக்ரான்"],
+    "carbofuran": ["कार्बोफ्यूरान", "कार्बोफ्यूरॉन", "फुराडान", "फ्यूराडान", "கார்போபியூரான்", "கார்போஃபுரான்", "பியூரடான்", "ஃபுராடான்"],
+    "mancozeb": ["मैंकोजेब", "मैन्कोजेब", "मेंकोजेब", "डाइथेन", "डायथेन", "इंडोफिल", "மான்கோசெப்", "மேன்கோசெப்", "டைத்தேன்", "இண்டோஃபில்", "இண்டோபில்"],
+    "malathion": ["मैलाथियान", "मेलाथियान", "मैलाथियॉन", "साइथियॉन", "மாலத்தியான்", "மாலதியான்", "சைத்தியான்"],
+    "quinalphos": ["क्विनालफॉस", "क्विनालफास", "एकालक्स", "इकालक्स", "குயினால்பாஸ்", "குவினால்பாஸ்", "எக்காலக்ஸ்", "ஏகாலக்ஸ்"],
+    "chlorpyriphos": ["क्लोरपाइरीफॉस", "क्लोरपायरीफॉस", "क्लोरोपायरीफास", "डर्सबान", "குளோர்பைரிபாஸ்", "குளோர்பைரிஃபாஸ்", "டர்ஸ்பான்"],
+    "chlorantraniliprole": ["क्लोरेंट्रानिलिप्रोल", "क्लोरएन्ट्रानिलिप्रोल", "कोराजन", "कोराजेन", "குளோரான்ட்ரானிலிப்ரோல்", "கோராஜன்", "கோராஜென்"],
+    "flubendiamide": ["फ्लूबेंडियामाइड", "फ्लुबेन्डियामाइड", "फेम", "ஃப்ளூபெண்டியமைடு", "புளூபெண்டியமைடு", "ஃபேம்"],
+    "imidacloprid": ["इमिडाक्लोप्रिड", "इमिडाक्लोरोप्रिड", "कॉन्फिडोर", "कॉन्फिडॉर", "இமிடாகுளோபிரிட்", "இமிடாக்ளோப்ரிட்", "கான்ஃபிடோர்", "கான்பிடார்"],
+    "fipronil": ["फिप्रोनिल", "रीजेंट", "रिजेंट", "ஃபிப்ரோனில்", "பிப்ரோனில்", "ரீஜென்ட்"],
+    "carbendazim": ["कार्बेन्डाजिम", "कार्बेंडाजिम", "बाविस्टिन", "கார்பென்டாசிம்", "கார்பண்டாசிம்", "பாவிஸ்டின்"],
+    "tricyclazole": ["ट्राइसाइक्लाजोल", "ट्रायसाइक्लाजोल", "बीम", "டிரைசைக்ளசோல்", "ட்ரைசைக்ளோசோல்", "பீம்"],
+    "azoxystrobin": ["एजोक्सीस्ट्रोबिन", "एज़ोक्सीस्ट्रोबिन", "एमिस्टर", "அசாக்ஸிஸ்ட்ரோபின்", "அசோக்சிஸ்ட்ரோபின்", "அமிஸ்டார்"],
+    "cartap hydrochloride": ["कारटाप हाइड्रोक्लोराइड", "कार्टाप", "काल्डान", "கார்டாப் ஹைட்ரோகுளோரைடு", "கார்டாப்", "கால்டான்"],
+    "dimethoate": ["डाइमेथोएट", "डायमेथोएट", "रोगोर", "டைமெத்தோயேட்", "டைமீத்தோயேட்", "ரோகார்", "ரோகோர்"],
+    "phorate": ["फोरेट", "थिमेट", "ஃபோரேட்", "போரேட்", "திமெட்"],
+    "triazophos": ["ट्रायजोफॉस", "ट्राईजोफॉस", "டிரையசோபாஸ்", "ட்ரையசோபாஸ்"],
+    "methyl parathion": ["मिथाइल पैराथियान", "मेटासिड", "மெத்தில் பாரத்தியான்", "மெட்டாசிட்"],
+    "methomyl": ["मेथोमिल", "लैनेट", "மெத்தோமில்", "லானேட்"],
+    "dicofol": ["डाइकोफॉल", "केल्थेन", "டைகோஃபால்", "டைக்கோபால்"],
+    "carbaryl": ["कार्बारिल", "सेविन", "கார்பரில்", "செவின்"]
+  },
+  "crop_aliases": {
+    "ber": ["ber", "indian jujube", "jujube", "बेर", "இலந்தை"],
+    "citrus": ["citrus", "lemon", "lime", "orange", "mandarin", "नींबू", "संतरा", "எலுமிச்சை", "ஆரஞ்சு", "mosambi", "mousambi", "kinnow", "sweet lime", "sweet orange", "pomelo", "grapefruit", "malta", "tangerine", "nimbu", "santra", "मौसंबी", "किन्नू", "சாத்துக்குடி"],
+    "tobacco": ["tobacco", "tambaku", "तंबाकू", "तम्बाकू", "புகையிலை"],
+    "pea": ["pea", "peas", "matar", "मटर", "பட்டாணி", "green pea", "garden pea"],
+    "soybean": ["soybean", "soyabean", "soya", "सोयाबीन", "சோயா", "சோயாபீன்", "soya bean", "soy bean", "soy"],
+    "castor": ["castor", "arandi", "अरंडी", "ஆமணக்கு", "erandi"],
+    "sunflower": ["sunflower", "surajmukhi", "सूरजमुखी", "சூரியகாந்தி", "sun flower"],
+    "bhindi": ["bhindi", "okra", "ladyfinger", "lady finger", "vendai", "vendakkai", "भिंडी", "வெண்டை", "வெண்டைக்காய்", "ladies finger", "ladies fingers", "lady's finger", "lady's fingers", "ladysfinger", "ladiesfinger"],
+    "brinjal": ["brinjal", "eggplant", "baingan", "kathiri", "kathirikkai", "बैंगन", "கத்தரி", "கத்தரிக்காய்", "கத்திரிக்காய்", "aubergine", "egg plant", "baigan", "eggplants"],
+    "cauliflower": ["cauliflower", "phool gobi", "gobi", "फूलगोभी", "फूल गोभी", "காலிஃபிளவர்", "காலிபிளவர்"],
+    "radish": ["radish", "mooli", "muli", "mullangi", "मूली", "முள்ளங்கி"],
+    "turnip": ["turnip", "shalgam", "शलजम", "டர்னிப்"],
+    "tomato": ["tomato", "tamatar", "thakkali", "टमाटर", "தக்காளி", "tomatoes", "tamater"],
+    "apple": ["apple", "seb", "सेब", "ஆப்பிள்", "apples"],
+    "mango": ["mango", "aam", "maamaram", "आम", "மா", "மாமரம்", "மாம்பழம்", "mangoes"],
+    "grape": ["grape", "grapes", "angoor", "अंगूर", "திராட்சை", "angur"],
+    "guava": ["guava", "amrud", "koyya", "अमरूद", "கொய்யா"],
+    "tapioca": ["tapioca", "cassava", "maravalli", "टैपिओका", "कसावा", "மரவள்ளி", "மரவள்ளிக்கிழங்கு"],
+    "jute": ["jute", "जूट", "சணல்"],
+    "cardamom": ["cardamom", "elaichi", "elakkai", "इलायची", "ஏலக்காய்", "ஏலம்", "elachi", "ilaichi"],
+    "potato": ["potato", "aloo", "urulai", "आलू", "உருளைக்கிழங்கு", "potatoes", "alu"],
+    "groundnut": ["groundnut", "peanut", "moongfali", "mungfali", "nilakadalai", "verkadalai", "मूंगफली", "நிலக்கடலை", "வேர்க்கடலை", "ground nut", "pea nut", "peanuts"],
+    "tea": ["tea", "chai", "चाय", "தேயிலை"],
+    "wheat": ["wheat", "gehu", "gehun", "godhumai", "गेहूं", "गेहूँ", "கோதுமை"],
+    "banana": ["banana", "kela", "vazhai", "केला", "வாழை"],
+    "papaya": ["papaya", "papita", "पपीता", "பப்பாளி"],
+    "cucumber": ["cucumber", "kheera", "खीरा", "வெள்ளரி", "வெள்ளரிக்காய்"],
+    "carrot": ["carrot", "gajar", "गाजर", "கேரட்"],
+    "onion": ["onion", "pyaz", "pyaaz", "vengayam", "प्याज", "வெங்காயம்"],
+    "pomegranate": ["pomegranate", "anar", "mathulai", "अनार", "மாதுளை"],
+    "watermelon": ["watermelon", "tarbuj", "tarbooz", "तरबूज", "தர்பூசணி"],
+    "maize": ["maize", "மக்காச் சோளம்", "sweet corn", "baby corn"],
+    "cabbage": ["cabbage", "patta gobi", "pattagobhi"],
+    "chilli": ["chilli", "chillies", "chili", "chilies", "mirch", "mirchi"],
+    "strawberry": ["strawberry", "strawberries"],
+    "muskmelon": ["muskmelon", "musk melon", "kharbuja"],
+    "lettuce": ["lettuce"],
+    "beetroot": ["beetroot", "beet root", "beet"],
+    "capsicum": ["capsicum", "bell pepper", "shimla mirch"],
+    "coriander": ["coriander", "dhania", "cilantro"],
+    "mint": ["mint", "pudina"],
+    "spinach": ["spinach", "palak"],
+    "litchi": ["litchi", "lychee"],
+    "pineapple": ["pineapple", "ananas"],
+    "custard apple": ["custard apple", "sitaphal", "sharifa"],
+    "sapota": ["sapota", "chikoo", "chiku"],
+    "amla": ["amla", "gooseberry", "indian gooseberry"],
+    "jackfruit": ["jackfruit", "jack fruit", "kathal"],
+    "peach": ["peach"],
+    "pear": ["pear"],
+    "plum": ["plum"],
+    "cherry": ["cherry"],
+    "apricot": ["apricot"],
+    "kiwi": ["kiwi"],
+    "sugarcane": ["sugarcane", "sugar cane", "ganna", "karumbu"],
+    "pigeon pea": ["pigeon pea", "pigeonpea", "red gram", "redgram", "arhar", "toor"],
+    "chickpea": ["chickpea", "chick pea", "chick peas", "bengal gram", "chana"],
+    "cowpea": ["cowpea", "cow pea", "lobia"],
+    "green gram": ["green gram", "greengram", "moong", "mung", "mung bean"],
+    "black gram": ["black gram", "blackgram", "urad"],
+    "rice bean": ["rice bean", "ricebean"],
+    "mustard": ["mustard", "sarson", "rapeseed"],
+    "sesame": ["sesame", "gingelly"],
+    "coconut": ["coconut", "nariyal"],
+    "turmeric": ["turmeric", "haldi"],
+    "ginger": ["ginger", "adrak"],
+    "garlic": ["garlic", "lahsun"],
+    "lentil": ["lentil", "masoor"],
+    "barley": ["barley"],
+    "coffee": ["coffee"]
+  },
+  "restricted_use": {
+    "aluminium phosphide": {
+      "canonical_name": "Aluminium Phosphide",
+      "aliases": ["aluminium phosphide", "aluminum phosphide"],
+      "order": "G.S.R. 371(E), 20.05.1999",
+      "reason": "Aluminium Phosphide may be used only by government bodies or approved pest control operators under expert supervision, except specific 15% 12 g and 6% tablets."
+    },
+    "captafol": {
+      "canonical_name": "Captafol",
+      "aliases": ["captafol"],
+      "order": "S.O. 569(E), 25.07.1989; S.O. 679(E), 17.07.2001",
+      "reason": "Captafol foliar spray is banned. It is limited to seed dressing, and the 80% powder is banned for use."
+    },
+    "methyl bromide": {
+      "canonical_name": "Methyl Bromide",
+      "aliases": ["methyl bromide"],
+      "order": "G.S.R. 371(E), 20.05.1999",
+      "reason": "Methyl Bromide may be used only by government bodies or approved pest control operators under expert supervision."
+    },
+    "cypermethrin smoke generator": {
+      "canonical_name": "Cypermethrin 3% Smoke Generator",
+      "aliases": ["cypermethrin smoke generator", "cypermethrin 3% smoke generator"],
+      "order": "Delhi High Court, WP(C) 10052/2009",
+      "reason": "Cypermethrin 3% Smoke Generator may be used only by pest control operators."
+    }
   }
 }

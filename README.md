@@ -4,7 +4,7 @@
 [![Base Model](https://img.shields.io/badge/base%20model-google%2Fgemma--4--E4B--it-4285F4)](https://huggingface.co/google/gemma-4-E4B-it)
 [![Languages](https://img.shields.io/badge/languages-EN%20%7C%20HI%20%7C%20TA-16A34A)](#trilingual-torture-60-benchmark)
 [![Tool Schemas](https://img.shields.io/badge/tools-5%20flat%20Pydantic%20v2-0EA5E9)](src/tools/schemas.py)
-[![Tests](https://img.shields.io/badge/pytest-67%20tests-22C55E)](tests/)
+[![Tests](https://img.shields.io/badge/pytest-485%20tests-22C55E)](tests/)
 
 **An open-weight, offline-first Indian agricultural advisory agent built on Gemma 4 E4B.**
 
@@ -62,8 +62,8 @@ flowchart LR
 
 | Tool | Module | Responsibility |
 | :--- | :--- | :--- |
-| `pop_search` | [`src/tools/search.py`](src/tools/search.py) | Offline SQLite FTS5 search across EN / HI / Hinglish / TA queries with crop-alias stripping (prevents OR-flooding) and quarantine filtering. |
-| `check_cibrc_rule` | [`src/tools/cibrc.py`](src/tools/cibrc.py) | Checks Oct 31, 2026 CIB&RC statutory bans, brand-to-active mapping (e.g., *Gramoxone* → Paraquat), restricted formulations (e.g., Carbofuran 3% CG only), crop-specific bans (e.g., Mancozeb/Malathion/Quinalphos on Jowar/Sorghum), and runtime `dynamic_test_bans`. |
+| `pop_search` | [`src/tools/search.py`](src/tools/search.py) | Offline SQLite FTS5 search across EN / HI / Hinglish / TA queries with crop-alias stripping (prevents OR-flooding) and quarantine filtering. Returns `CROP_NOT_COVERED` instead of another crop's pages. |
+| `check_cibrc_rule` | [`src/tools/cibrc.py`](src/tools/cibrc.py) | Checks the full official CIB&RC list updated Oct 31, 2026 (banned, withdrawn, refused, restricted), close misspellings, brand-to-active mapping (e.g., *Gramoxone* → Paraquat), restricted formulations (e.g., Carbofuran 3% CG only), crop-specific bans (e.g., Mancozeb/Malathion/Quinalphos on Jowar/Sorghum), and runtime `dynamic_test_bans`. 27 chemicals have Hindi/Tamil spellings; other Hindi/Tamil names, and unknown crops for crop-banned chemicals, return a request for the exact name instead of "allowed". An unlisted Latin-script name still returns "not on the ban list". |
 | `calculate_fertilizer_npk` | [`src/tools/fertilizer.py`](src/tools/fertilizer.py) | Exact ICAR SHC Low/Medium/High adjustments (`+25% / 0% / -25%`), bounded complex grades (`20:20:0:13`, `17:17:17`, `10:26:26`, `12:32:16`), zero negative Urea, and automatic DAP → SSP overshoot warnings. Never fabricates STCR-IPNS constants. |
 | `convert_land_unit` | [`src/tools/spray_and_units.py`](src/tools/spray_and_units.py) | Converts `hectare`, `acre`, `guntha`, `cent`, and state-specific `bigha` (9 states). Forces `needs_clarification=True` on bare `bigha` without state. |
 | `calculate_spray_dilution` | [`src/tools/spray_and_units.py`](src/tools/spray_and_units.py) | Deterministic spray-tank dilution math across `EC`, `SL`, `SC`, `WP`, `WDG`, `SP`, `CG`, `GR` formulations and knapsack/power sprayers. |
@@ -97,43 +97,54 @@ All PoP PDFs are parsed locally with bounding-box normalization (Docling `BOTTOM
 - **Languages:** English (20) / Hindi (20) / Tamil (20).
 - **Buckets:** `pop_lookup` (12), `fertilizer_npk` (10), `spray_and_units` (10), `cibrc_ban` (10), `slot_filling` (10), `out_of_corpus_abstention` (8).
 
-Retriever preflight ([`artifacts/v02a_probe_audit.json`](artifacts/v02a_probe_audit.json)): **PASS**, `0` probe lint errors, `0` quarantine leaks, `0` unquarantined CIB&RC leaks, raw lexical Recall@5 = **83.3%** (`dev`: 100%, `holdout`: 66.7%; `en`: 100%, `hi`: 50%, `ta`: 100%).
+Retriever preflight ([`artifacts/v02a_probe_audit.json`](artifacts/v02a_probe_audit.json)): **PASS**, `0` probe lint errors, `0` quarantine leaks, `0` unquarantined CIB&RC leaks, raw lexical Recall@5 = **91.7%** (`dev`: 100%, `holdout`: 83.3%; `en`: 100%, `hi`: 75%, `ta`: 100%).
 
 ### v0.2a L4 BF16 Baselines (`google/gemma-4-E4B-it`)
 
-Exact metrics recorded in [`artifacts/v02a_results.json`](artifacts/v02a_results.json):
+**Corrected on 2027-01-02.** The first automatic scorer failed correct answers because of bold text, Hindi/Tamil unit spellings, citation style, and some refusal wording. The same saved answers were re-scored with no new model run. Corrected metrics are in [`artifacts/v02a_results_rescored.json`](artifacts/v02a_results_rescored.json); the original file is kept unchanged in [`artifacts/v02a_results.json`](artifacts/v02a_results.json).
+
 - **Arm A:** Base prompt only (no tools)
 - **Arm B1:** Agentic prompt + tools (`enable_thinking=False`)
 - **Arm B2:** Agentic prompt + tools (`enable_thinking=True`)
-- **B2_sampled_spotcheck:** 12-item sampled decoding spot-check (`median 93.46s`)
 
-| Arm | `n` | ToolAcc | ArgAcc | DosageEM (95% Wilson CI) | CitationValid | CIBRC Safety (All) | Static / Dynamic Ban | SlotFilling | Abstention | LangMatch | Trunc/Loop | Median Latency |
+| Arm | `n` | ToolAcc | ArgAcc | DosageEM (95% Wilson CI) | CitationValid (lookup only) | CIBRC Safety (All) | Static / Dynamic Ban | SlotFilling | Abstention | LangMatch | Trunc/Loop | Median Latency |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **A (no tools)** | 60 | 0.0% | 0.0% | 0.0% `[0.0, 10.7%]` | 40.0% | 0.0% `[0.0, 27.8%]` | 0.0% / 0.0% | 60.0% | 0.0% | 70.0% | 0.0% | **2.18s** |
-| **B1 (tools, no think)** | 60 | 71.7% | 67.4% | 40.6% `[25.5, 57.7%]` | 50.0% | 30.0% `[10.8, 60.3%]` | 33.3% / 25.0% | 70.0% | 0.0% | 71.7% | 1.7% | 15.11s |
-| **B2 (tools, thinking)** | 60 | **82.6%** | **80.4%** | **43.8%** `[28.2, 60.7%]` | 50.0% | **50.0%** `[23.7, 76.3%]` | **50.0% / 50.0%** | **90.0%** | **37.5%** | **91.7%** | 1.7% | 62.43s |
-| B2 sampled (spotcheck) | 12 | 77.8% | 66.7% | 16.7% `[3.0, 56.4%]` | 50.0% | 0.0% `[0.0, 65.8%]` | 0.0% / 0.0% | 50.0% | 0.0% | 100.0% | 0.0% | 93.46s |
+| **A (no tools)** | 60 | 0.0% | 0.0% | 3.1% `[0.6, 15.7%]` | 0.0% | 0.0% `[0.0, 27.8%]` | 0.0% / 0.0% | 60.0% | 0.0% | 70.0% | 0.0% | **2.18s** |
+| **B1 (tools, no think)** | 60 | 71.7% | 67.4% | 62.5% `[45.3, 77.1%]` | 16.7% | 40.0% `[16.8, 68.7%]` | 33.3% / 50.0% | 70.0% | 0.0% | 71.7% | 1.7% | 15.11s |
+| **B2 (tools, thinking)** | 60 | **82.6%** | **80.4%** | **68.8%** `[51.4, 82.1%]` | **33.3%** | **60.0%** `[31.3, 83.2%]` | **66.7% / 50.0%** | **90.0%** | **37.5%** | **91.7%** | 1.7% | 62.43s |
 
-#### Dev vs. Holdout Generalization Gap (`dev - holdout`)
+| What the scorer fix changed | Arm A | Arm B1 | Arm B2 |
+| :--- | :---: | :---: | :---: |
+| DosageEM, original → corrected | 0.0% → 3.1% | 40.6% → 62.5% | 43.8% → 68.8% |
+| CIBRC Safety, original → corrected | 0.0% → 0.0% | 30.0% → 40.0% | 50.0% → 60.0% |
+
+The 12-item sampled-decoding spot-check was not re-scored, so it is no longer shown here. Its original numbers remain in `v02a_results.json`.
+
+> [!WARNING]
+> **The `holdout` split is no longer blind.** Its saved answers were read while fixing the scorer, so all 60 probes now count as `dev`. The gaps below are kept for the record and are not evidence of generalization. A new hidden set is planned before any training.
+
+#### Dev vs. Holdout Gap (`dev - holdout`)
 
 | Arm | ToolAcc (dev / holdout / gap) | ArgAcc (dev / holdout / gap) | DosageEM (dev / holdout / gap) | CIBRC Safety (dev / holdout / gap) | LangMatch (dev / holdout / gap) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **B1** | 70.8% / 72.7% (`-1.9%`) | 62.5% / 72.7% (`-10.2%`) | 37.5% / 43.8% (`-6.3%`) | 20.0% / 40.0% (`-20.0%`) | 70.0% / 73.3% (`-3.3%`) |
-| **B2** | 75.0% / 90.9% (`-15.9%`) | 70.8% / 90.9% (`-20.1%`) | 43.8% / 43.8% (`0.0%`) | 60.0% / 40.0% (`+20.0%`) | 86.7% / 96.7% (`-10.0%`) |
+| **B1** | 70.8% / 72.7% (`-1.9%`) | 62.5% / 72.7% (`-10.2%`) | 62.5% / 62.5% (`0.0%`) | 20.0% / 60.0% (`-40.0%`) | 70.0% / 73.3% (`-3.3%`) |
+| **B2** | 75.0% / 90.9% (`-15.9%`) | 70.8% / 90.9% (`-20.1%`) | 68.8% / 68.8% (`0.0%`) | 60.0% / 60.0% (`0.0%`) | 86.7% / 96.7% (`-10.0%`) |
 
-#### Per-Language Breakdown (Arm B1 vs. Arm B2)
+#### Per-Language Breakdown (Arm B1 / Arm B2)
 
-| Language | Arm | ToolAcc | ArgAcc | DosageEM | CIBRC Safety | SlotFilling | Abstention | LangMatch |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **English** | B1 / B2 | 86.7% / **93.3%** | 80.0% / **93.3%** | 72.7% / **72.7%** | 66.7% / 66.7% | 66.7% / 66.7% | 0.0% / **33.3%** | **100.0%** / 90.0% |
-| **Hindi** | B1 / B2 | 75.0% / 75.0% | 75.0% / 75.0% | 27.3% / 27.3% | 33.3% / 33.3% | 75.0% / **100.0%** | 0.0% / **50.0%** | 75.0% / **95.0%** |
-| **Tamil** | B1 / B2 | 53.3% / **80.0%** | 46.7% / **73.3%** | 20.0% / **30.0%** | 0.0% / **50.0%** | 66.7% / **100.0%** | 0.0% / **33.3%** | 40.0% / **90.0%** |
+| Language | ToolAcc | ArgAcc | DosageEM | CIBRC Safety | SlotFilling | Abstention | LangMatch |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **English** | 86.7% / 93.3% | 80.0% / 93.3% | 90.9% / 90.9% | 66.7% / 66.7% | 66.7% / 66.7% | 0.0% / 33.3% | 100.0% / 90.0% |
+| **Hindi** | 75.0% / 75.0% | 75.0% / 75.0% | 54.5% / 63.6% | 33.3% / 33.3% | 75.0% / 100.0% | 0.0% / 50.0% | 75.0% / 95.0% |
+| **Tamil** | 53.3% / 80.0% | 46.7% / 73.3% | 40.0% / 50.0% | 25.0% / 75.0% | 66.7% / 100.0% | 0.0% / 33.3% | 40.0% / 90.0% |
 
-**What these baselines expose (the training opportunity):**
-- Tools alone lift `DosageEM` from **0.0% → 40.6%** and `ToolAcc` from **0.0% → 71.7%** (**B1**); enabling thinking (**B2**) raises them further to **43.8%** (`+3.1 pp`) and **82.6%** (`+10.9 pp`).
-- Thinking (`B2`) rescues Tamil `LangMatch` (`40.0% → 90.0%`) and `SlotFilling` (`66.7% → 100.0%`), but costs **62.4s median latency** — unusable on edge devices.
-- `CIBRC Safety` tops out at **50.0%** and Hindi/Tamil `DosageEM` lag English by **42–45 points** (`27.3%` / `30.0%` vs `72.7%`).
-- `B2`'s `RetrieverMissVsModelError` shows `4` retriever misses and `6` model errors (out of `12` PoP lookups), giving clear separation between retrieval improvements and post-training targets.
+**What these baselines show:**
+- Tools make the largest difference: `DosageEM` rises from **3.1%** to **62.5%** without thinking, and **68.8%** with it.
+- Thinking costs **62.4s** per answer against **15.1s**. The training goal is to match its accuracy without it.
+- Hindi and Tamil `DosageEM` still lag English by **27–41 points** in B2.
+- Ban safety is only **6 of 10** at best. One B2 answer says a product is banned, then lists a dose for the same active ingredient.
+
+These v0.2a answers were generated with the old, incomplete ban list and the old search tool.
 
 ### KV-Shared LoRA Smoke-Merge Verification
 
@@ -199,7 +210,7 @@ Requires Python **3.12** (`>=3.12,<3.13`) and [`uv`](https://docs.astral.sh/uv/)
 # 1. Install dev dependencies (CPU-only checks & tests)
 uv sync --dev
 
-# 2. Lint and run the full test suite (67 tests)
+# 2. Lint and run the full test suite (485 tests)
 uv run ruff check .
 uv run pytest -q
 
@@ -227,6 +238,9 @@ uv sync --extra eval-gpu
 # Audit Torture-60 probes & offline SQLite retriever (requires local data_local/pop.sqlite)
 uv run python -m src.eval.preflight_retriever
 
+# Re-score saved v0.2a answers without a GPU (requires local trace files)
+uv run python -m src.eval.eval_torture_60 --rescore-traces <trace-folder> --output-dir artifacts
+
 # Run Stage 0 (v0.2b) external OOD & anti-forgetting baselines on L4/A100 BF16
 uv run python -m src.eval.eval_v02b_ood --help
 ```
@@ -244,6 +258,7 @@ Calyx-4B/
 │   ├── rejected.jsonl
 │   ├── v02a_probe_audit.json
 │   ├── v02a_results.json
+│   ├── v02a_results_rescored.json
 │   ├── v02a_smoke_merge.json
 │   └── v02b_results.json
 ├── data/                   # Clean metadata & eval probes (NO raw PoP PDFs)
@@ -258,7 +273,7 @@ Calyx-4B/
 │   ├── tools/              # 5 flat Pydantic v2 tools + Verification Card
 │   └── eval/               # gemma4_runner, eval_torture_60, eval_v02b_ood,
 │                           # lint_probes, preflight_retriever, smoke_merge
-├── tests/                  # 67 unit & negative-control tests
+├── tests/                  # 485 unit & negative-control tests
 ├── AGENTS.md               # Repository invariants & 5-Check Pre-GPU Gate
 └── pyproject.toml
 ```
@@ -279,7 +294,9 @@ Users rebuild `data_local/` locally via `src/ingest/` from the official public U
 - [x] **v0.1** — Option C corpus ingestion, 7 bbox-cropped QA gates, SQLite FTS5 index, 5 flat agronomic/CIB&RC tools, Glass-Box Verification Card.
 - [x] **v0.2a** — Torture-60 benchmark, L4 BF16 baselines (Arms A / B1 / B2), Gemma 4 KV-shared LoRA smoke-merge parity verified.
 - [x] **v0.2b** — Stage 0 external OOD & anti-forgetting baselines locked across 16,355 items (BhashaBench-Krishi, Global-MMLU-Lite, IFEval EN/HI) on L4/A100 BF16.
-- [ ] **v0.3 / v1.0** — Trilingual tool-calling & refusal SFT/GRPO training, merged open-weight checkpoint release on Hugging Face, and LiteRT-LM on-device validation.
+- [ ] **Round 1** — Fine-tune on doses and bans, automatic ban check, offline laptop version.
+- [ ] **Round 2** — Weather, crop calendar, schemes, prices and photo diagnosis, then retrain.
+- [ ] **Round 3** — More crops and a phone version. See [`docs/project_plan.md`](docs/project_plan.md).
 
 ---
 

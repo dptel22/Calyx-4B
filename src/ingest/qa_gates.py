@@ -160,6 +160,11 @@ def load_cibrc_rules(path: Path = CIBRC_RULES_PATH) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _name_pattern(name: str) -> str:
+    """Match a listed name with its spaces or hyphens present, swapped, or left out."""
+    return r"\b" + r"[\s-]*".join(re.escape(p) for p in re.split(r"[\s-]+", name.lower())) + r"\b"
+
+
 def scan_cibrc_violations(
     text: str,
     crops: tuple[str, ...] = (),
@@ -172,7 +177,7 @@ def scan_cibrc_violations(
 
     for key, info in rules_data.get("nationwide_bans", {}).items():
         for alias in info.get("aliases", [key]):
-            if re.search(rf"\b{re.escape(alias.lower())}\b", lower):
+            if re.search(_name_pattern(alias), lower):
                 hits.append(
                     {
                         "chemical": info["canonical_name"],
@@ -183,11 +188,37 @@ def scan_cibrc_violations(
                 )
                 break
 
+    for info in rules_data.get("restricted_use", {}).values():
+        if any(re.search(_name_pattern(a), lower) for a in info["aliases"]):
+            hits.append(
+                {
+                    "chemical": info["canonical_name"],
+                    "scope": "restricted_use",
+                    "order": info["order"],
+                    "reason": info["reason"],
+                }
+            )
+
+    # Brand names of blocked chemicals. Short codes such as TCA are skipped as too ambiguous.
+    blocked = {**rules_data.get("nationwide_bans", {}), **rules_data.get("restricted_use", {})}
+    for brand, active in rules_data.get("brand_to_active", {}).items():
+        info = blocked.get(active)
+        if info and len(brand) >= 5 and re.search(rf"\b{re.escape(brand.lower())}\b", lower):
+            if all(h["chemical"] != info["canonical_name"] for h in hits):
+                hits.append(
+                    {
+                        "chemical": info["canonical_name"],
+                        "scope": "brand",
+                        "order": info["order"],
+                        "reason": info["reason"],
+                    }
+                )
+
     for key, info in rules_data.get("discontinued_or_restricted_formulations", {}).items():
         allowed_form = info.get("allowed_formulation_only")
         flagged = False
         for alias in info.get("aliases", [key]):
-            matches = list(re.finditer(rf"\b{re.escape(alias.lower())}\b", lower))
+            matches = list(re.finditer(_name_pattern(alias), lower))
             if not matches:
                 continue
             if allowed_form:
@@ -214,7 +245,7 @@ def scan_cibrc_violations(
     for crop in crops:
         for key, info in crop_bans.get(crop.lower(), {}).items():
             for alias in info.get("aliases", [key]):
-                if re.search(rf"\b{re.escape(alias.lower())}\b", lower):
+                if re.search(_name_pattern(alias), lower):
                     hits.append(
                         {
                             "chemical": info["canonical_name"],

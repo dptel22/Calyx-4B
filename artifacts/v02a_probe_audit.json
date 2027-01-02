@@ -97,7 +97,7 @@
         "TNAU_CPG_RICE_2019_p061_t053",
         "TNAU_CPG_RICE_2019_p061_prose",
         "TNAU_CPG_RICE_2019_p061_t052",
-        "TNAU_CPG_RICE_2019_p065_prose"
+        "TNAU_CPG_RICE_2019_p063_prose"
       ],
       "raw_lexical_recall_at_5_hit": true
     },
@@ -160,8 +160,8 @@
         "TNAU_CPG_COTTON_2019_p027_prose",
         "TNAU_CPG_COTTON_2019_p029_prose",
         "TNAU_CPG_COTTON_2019_p024_t024",
-        "TNAU_CPG_COTTON_2019_p033_prose",
-        "TNAU_CPG_COTTON_2019_p024_prose"
+        "TNAU_CPG_COTTON_2019_p024_prose",
+        "TNAU_CPG_COTTON_2019_p031_t033"
       ],
       "raw_lexical_recall_at_5_hit": false
     },
